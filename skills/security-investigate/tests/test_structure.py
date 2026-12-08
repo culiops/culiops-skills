@@ -162,3 +162,21 @@ def test_tool_agnostic():
         text = f.read_text(encoding="utf-8")
         for word in DENYLIST:
             assert not re.search(rf"\b{re.escape(word)}\b", text), f"{f.name}: contains {word!r}"
+
+
+METHOD_ANCHORS = {
+    "execution.md": ["read-verb-classification", "operator-steps"],
+    "evidence.md": ["field-meanings", "export-hygiene", "redaction"],
+    "path.md": ["hypothesis-families", "funnel-join", "layer-classes"],
+}
+
+
+def test_method_anchors():
+    for name, anchors in METHOD_ANCHORS.items():
+        text = _read(SKILL / "method" / name)
+        slugs = {
+            m.group(1).strip().lower().replace(" ", "-")
+            for m in re.finditer(r"^## (.+)$", text, re.MULTILINE)
+        }
+        for anchor in anchors:
+            assert anchor in slugs, f"{name}: missing '## ' heading for anchor #{anchor}"
