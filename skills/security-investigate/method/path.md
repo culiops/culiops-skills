@@ -39,7 +39,7 @@ Only after your own table exists. Grep the case records' front matter (`env`, `f
 
 Find the log closest to the real-world effect (for example the service that calls a downstream provider, with the provider's response), and name what it measures against what is wanted ("successful provider calls" versus "billed units"). Produce the window in UTC, counts over time, affected targets, the business outcome rate where one exists, and the same window 7 days earlier as a baseline.
 
-The internal log is the source of truth. Add at most one external cross-check number, and only where the internal logs are blind (an operator step if needed: a provider console total, a billing figure), with its provenance tag. A large gap between internal and external opens the "activity outside our services" hypothesis. Do not chase more external numbers.
+The internal log is the source of truth, but it is always blind to two things: what an external provider bills or counts, and activity that never went through our services. So when the real-world effect is billed or counted by an external party (a provider, a vendor), as in any cost or abuse case involving a billing provider, ask for that one cross-check number (an operator step if needed: a provider console total, a billing figure), with its provenance tag. A large gap between internal and external opens the "activity outside our services" hypothesis. At most one external number per run; do not chase more.
 
 ## Funnel join
 
