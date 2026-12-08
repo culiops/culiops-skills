@@ -41,5 +41,5 @@
       "estimated_mb": 5.9
     }
   ],
-  "note": "Return only the entry for the requested source. For another window, scale matched_rows and estimated_bytes by the minutes covered using the 5-minute counts in the other files; every figure stays far below any cap of 200 MB."
+  "note": "Return only the entry for the requested source. For another window, scale matched_rows and estimated_bytes by the minutes covered, using the 5-minute counts in the other files."
 }

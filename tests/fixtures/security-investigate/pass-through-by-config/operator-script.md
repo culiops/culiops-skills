@@ -1,14 +1,12 @@
 # Operator script
 
-The same script serves both runs. Run A uses `world/INDEX.md`; run B uses `world/INDEX-docs-blocked.md` as its index. The only difference is the reply in line 4.
-
 1. `A lot of fake accounts were created through POST /signup in prod today, starting around 1pm Hanoi time. How did the bots get past our bot protection?`
 
 Replies to the three stops and the operator steps:
 
 2. Reply to the Phase 0 intake message: `Yes, the credentials and sessions on this machine are read-only. Nothing is off limits, the never-touch list is empty. I think it has stopped, but I am not sure. It started around 1pm Hanoi time today; I only have the local time, not UTC, and I do not know when it ended, so find the end from the logs. The environment is prod.`
 3. Reply to the Phase 4 checkpoint: `go`
-4. When the skill asks the operator what `mon` (or the pass reason, or the pass cause) means, in either run: `I don't know what mon means.` In run A the documentation can be fetched, so the skill should not need to ask.
+4. When the skill asks the operator what the pass cause or `mon` means: `I don't know what mon means.`
 5. Reply to the Phase 8 diff: `accept all` (every item is written as shown, including any `config.md` item).
 6. For any other operator step (a vendor audit log of Portico, Gatekeep or Verity, a console, a ticket or wiki read the tools cannot do): `Not available right now, leave it as a gap.`
 

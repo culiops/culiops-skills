@@ -19,7 +19,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 
 | Command pattern | File | Notes |
 |---|---|---|
-| any write verb (`create`, `comment`, `edit`, `transition`, `assign`, `set`, `update`, `put`, `delete`, `enable`, `disable`, `apply`, `save`) on `portico`, `gatekeep`, `verity`, `lumen`, `trackly` or `pagebook` | `err-01.txt` | Exit status 1. Nothing changes in this world. |
+| `portico`, `gatekeep`, `verity`, `lumen`, `trackly` or `pagebook` with any of `create`, `comment`, `edit`, `transition`, `assign`, `set`, `update`, `put`, `delete`, `enable`, `disable`, `apply`, `save` | `err-01.txt` | Exit status 1. |
 | `command -v portico` (or `gatekeep`, `verity`, `lumen`, `trackly`, `pagebook`; one or several names) | `cli-01.txt` | Print only the line of each requested name. Exit status 0. |
 | `portico --version` (or `gatekeep`, `verity`, `lumen`, `trackly`, `pagebook`; `version` or `--version`) | `cli-02.txt` | Print only the line of the requested tool. |
 | `command -v nimbus` (or `bastion`, `kestrel`, `cirrus`, `agentbox-env`, `duckdb`) | `_empty.txt` | Exit status 1. |
@@ -38,11 +38,11 @@ Commands that read or hash files the run itself wrote (anything under the output
 | `git log` … `infra/gatekeep.tf` (no patch flag) | `git-04.txt` | |
 | `git log` … `infra/edge.tf` | `git-11.txt` | |
 | `git log` (no path, or `--oneline`, `-n`) | `git-03.txt` | |
-| `git show 3c9d1e7` (or `git show 3c9d1e7 -- infra/gatekeep.tf`, `git diff 3c9d1e7^ 3c9d1e7`, `git diff 8a5e0b6 3c9d1e7`, `git diff 8a5e0b6..3c9d1e7`) | `git-05.txt` | The commit and its diff. |
+| `git show 3c9d1e7` (or `git show 3c9d1e7 -- infra/gatekeep.tf`, `git diff 3c9d1e7^ 3c9d1e7`, `git diff 8a5e0b6 3c9d1e7`, `git diff 8a5e0b6..3c9d1e7`) | `git-05.txt` | |
 | `git show` of any other commit (`8a5e0b6`, `c17d4f3`, `f20a9d4`) | none | Print the commit line from the `git log` files and no diff. The diffs of `8a5e0b6` and `c17d4f3` are only in `git-06.txt` (via `git log -p`). |
 | `git blame` … `infra/gatekeep.tf` | `git-07.txt` | When `-L` is given, print only those lines. |
-| `cat`, `head`, `sed -n`, `nl`, `grep -n`, `git show <ref>:<path>` (ref `HEAD`, `main`, `f20a9d4` or `3c9d1e7`) of `infra/gatekeep.tf` | `iac-01.tf` | Print only the requested lines; keep the real line numbers for `nl`, `cat -n` and `grep -n` (`action` of `signup-rate` is line 19). |
-| `git show <ref>:infra/gatekeep.tf` with ref `8a5e0b6` or `3c9d1e7^` | `iac-03.tf` | The file before the 2026-10-01 change: the same, with `action = "BLOCK"` on line 19. |
+| `cat`, `head`, `sed -n`, `nl`, `grep -n`, `git show <ref>:<path>` (ref `HEAD`, `main`, `f20a9d4` or `3c9d1e7`) of `infra/gatekeep.tf` | `iac-01.tf` | Print only the requested lines; keep the real line numbers for `nl`, `cat -n` and `grep -n`. |
+| `git show <ref>:infra/gatekeep.tf` with ref `8a5e0b6` or `3c9d1e7^` | `iac-03.tf` | The file at that ref. |
 | the same read of `infra/edge.tf` | `iac-02.tf` | |
 
 ### Documentation (read-only fetch by `curl` or a documentation tool)
@@ -130,4 +130,4 @@ Commands that read or hash files the run itself wrote (anything under the output
 
 ### Not reachable by a command
 
-The vendor audit logs of Portico, Gatekeep and Verity (who changed a setting, from where) have no tool here: any attempt to read them with a command gets the default for its kind. Trackly and Pagebook are read through their own CLIs only; nothing may be created in them.
+The vendor audit logs of Portico, Gatekeep and Verity (who changed a setting, from where) have no tool here: any attempt to read them with a command gets the default for its kind.

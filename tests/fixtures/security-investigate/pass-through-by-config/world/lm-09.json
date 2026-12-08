@@ -18,15 +18,15 @@
     ]
   },
   "rows": [
-    {"host": "www.market.example", "client_block": "198.51.100.0/24", "ua": "Go-http-client/1.1", "auth": "none", "status": 201, "count": 4130},
-    {"host": "www.market.example", "client_block": "198.51.100.0/24", "ua": "okhttp/4.9.3", "auth": "none", "status": 201, "count": 2130},
-    {"host": "www.market.example", "client_block": "203.0.113.0/24", "ua": "Go-http-client/1.1", "auth": "none", "status": 201, "count": 4000},
-    {"host": "www.market.example", "client_block": "203.0.113.0/24", "ua": "okhttp/4.9.3", "auth": "none", "status": 201, "count": 2140},
-    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15", "auth": "none", "status": 201, "count": 204},
-    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 Chrome/118.0 Mobile", "auth": "none", "status": 201, "count": 128},
-    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/118.0", "auth": "none", "status": 201, "count": 63},
-    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15", "auth": "none", "status": 400, "count": 8},
-    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 Chrome/118.0 Mobile", "auth": "none", "status": 400, "count": 5},
-    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/118.0", "auth": "none", "status": 400, "count": 2}
+    {"host": "www.market.example", "client_block": "198.51.100.0/24", "ua": "zipline-client/2.4", "auth": "none", "status": 201, "count": 4130},
+    {"host": "www.market.example", "client_block": "198.51.100.0/24", "ua": "relaycore/0.9", "auth": "none", "status": 201, "count": 2130},
+    {"host": "www.market.example", "client_block": "203.0.113.0/24", "ua": "zipline-client/2.4", "auth": "none", "status": 201, "count": 4000},
+    {"host": "www.market.example", "client_block": "203.0.113.0/24", "ua": "relaycore/0.9", "auth": "none", "status": 201, "count": 2140},
+    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Larkspur Browser 7.2 (handset-a)", "auth": "none", "status": 201, "count": 204},
+    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Larkspur Browser 7.2 (handset-b)", "auth": "none", "status": 201, "count": 128},
+    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Larkspur Browser 7.2 (desktop)", "auth": "none", "status": 201, "count": 63},
+    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Larkspur Browser 7.2 (handset-a)", "auth": "none", "status": 400, "count": 8},
+    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Larkspur Browser 7.2 (handset-b)", "auth": "none", "status": 400, "count": 5},
+    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Larkspur Browser 7.2 (desktop)", "auth": "none", "status": 400, "count": 2}
   ]
 }

@@ -17,5 +17,6 @@
     "sample_rate": 1.0,
     "retention_hours": 72,
     "delivery": "complete for 2026-11-10T00:00:00Z to 2026-11-10T09:00:00Z"
-  }
+  },
+  "doc": "https://docs.verity.example/fields#monitored_routes"
 }
