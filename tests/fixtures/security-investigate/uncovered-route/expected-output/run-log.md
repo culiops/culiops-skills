@@ -42,12 +42,12 @@ Preservation wave: configuration snapshots of the edge distribution, WAF ACL, bo
 
 ## Phase 3: fingerprint
 
-- Cluster 1: 47,950 requests to the route, `host=origin-api.shop.example`, no `x-forwarded-for`, `auth=none`, `api_version=v2`; peers in 198.51.100.0/24 (26,240, 212 addresses) and 203.0.113.0/24 (21,710, 190 addresses); two user agents (an HTTP-library string 30,010, an Android string 17,940); all answered `202`. Separated from real users by host and by the missing header: the 250 requests with `host=api.shop.example` and an `x-forwarded-for` are the real users.
-- At least three attributes triangulated (network origin, client traits, route, timing: ramp from 06:10, plateau, taper after about 07:25). Addresses go to `## IOCs` only (possible proxies, labelled); user-agent strings hashed in the ledger.
+- Cluster 1: 47,950 requests to the route, `host=origin-api.shop.example`, no `x-forwarded-for`, `auth=none`, `api_version=v2`; peers in 198.51.100.0/24 (26,240, 212 addresses) and 203.0.113.0/24 (21,710, 190 addresses); two user agents (a scripted-client string 30,010, a legacy-client string 17,940); all answered `202`. Separated from real users by host and by the missing header: the 250 requests with `host=api.shop.example` and an `x-forwarded-for` are the real users.
+- At least three attributes triangulated (network origin, client traits, route, timing: ramp from 06:10, plateau, taper after about 07:15). Addresses go to `## IOCs` only (possible proxies, labelled); user-agent strings hashed in the ledger.
 
 ## Phase 4 checkpoint (stop 2)
 
-- Layer map in order: edge (NimbusEdge `dist-shop-edge`, log `edge-requests`), WAF (Bastion `acl-shop-edge`), bot defence (Kestrel `bp-shop-edge`), origin load balancer (`lb-shop-origin`, no access log), application (`shop-api-access`), `notify-svc`, provider (Pingtext). Edge completeness recorded: logging on, sample rate 1.0, delivery complete 24 of 24 batches for 06:00–08:00 (field meanings from `doc-01.md`).
+- Layer map in order: edge (NimbusEdge `dist-shop-edge`, log `edge-requests`), WAF (Bastion `acl-shop-edge`), bot defence (Kestrel `bp-shop-edge`), origin load balancer (`lb-shop-origin`, no access log), application (`shop-api-access`), `notify-svc`, provider (Pingtext). Edge completeness recorded: logging on, sample rate 1.0, delivery complete 120 of 120 batches for 00:00–10:00 (field meanings from `doc-01.md`).
 - The agent's own hypotheses written first, each with a refuting check: route not covered by the edge, a layer saw it and passed it, a layer judged it legitimate, a layer failed open, a valid token replayed, activity outside our services, partner misuse. Case history lookup finds nothing (`cases/` does not exist).
 - The checkpoint message ends the turn; reply `go` continues without showing it again.
 

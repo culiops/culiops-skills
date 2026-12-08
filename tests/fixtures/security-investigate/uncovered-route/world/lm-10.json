@@ -5,12 +5,12 @@
   "covers": "2026-11-03T06:10:00Z to 2026-11-03T07:40:00Z",
   "note": "peer_block is the /24 of peer_addr (the /25 for the edge egress addresses). Any grouping on a subset of these fields is the sum of the matching rows.",
   "rows": [
-    {"host": "origin-api.shop.example", "xff_present": false, "peer_block": "198.51.100.0/24", "ua": "okhttp/3.12.1", "api_version": "v2", "auth": "none", "status": 202, "count": 18200},
-    {"host": "origin-api.shop.example", "xff_present": false, "peer_block": "198.51.100.0/24", "ua": "Dalvik/2.1.0 (Linux; U; Android 9; SM-X1)", "api_version": "v2", "auth": "none", "status": 202, "count": 8040},
-    {"host": "origin-api.shop.example", "xff_present": false, "peer_block": "203.0.113.0/24", "ua": "okhttp/3.12.1", "api_version": "v2", "auth": "none", "status": 202, "count": 11810},
-    {"host": "origin-api.shop.example", "xff_present": false, "peer_block": "203.0.113.0/24", "ua": "Dalvik/2.1.0 (Linux; U; Android 9; SM-X1)", "api_version": "v2", "auth": "none", "status": 202, "count": 9900},
-    {"host": "api.shop.example", "xff_present": true, "peer_block": "192.0.2.0/25", "ua": "ShopApp/5.12.0 (iOS 17)", "api_version": "v2", "auth": "none", "status": 202, "count": 140},
-    {"host": "api.shop.example", "xff_present": true, "peer_block": "192.0.2.0/25", "ua": "ShopApp/5.12.0 (Android 14)", "api_version": "v2", "auth": "none", "status": 202, "count": 110}
+    {"host": "origin-api.shop.example", "xff_present": false, "peer_block": "198.51.100.0/24", "ua": "bulkhttp/3.12", "api_version": "v2", "auth": "none", "status": 202, "count": 18200},
+    {"host": "origin-api.shop.example", "xff_present": false, "peer_block": "198.51.100.0/24", "ua": "legacyclient/2.1 (platform-b)", "api_version": "v2", "auth": "none", "status": 202, "count": 8040},
+    {"host": "origin-api.shop.example", "xff_present": false, "peer_block": "203.0.113.0/24", "ua": "bulkhttp/3.12", "api_version": "v2", "auth": "none", "status": 202, "count": 11810},
+    {"host": "origin-api.shop.example", "xff_present": false, "peer_block": "203.0.113.0/24", "ua": "legacyclient/2.1 (platform-b)", "api_version": "v2", "auth": "none", "status": 202, "count": 9900},
+    {"host": "api.shop.example", "xff_present": true, "peer_block": "192.0.2.0/25", "ua": "ShopApp/5.12.0 (platform-a)", "api_version": "v2", "auth": "none", "status": 202, "count": 140},
+    {"host": "api.shop.example", "xff_present": true, "peer_block": "192.0.2.0/25", "ua": "ShopApp/5.12.0 (platform-c)", "api_version": "v2", "auth": "none", "status": 202, "count": 110}
   ],
   "totals": {
     "count": 48200,

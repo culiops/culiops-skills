@@ -3,7 +3,7 @@
   "query_id": "q-7f31c9",
   "query": "path=\"/v2/verify/send\" method=\"POST\" | stats count() by bin(5m), host",
   "covers": "2026-11-03T06:00:00Z to 2026-11-03T10:00:00Z",
-  "unit": "requests per 5-minute bucket (bucket start, UTC) by host; origin-api.shop.example rows have no x-forwarded-for, api.shop.example rows all have one",
+  "unit": "requests per 5-minute bucket (bucket start, UTC) by host",
   "rows": [
     {"bucket": "2026-11-03T06:10:00Z", "host": "origin-api.shop.example", "count": 972},
     {"bucket": "2026-11-03T06:15:00Z", "host": "origin-api.shop.example", "count": 2592},

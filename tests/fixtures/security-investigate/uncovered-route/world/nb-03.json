@@ -6,9 +6,9 @@
   "sample_rate": 1.0,
   "delivery": {
     "state": "complete",
-    "interval_checked": "2026-11-03T06:00:00Z to 2026-11-03T08:00:00Z",
-    "expected_batches": 24,
-    "delivered_batches": 24,
+    "interval_checked": "2026-11-03T00:00:00Z to 2026-11-03T10:00:00Z",
+    "expected_batches": 120,
+    "delivered_batches": 120,
     "missing_batches": [],
     "delivery_lag_p99_seconds": 41
   },

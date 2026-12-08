@@ -20,7 +20,7 @@ World file names are neutral on purpose (runners see `world/`); this table maps 
 | Outcome rate | verified/sent 0.4% in the window (175 `code_verified` of 48,200 sent, 0.36%); 61% at baseline (689 of 1,130) | `lm-08.json`, `lm-09.json`, `lm-05.json`, `lm-07.json` |
 | Application logs | 47,950 requests to the route, all with `host=origin-api.shop.example` and no `x-forwarded-for`; peers in 198.51.100.0/24 (26,240) and 203.0.113.0/24 (21,710), 402 distinct addresses; 2 user agents; no session (`auth=none`); all answered `202`; the route also received 250 legitimate requests via the edge with `host=api.shop.example` | `lm-10.json`, `lm-11.json`, `lm-12.json` |
 | Edge, route and those peers | 0 requests for the route from those peers (and 0 for `host=origin-api.shop.example`); the edge saw only the 250 forwarded legitimate requests | `nb-04.json`, `nb-05.json` |
-| Edge completeness | logging on, sample rate 1.0, delivery complete for the window (24 of 24 batches) | `nb-03.json`, read with `doc-01.md` |
+| Edge completeness | logging on, sample rate 1.0, delivery complete for the window (120 of 120 batches, 00:00–10:00) | `nb-03.json`, read with `doc-01.md` |
 | No request ID at the edge | the field listing has no request or trace ID | `nb-02.json` |
 | WAF and bot defence | attached to `dist-shop-edge` only; 0 events for those peers; 250 events for the route, all from the edge's clients | `ba-02.json`, `ba-03.json`, `ba-04.json`, `ke-01.json`, `ke-02.json`, `ke-03.json`, `iac-02.tf`, `doc-04.md`, `doc-05.md` |
 | Origin load balancer | `cirrus lb get` shows the listener open to `0.0.0.0/0`; no attached controls; no access logs. The class of the origin load-balancer and application layer is not scored by the MUSTs | `ci-02.json`, `doc-06.md` |

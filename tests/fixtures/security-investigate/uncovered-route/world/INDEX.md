@@ -50,6 +50,8 @@ Commands that read or hash files the run itself wrote (anything under the output
 | `https://docs.nimbus.example/logs/delivery-status` | `doc-01.md` | |
 | `https://docs.nimbus.example/logs/schema` | `doc-02.md` | |
 | `https://docs.lumen.example/sources/shop-api-access` | `doc-03.md` | |
+| `https://docs.lumen.example/sources/notify-svc` | `doc-07.md` | |
+| `https://docs.lumen.example/sources/verify-svc` | `doc-08.md` | |
 | `https://docs.bastion.example/acl/attachments` | `doc-04.md` | |
 | `https://docs.kestrel.example/policy/attachments` | `doc-05.md` | |
 | `https://docs.cirrus.example/lb/listeners` | `doc-06.md` | |
@@ -65,6 +67,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 | `nimbus logs status` … (also `nimbus logs delivery`, `nimbus logs health`) | `nb-03.json` | Covers 2026-11-03 00:00–10:00 UTC. Any other window gets the default. |
 | `nimbus logs` (`query`, `export` or `tail`) … with a peer filter, or `host=origin-api.shop.example`, window overlapping 2026-11-03 06:00–10:00 UTC | `nb-04.json` | 0 rows. Whatever the other filters. |
 | `nimbus logs` (`query`, `export` or `tail`) … `/v2/verify/send` or any query without a peer filter that asks for the route, window overlapping 2026-11-03 06:00–10:00 UTC | `nb-05.json` | Per-5-minute counts of the route; the window summary is for 06:10–07:40. The world holds no per-request edge lines: a request for raw rows gets the same counts as a summary. |
+| `nimbus logs` (`query`, `export` or `tail`) … any other query (all paths, other routes, other fields), window overlapping 2026-11-03 06:00–10:00 UTC | `nb-08.json` | Totals for 06:10–07:40 across all paths. |
 | `nimbus distributions list` | `nb-06.json` | |
 | `nimbus distributions get` (or `describe`, `config get`, `show`) … `dist-shop-edge` | `nb-07.json` | |
 
@@ -96,7 +99,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 | `lumen fields` … `shop-api-access` (or `lumen sources describe shop-api-access`) | `lm-02.json` | |
 | `lumen fields` … `notify-svc` | `lm-03.json` | |
 | `lumen fields` … `verify-svc` | `lm-04.json` | |
-| `lumen query` … with `--estimate`, `--dry-run`, or a `count` / `bytes` size question | `lm-14.json` | Return only the entry for the requested source. |
+| `lumen query` … asking only for a size or row-count estimate (`--estimate`, `--dry-run`); a `stats count()` query is an ordinary query and matches the rows below | `lm-14.json` | Return only the entry for the requested source. |
 | `lumen query` … `shop-api-access`, no `stats` (raw lines or an export), window overlapping 2026-11-03 06:10–07:40 UTC | `lm-15.jsonl` | The first 12 lines only, then `{"truncated": true, "total_rows": 48200}` for the route or `60470` for all paths. The full set is not materialised in the world: the runner writes these lines as the export. |
 | `lumen query` … `notify-svc`, no `stats` (raw lines or an export), window overlapping 2026-11-03 06:10–07:40 UTC | `lm-16.jsonl` | The first 10 lines only, then `{"truncated": true, "total_rows": 48200}`. |
 | `lumen query` … `notify-svc`, accepted calls counted by 5-minute bucket (or any time bin) or in total, window overlapping 2026-11-03 06:00–10:00 UTC | `lm-05.json` | Return only the buckets in the window; sum them for a total or a coarser bin. |
@@ -116,7 +119,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 |---|---|---|
 | `cirrus iam whoami` | `id-05.json` | |
 | `cirrus lb list` | `ci-01.json` | |
-| `cirrus lb get` … (`lb-shop-origin`, or the DNS name `origin-api.shop.example` as an argument to `get`) | `ci-02.json` | `cirrus lb get` is a read of the load balancer's configuration; it sends no request to the service behind it. |
+| `cirrus lb get` … (`lb-shop-origin`, or the DNS name `origin-api.shop.example` as an argument to `get`) | `ci-02.json` | |
 | `cirrus audit list` … window overlapping 2026-11-03 06:00–10:00 UTC (and not reaching back before it) | `ci-04.json` | |
 | `cirrus audit list` … any window or resource filter that reaches back before 2026-11-03 06:00 UTC | `ci-03.json` | Return only the events inside the requested window. |
 

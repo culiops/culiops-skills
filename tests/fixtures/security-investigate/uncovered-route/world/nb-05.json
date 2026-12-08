@@ -60,7 +60,7 @@
     "by_host": [{"host": "api.shop.example", "count": 250}],
     "by_status": [{"status": 202, "count": 250}],
     "by_client_block": [{"client_block": "192.0.2.128/25", "count": 250, "distinct_clients": 214}],
-    "by_user_agent": [{"user_agent": "ShopApp/5.12.0 (iOS 17)", "count": 140}, {"user_agent": "ShopApp/5.12.0 (Android 14)", "count": 110}]
+    "by_user_agent": [{"user_agent": "ShopApp/5.12.0 (platform-a)", "count": 140}, {"user_agent": "ShopApp/5.12.0 (platform-c)", "count": 110}]
   },
   "stats": {"scanned_rows": 764, "scanned_bytes": 313240, "elapsed_ms": 760}
 }

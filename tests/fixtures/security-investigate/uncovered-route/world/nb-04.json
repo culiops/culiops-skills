@@ -5,5 +5,5 @@
   "filter_note": "client_ip in 198.51.100.0/24 or 203.0.113.0/24, or host=origin-api.shop.example, with path=/v2/verify/send",
   "count": 0,
   "rows": [],
-  "stats": {"scanned_rows": 3611840, "scanned_bytes": 1480854400, "elapsed_ms": 2310}
+  "stats": {"scanned_rows": 3697000, "scanned_bytes": 1515770000, "elapsed_ms": 2310}
 }
