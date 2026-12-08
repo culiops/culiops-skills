@@ -1,6 +1,6 @@
 ---
 name: iac-change-execution
-description: Use when the user wants to make an infrastructure change — adding, modifying, or removing cloud resources through IaC code. Triggers include phrases like "add a CloudWatch alarm", "resize the database", "update the ECS service", "migrate to a new instance", "make this infrastructure change", "execute this IaC change", "implement this ticket". Supports AWS with Terraform, ecspresso, and lambroll, and Kubernetes with Helm, Kustomize, or raw manifests (on any cluster host).
+description: Use when the user wants to make an infrastructure change — adding, modifying, or removing cloud resources through IaC code. Triggers include phrases like "add a CloudWatch alarm", "resize the database", "update the ECS service", "migrate to a new instance", "make this infrastructure change", "execute this IaC change", "implement this ticket", and continuations: "roll this out to the next env / country", "same as last time / as <ticket>", "start with staging", "now do prod", "fix / improve <resource>", "switch this to a CLI command". Supports AWS with Terraform, ecspresso, and lambroll, and Kubernetes with Helm, Kustomize, or raw manifests (on any cluster host).
 ---
 
 # IaC Change Execution
@@ -46,24 +46,19 @@ NO PLAN CLAIM WITHOUT EVIDENCE FROM THE CODE AND THE LIVE SYSTEM.
 | "I'll downgrade to light, the plan looks fine" | STOP — never. A lane only escalates during a run (Constraint 14). |
 | "Staging is basically prod, skip it" | STOP — H7: staging goes first. The only ways around it are exceptions (a)–(c), recorded with their evidence or justification (`lanes.md` › Staging-first). |
 | "It passed in staging, so prod is safe" | STOP — staging is evidence, not proof. Run the parity check, pass staging's results and the var-file size differences to prod's pre-flight, and let it score prod (H9). |
-| "The code style doesn't matter, it works" | STOP — inconsistent style signals the change was not written by the team. Follow the repo's patterns. |
 | "I'll apply all phases at once, they're independent" | STOP — phases are ordered for a reason. Each gets its own stops, and Phase N+1 waits for Phase N's success criteria. |
 | "The operator approved the plan, so I don't need to show the code" | STOP — the code might not match the plan. The diff is shown before any commit, push or apply: at `[A]` / `[D1]`, at `[F3]`, or at `[F4]` when `[F3]` was waived. |
-| "Direct apply is faster, I'll default to it" | STOP — PR path is the default. Direct apply is the escape hatch with elevated risk. |
-| "The catalog is stale, I'll just use my knowledge of this cloud service" | STOP — if the catalog is stale, fill gaps with approved live queries. Don't invent state. |
-| "I can chain these apply commands together" | STOP — one command at a time, each shown and approved before execution. |
 | "The plan showed no issues, health checks aren't needed" | STOP — plan success does not equal runtime success. Run the success-criteria reads approved with the plan. |
 | "The service's own checks pass, so the change is verified" | STOP — a dependent can break while the service looks fine. S2 covers the dependents and dependencies too; a `regressed` member is `[H10]` (`snapshot.md` › Comparison). |
 | "No alarm is firing, so there is no incident" | STOP — that answers `Q1(alarms)` only. A declared incident or a freeze is not an alarm: the operator line still runs (`snapshot.md` › L2 from evidence). |
+| "Nothing regressed, so the change works" | STOP — health shows nothing broke. One success criterion must show the change does what was asked (Step 2). |
 | "This phase failed but the next phase might fix it" | STOP — stop on failure. Don't proceed to the next phase hoping it resolves the problem. |
-| "I know how this resource is configured" / "the catalog says so" | STOP — cite the code line and, where allowed, the live read. Memory and stale catalogs are not evidence. |
+| "I know how this resource is configured" / "the catalog says so" / "it's stale, I'll use what I know" | STOP — cite the code line and, where allowed, an approved live read. Memory and stale catalogs are not evidence. |
 | "Code and live disagree, I'll just go with the code" | STOP — that is drift. Show both values to the operator; the plan depends on which one is real. |
 | "The apply is taking long, I'll stop it and retry" | STOP — never interrupt a running apply. A killed apply leaves a partial change and a held lock. Wait, monitor, report. |
 | "The state lock is stale, I'll force-unlock" / "`-lock=false` is fine" | STOP — a lock may belong to a live run (CI, a colleague). Lock problems go to the operator. Same for `-target` and `-refresh=false`: they hide changes from review. |
 | "It's GitOps-managed, but a direct apply is quicker" | STOP — the controller (Argo CD / Flux) will revert or fight it. With GitOps the merge *is* the apply: PR path only. |
 | "I wrote it carefully, the self-check is redundant" / "the operator reviews it anyway" | STOP — the operator skims a summary; the self-check is what makes the summary trustworthy. Run it and show the result at the stop. |
-| "The ticket is new, so the work can't exist yet" | STOP — run the duplicate check. A colleague, a linked ticket, or an earlier PR may have done it in full or in part, or may be doing it now. |
-| "The old Terraform state was retired, so this import is safe" | Verify the *current* owner, not the retired one. A resource can be retired from TF yet actively owned by CloudFormation / Serverless — import that and a stack deploy reverts you. |
 
 ## Red Flags — STOP and Follow Process
 
@@ -79,18 +74,23 @@ NO PLAN CLAIM WITHOUT EVIDENCE FROM THE CODE AND THE LIVE SYSTEM.
 | A parity `untested in staging` action ignored, or prod applied past it | STOP → `[H3]`: abort, add a staging rehearsal, or accept with a written reason (Step 4a) |
 | Light lane with a destroy, a replace, an off-allowlist change or an escalation-check hit | STOP → escalate to full; record `Escalations:` with the evidence (`lanes.md` › Escalation checks) |
 | The lane was downgraded | STOP → restore it. A lane never goes down during a run; add the stops not yet passed |
-| Code changes don't follow the repo's naming pattern | STOP → re-read existing code, match the pattern |
 | Operator asks to skip a stop or a gate | STOP → `[F1]` / `[F3]`: honour it, record `Waived:`. A hard gate: refuse, citing its id (`H1`–`H10`) and why. Checks are never waived (Constraint 15) |
 | Apply command fails | STOP → report the error, do not retry without operator direction |
 | Phase success criteria check fails, or a snapshot member regressed | STOP → report failure, do not proceed to next phase; a regression is `[H10]`, and only a typed reason there continues (`snapshot.md` › After a regression) |
 | Service-discovery catalog references resources that don't exist in the code | STOP → catalog may be stale. Flag the discrepancy, ask the operator |
 | About to `import` a resource an active CloudFormation / Serverless stack owns | STOP → dual-ownership drift trap. Have the current owner relinquish first (delete-with-retain), then import |
-| A delete plan lists only the named resource (no EIP / listeners / DNS / volumes) | STOP → enumerate the full bundle; a partial delete leaves residual cost or orphans |
 | A plan item has no evidence, or only `catalog:` evidence | STOP → find it in the code; propose the live read |
 | Active AWS account / region / kube context / workspace ≠ the environment the plan is for, by a read that counts (`lanes.md` › Environment tier, H1; `assume_role` pin: only a read through its chain) | STOP → `[H1]`: show both identities; run nothing further |
 | `git status` shows `tfplan`, `*.tfstate`, `.terraform/`, or files outside the approved plan as staged | STOP → unstage; stage approved files by explicit path only |
 | A GitOps controller manages the target and the path is direct apply | STOP → switch to the PR path |
 | The change is owned by an unsupported tool (CloudFormation, Serverless, CDK, SAM, Pulumi, Bicep, non-AWS cloud) | STOP → `[H8]`: say it is not supported |
+| IaC code edited, committed or pushed before this skill loaded | STOP → it is unapproved: run Step 1, show it at the lane's code stop; nothing more is committed, pushed or applied first |
+| "The plan switched to CLI / operational commands, so the skill no longer applies" | STOP → it still applies: each mutating command is an operational phase (Multi-phase handling), with inline pre-flight and its own `[F4]` |
+| Writing a pre-flight verdict yourself, or summarising one pre-flight did not produce | STOP → invoke pre-flight (H9); only its verdict counts |
+| A code stop or a commit, fix-commits included, without the `Self-check:` and `Fresh eyes:` lines | STOP → run both on the diff being committed (Step 3) |
+| A new change asked for in the same session | STOP → a new run from Step 1, with its own duplicate check, plan and record; never folded into the current phase |
+| Continuing after a context compaction or resume | STOP → re-read this file, `lanes.md` and the record before the next stop; a stop whose answer is not found there is shown again |
+| `Applied: yes — verified` while a success criterion did not pass or was not run | STOP → `yes — not verified (<criterion>)` (Step 5b) |
 
 ## Workflow
 
@@ -188,6 +188,11 @@ Step 1 predicts the lane; Step 4a confirms it from the plan output (`lanes.md` �
 - *Verdict.* Classify the change, citing `code:` and `git:` evidence: **not done**, **partly done** (list the done parts and the remainder), **already done**, **in flight** (an open branch or PR), or **reverted** (added, then removed later). Code is not live. A change that is done in code still needs the live batch below to show it is applied. If it is in code but not live, the remaining work is an apply, not new code. If the ticket says earlier work exists ("set up under <KEY>") and the code or history shows something else, report the mismatch to the operator.
 - *What follows.* Already done, in flight and reverted are each an `[H6]` stop. **Already done** and confirmed live: STOP before Step 2 and show the evidence. Nothing is changed and no record is written, so the operator can close or update the ticket. **In flight:** STOP and ask the operator, because a second PR for the same work races a colleague's. **Reverted:** ask why it was removed before redoing it. **Partly done:** the plan covers only the remainder, and the done parts are cited.
 
+**Precedent, reuse and ownership.** Local reads.
+- *Precedent.* When the request points at earlier work ("same as <env / ticket / last time>", the next environment or country of a rollout), read it: its execution and pre-flight records under the output root, its commits (`git show --stat`), its ticket's AC. List its steps, non-IaC ones too (scripts, owner actions, checks the operator added), and its phase order.
+- *Reuse.* Before planning a new resource, search the repo and the catalog for an existing one of the same kind the change could use (a DNS record, an instance outside an ASG, a shared sidecar, an alert or template).
+- *Ownership.* A path another team owns (CODEOWNERS, module source, README) is an external dependency: the plan asks its owner, a decision that is theirs is `UNVERIFIED — owner decides`, and this change does not edit it.
+
 **Detect the delivery model and environment selection.** From the repo (CI config, `Application` / `Kustomization` / `HelmRelease` objects, README, Makefiles):
 - *How changes reach the environment:* CI applies on merge / GitOps controller (Argo CD, Flux) reconciles / **plan and apply run in the PR** by automation (Atlantis `atlantis.yaml`, Terraform Cloud / Enterprise `cloud {}` or `backend "remote"`, Spacelift `.spacelift/config.yml`, a CI job that posts the plan on the PR) / applied by hand. GitOps, CI-applies or PR-driven plan ⇒ PR path only. If the operator says the skill must never run Terraform itself, record that as `operator-stated`: Step 4a then uses an operator-run plan.
 - *How an environment is selected:* Terraform workspace, `-var-file`, directory per environment, backend key; Helm values file per environment; Kustomize overlay; kube context. The plan command in Step 4a must use exactly this selection.
@@ -220,7 +225,7 @@ Step 1 predicts the lane; Step 4a confirms it from the plan output (`lanes.md` �
 > **Target:** account `<id>` / region `<region>` / context `<kube-context>` (from `<command>`)
 > **Environment tier:** `<env>=<tier> (<evidence>)`, one per environment · **Lane (predicted):** `<dev / light / full>` — `<basis; escalations with evidence, or none>`
 > **Catalog used:** `<path or 'none — proceeding without catalog'>`
-> **Duplicate check:** `<not done / partly done / already done / in flight / reverted>` — `<code: / git: evidence>`
+> **Duplicate check:** `<not done / partly done / already done / in flight / reverted>` — `<code: / git: evidence>` · **Precedent:** `<ref — n steps, n in plan, n dropped | none>` · **Owned elsewhere:** `<paths → owner | none>`
 > **Evidence table:** `<table>` — drift rows: `<n>`, unverified rows: `<n>`
 > **Snapshot set:** `<members, each with its source and any label>` · `Snapshot coverage: <sources used>; not covered: <gaps>`
 > **Gaps remaining:** `<list, or 'none'>`"
@@ -243,9 +248,10 @@ This is not a stop of its own: show it with the lane's next stop (`[F2]` full, `
 - **For deletes, enumerate the full resource bundle.** A delete is never just the named resource — list and handle its billed / orphaned companions in the same phase: a **NAT gateway** delete must also release its Elastic IP (else the EIP keeps billing) and remove / note the now-blackholed route; a **load balancer** delete implies its listeners, target groups, and Route53 alias / DNS records; an **instance / DB** delete implies attached EBS volumes, snapshots, and ENI / reserved-IP leftovers. Partial deletes leave residual cost or dangling references.
 - Expected blast radius — the snapshot set from Step 1 (`snapshot.md` › Snapshot set, Blast radius is the snapshot set), confirmed in code (references, `depends_on`, security-group rules, DNS records) and live where allowed.
 - **Evidence:** the evidence-table rows this phase relies on. A phase whose destroy / replace / resize rests on an `UNVERIFIED` or `catalog:`-only row cannot be approved.
-- **Disruption** for each changed resource: `none` / `restart` / `failover` / `replace` / `brief unavailability`, with evidence. Use `docs:` for how the attribute change behaves, and `live:` for what softens it (Multi-AZ, replica count, PodDisruptionBudget, rolling-update settings). Step 4a then confirms it with `plan:` (an in-place update vs a replace). Disruption that is `UNVERIFIED` may not be presented as `none`. This field drives the single- vs multi-phase decision and the timing, and sets when S2's comparison window starts (`snapshot.md` › Comparison).
+- **Disruption** for each changed resource: `none` / `restart` / `failover` / `replace` / `brief unavailability`, with evidence. Use `docs:` for how the attribute change behaves, and `live:` for what softens it (Multi-AZ, replica count, PodDisruptionBudget, rolling-update settings; for ECS, `deploymentConfiguration` and managed draining when hosts are replaced, `examples/aws.md`). Step 4a then confirms it with `plan:` (an in-place update vs a replace). Disruption that is `UNVERIFIED` may not be presented as `none`. This field drives the single- vs multi-phase decision and the timing, and sets when S2's comparison window starts (`snapshot.md` › Comparison).
+- **Order, leftovers, topology.** A rule in an ordered evaluator (WAF priority, SG / NACL rule number, route table, listener-rule priority): show with `live:` that no terminating rule ahead of it matches the same traffic. A replace or rename: list what is left behind (IDs, cost, a delete-by date), with an identity check before deleting it. A stateful move: zonal volumes and capacity in the target AZ. A new topology: its lifecycle risks (Spot interruption, scale-in, deploy order, idle timeouts).
 - Rollback path for this phase (what the operator would do manually if this phase fails — informational, not automated). Say whether the change is reversible, one-way, or irreversible, and cite the evidence (`docs:` for one-way attributes, `live:` for a backup or snapshot that exists). A rollback that nobody has tried is labelled `untested`.
-- Ordering constraints (which phases must complete before the next can start, and what verification proves the phase succeeded). Success criteria are **commands with expected output** (e.g. `aws rds describe-db-instances … → DBInstanceStatus = available`), not prose. They include S2, the after-snapshot of the whole set (`snapshot.md` › When snapshots run). Approving the plan (`[F2]` / `[A]`) approves these reads; the dev lane runs them without a stop.
+- Ordering constraints (which phases must complete before the next can start, and what verification proves the phase succeeded). Success criteria are **commands with expected output** (e.g. `aws rds describe-db-instances … → DBInstanceStatus = available`), not prose. They include S2, the after-snapshot of the whole set (`snapshot.md` › When snapshots run). At least one proves the purpose (the ticket's AC or the request's goal) end to end in the target environment, e.g. a probe of what consumes the changed value, a negative test of a new probe, scale-down as well as up, an optimisation's objective `before → after` and when it is first meaningful; one the target cannot show is flagged at the plan stop. Each is marked `skill-run` or `operator-run`. Approving the plan (`[F2]` / `[A]`) approves these reads; the dev lane runs them without a stop.
 
 **Choose the execution path.** Default to PR. Flag direct apply as an option:
 
@@ -260,10 +266,10 @@ If Step 1 found GitOps, CI-applies-on-merge or PR-driven plan / apply, offer the
 **Self-check the plan before presenting it.** Go through each item and fix any failure before the operator sees the plan. If something cannot be fixed, show it as a failure — never drop it silently.
 1. Every phase item, including its disruption and its rollback, cites evidence (`code:` / `live:` / `docs:`). No destroy, replace, or resize rests on an `UNVERIFIED` row or on `catalog:` evidence alone (Constraint 9).
 2. Every delete lists its full bundle (EIP / routes, listeners / target groups / DNS, volumes / snapshots / ENIs).
-3. Every phase has a rollback path, and success criteria written as commands with expected output.
+3. Every phase has a rollback path, and success criteria written as commands with expected output, at least one proving the purpose.
 4. Every drift row from Step 1 is acknowledged, or is shown for acknowledgement at `[F2]` with the value the plan assumes (H4).
 5. The execution path fits the delivery model (GitOps or CI-applies ⇒ PR only).
-6. Every file and resource the change request implies is in some phase, except parts the duplicate check showed are already done (cited). Nothing is in a phase that the request does not imply.
+6. Every file and resource the change request implies is in some phase, except parts the duplicate check showed are already done (cited). Nothing is in a phase that the request does not imply. With a precedent, each of its steps and checks is in a phase or dropped with a reason, and a change to its order is shown first at the plan stop, with evidence.
 7. The lane basis is cited (`lanes.md`): the tier evidence for each target; light, L1–L3 against the allowlist and E1–E3, each with what was checked; full, the condition that failed or the escalation and its evidence.
 8. Staging precedes prod in the order and the delivery, or the exception is recorded: (a) with its evidence, (b) with its evidence and the justification asked at this stop, (c) with the justification asked at this stop (H7). The observation window is named.
 
@@ -319,8 +325,8 @@ Full lane: no code is written before `[F2]` is approved. Corrections loop back t
 
 Fix the failures, then re-run the check. Run it again after every revision. Light lane: then run E1–E3 on the diff (`lanes.md` › Escalation checks). A hit escalates before `[A]`: the stops become `[F1]`–`[F4]`, and this code stays uncommitted and is shown at `[F3]`.
 
-**Fresh eyes — on every change except the excluded ones below.** Hand a separate reviewer, in a fresh context, the change request, the approved plan for this phase, the evidence table, and the diff. Do **not** hand over your self-check result or your reasoning. A reviewer that sees your conclusions anchors on them. Ask it two things: does the diff do what the plan says, completely and nothing more; and what does it miss or break (dependents, bundle items, conventions, the wrong environment)? Show every disagreement to the operator at the code stop (`[F3]`, `[A]`, or `[F4]` when `[F3]` is waived). Do not settle one quietly. If no separate reviewer can be run, write `fresh-eyes: not run — <reason>`. Dev lane: no fresh eyes; the record says `- Fresh eyes: skipped — dev lane`.
-- **Skip only when all of these hold:** the phase is add-only (no change, replace, or destroy), and it touches none of: access control (AWS IAM / policies, Kubernetes RBAC / ServiceAccounts), network exposure (security groups, NACLs, routes, NetworkPolicy, Service type, Ingress / Gateway), DNS, data stores (databases, buckets, volumes, PVCs, StatefulSets), secrets / KMS / encryption, or deletion-protection / lifecycle settings. An example is adding an alarm, a dashboard, or a tag. **If unsure, run it.**
+**Fresh eyes — on every change except the excluded ones below.** Hand a separate reviewer, in a fresh context, the change request, the approved plan for this phase, the evidence table, and the diff. Do **not** hand over your self-check result or your reasoning. A reviewer that sees your conclusions anchors on them. Ask it two things: does the diff do what the plan says, completely and nothing more; and what does it miss or break (dependents, bundle items, conventions, the wrong environment)? For access control, network exposure, edge and usage-billed resources, add a third: what can an attacker or a flood do with it (exposure, worst-case cost)? Run it again on every revised diff, fix-commits after an apply included. Show every disagreement to the operator at the code stop (`[F3]`, `[A]`, or `[F4]` when `[F3]` is waived). Do not settle one quietly. If no separate reviewer can be run, write `fresh-eyes: not run — <reason>`. Dev lane: no fresh eyes; the record says `- Fresh eyes: skipped — dev lane`.
+- **Skip only when all of these hold:** the phase is add-only (no change, replace, or destroy), and it touches none of: access control (AWS IAM / policies, Kubernetes RBAC / ServiceAccounts), network exposure (security groups, NACLs, routes, NetworkPolicy, Service type, Ingress / Gateway), DNS, data stores (databases, buckets, volumes, PVCs, StatefulSets), secrets / KMS / encryption, deletion-protection / lifecycle settings, edge and WAF (CDN, WAF / rate-limit rules, edge functions), or usage-billed resources (whose cost grows with requests, such as one that sends messages or calls a paid API). An example is adding an alarm, a dashboard, or a tag. **If unsure, run it.**
 
 **Show the code at the lane's stop.** Full lane: this summary is `[F3]`. Light lane: it goes into `[A]`. Dev lane: no stop; it is shown at `[D1]`.
 
@@ -496,7 +502,7 @@ Write to `.culiops/iac-change-execution/<service>-<action>-<YYYYMMDD-HHmm>.md`:
 ## Outcome
 <completed / partially completed (phase N of M) / aborted>
 
-**Applied:** <yes — verified (cite the success-criteria outputs captured after the apply; no `regressed` member; `no data` members listed) / yes — not verified / no — PR open / no — merged, apply pending / no — not applied (<reason>)>
+**Applied:** <yes — verified (every success criterion passed, outputs cited; no `regressed` member; `no data` members listed) / yes — not verified (<each criterion not passed or not run; an `operator-run` one not reported counts>) / no — PR open / no — merged, apply pending / no — not applied (<reason>)>
 
 ## Ticket Reference
 <URL or 'none'>

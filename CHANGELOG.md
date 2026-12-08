@@ -4,6 +4,67 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.22.0] — 2026-12-08
+
+Fixes from a review of 14 real v0.20.0 sessions, where about 28% of operator follow-ups were reminders or corrections. That figure comes from the review and was not re-measured here. Only the P0 items are in this release. Each was checked against the v0.21.0 text before it was edited. Items already covered, superseded, or in conflict with an Iron Law, a hard block or staging-first were not changed. The abuse, bot and fraud triggers proposed for sre-investigate are not added: security-investigate (0.21.0) already owns them.
+
+### Changed
+
+- **iac-change-execution: the skill stays loaded and in process.**
+  - The description now also triggers on continuations: "roll this out to the next env", "same as last time / as <ticket>", "start with staging", "now do prod", "fix / improve <resource>".
+  - New Red Flags cover these cases:
+    - code edited, committed or pushed before the skill loaded;
+    - "switched to CLI, so the skill no longer applies" (each mutating command is an operational phase, with inline pre-flight and `[F4]`);
+    - a pre-flight verdict the agent wrote itself;
+    - a code stop or a commit (fix-commits included) without the `Self-check:` and `Fresh eyes:` lines;
+    - a second change folded into the current run instead of starting at Step 1;
+    - continuing after a context compaction without re-reading the skill, `lanes.md` and the record;
+    - `Applied: yes — verified` while a criterion did not pass.
+- **iac-change-execution: fresh eyes.** It runs again on every revised diff, fix-commits after an apply included. It can no longer be skipped for edge and WAF resources (CDN, WAF and rate-limit rules, edge functions) or for usage-billed resources. For those, and for access control and network exposure, the reviewer is also asked what an attacker or a flood could do with the change (exposure, worst-case cost).
+- **iac-change-execution: success criteria prove the purpose.**
+  - At least one criterion shows, end to end in the target environment, that the change does what the ticket or the request asked. One the target cannot show is flagged at the plan stop.
+  - Criteria are marked `skill-run` or `operator-run`.
+  - `Applied: yes — verified` needs every criterion passed. Otherwise the record says `yes — not verified (<criterion>)`, and an operator-run check that was not reported counts as not passed.
+- **iac-change-execution: Step 1 reads precedent, reuse and ownership.**
+  - For "same as <env / ticket>", the earlier rollout's records, commits and AC are read. Plan self-check 6 then requires each of its steps and checks to be in a phase or dropped with a reason.
+  - An existing resource of the same kind is searched for before a new one is planned.
+  - A path another team owns is an external dependency marked `UNVERIFIED — owner decides`, and is not edited.
+- **iac-change-execution: disruption analysis.**
+  - `examples/aws.md` no longer says an ecspresso deploy "replaces tasks gradually". It reads `deploymentConfiguration` and the capacity provider's managed draining, and says to cite `docs:` for both.
+  - Step 2 checks reachability for ordered evaluators (WAF priority, SG and NACL rule numbers, routes, listener rules).
+  - For a replace or rename it lists what is left behind, with an identity check before delete. It also checks zonal volumes and AZ capacity for stateful moves, and lifecycle risks for a new topology.
+- **pre-flight: change velocity (category 3)** excludes the change's own earlier phases and environments in both L1 and L3. They are identified by branch, ticket key or iac record, and cited.
+- **pre-flight: Q4 and Q5.** Standalone runs read Q4 and Q5 from the operator profile. If they are not answered, they are recorded once as `unanswered` and not asked again in the run.
+- **pre-flight: verdict header.** A RED reached only by 3+ Yellow or ⚪ is headed `RED — SOFT BLOCK (escalation-only: no Red category)`. Scoring is unchanged.
+- **pre-flight: alarm discovery.**
+  - It no longer depends on guessed metric names. One unfiltered `describe-alarms` read is filtered by dimension value (the name, `name:qualifier` or the ARN).
+  - Event-source metrics are added (`IteratorAge`, and the SQS age and depth metrics).
+- **pre-flight: plan hash.** New Red Flag for plan text given while `Plan hash` is `none` or `pending`.
+- **change-comms: GATE 1.**
+  - New Red Flags for a draft written before the GATE 1 answers, or saved before GATE 2 accepts it.
+  - A Rationalization row for "the plan timeline already has the window / it's low impact".
+  - The in-session plan supplies service, env, action and Disruption only, never the window or the impact.
+- **sre-investigate: handoff.** A user asking for a fix, a command or a config value gets no command (Constraint 12). The skill says once that the change belongs to iac-change-execution, and hands over the report path, the cause with its label and the fix in prose.
+- **Repo `CLAUDE.md` and `tests/test_skill_budget.py`.** The verification budget and size caps for skill changes.
+  - Two earlier build sessions measured 634M and 664M tokens. Multi-turn dry-run runners were 40–60% of that, about 10M tokens per run.
+  - Checks now match the edit type: grep or pytest for factual and structural edits, single-turn micro-tests for discipline rules, and one full dry run only for a new skill or workflow shape.
+  - Every `SKILL.md` has a byte cap. Growth is paid for by trimming the same skill.
+
+### Removed
+
+- **iac-change-execution: 9 duplicate table rows,** to stay under its cap. Each restated a Constraint, a Red Flag or a self-check item that still exists:
+  - Rationalization rows: code style, direct apply is faster, stale catalog (merged into the "I know how this resource is configured" row), new ticket so no duplicate, retired TF state import, chaining apply commands;
+  - Red Flag rows: partial delete bundle, naming pattern.
+
+### Measured
+
+- These are single-turn micro-tests, not dry runs. A Sonnet subagent read the edited skill files, ran no commands, and answered pressure scenarios in one reply. There were 2 reps per group, scored by reading. Scenarios and results are in `tests/fixtures/<skill>/pressure/v022-feedback-p0.md`.
+  - iac-change-execution: 5 scenarios, 10/10 pass.
+  - pre-flight, change-comms and sre-investigate: 5 scenarios, 10/10 pass.
+- Two reps are a weak measurement, and the RED baseline was not re-run. The failures it rests on are the ones reported from real sessions, and the text gaps were confirmed by grep. Factual and structural edits were checked by reading the diff and by `pytest tests/`.
+- Subagent cost for all verification was about 0.4M tokens. Full fixture dry runs were not repeated. The existing fixtures' expected output still uses "8/8" (plan self-check count, unchanged).
+- The next review of real sessions is the measurement that counts.
+
 ## [0.21.0] — 2026-12-08
 
 ### Added
