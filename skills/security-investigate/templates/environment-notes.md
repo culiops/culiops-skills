@@ -3,13 +3,14 @@
 Environment notes live at `<output root>/environments/<env>.md`, one file per environment. The record phase proposes updates after a run; nothing is written until the operator approves the diff.
 Everything here is a lead. Identifiers (log sources, indexes, tables, field names) are re-verified on first use each run, and a field meaning counts as verified only when the row cites a source.
 Redaction applies: no secrets, no real-user personal data, no attacker strings or addresses. A field-meaning row may name a value of a field (for example a reason code) but never a user's data.
+Every owner, a log source's included, goes in the Owner cell of its `## Layer map` row; a detection layer such as the audit trail is its own row, added if absent. `## Log sources` has no owner.
 Delete the guidance lines when you copy the file; keep the headings exactly as written.
 
 ## Layer map
 
 | Layer (role) | Order on the path | Owner | Log source | Notes |
 |---|---|---|---|---|
-| <edge, WAF, bot defence, gateway, application, downstream provider> | <1, 2, …> | <team or role> | <log source name> | <routes it does not cover, fail-open settings, anything else a later run should check first> |
+| <edge, WAF, bot defence, gateway, application, downstream provider, or a detection layer such as the audit trail> | <1, 2, …> | <team or role> | <log source name> | <routes it does not cover, fail-open settings, anything else a later run should check first> |
 
 ## Log sources
 

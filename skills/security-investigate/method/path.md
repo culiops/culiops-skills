@@ -4,7 +4,7 @@ Mechanics for the phases that find the path the activity took and why each layer
 
 ## Layer map
 
-Build the map before the hypotheses. A layer is a control or hop on the request path, in order, named by role: edge, WAF, bot defence, gateway, application, downstream provider. Sources for the map, in order of trust: IaC and application code at a ref, architecture documents, environment notes (a lead), the operator.
+Build the map before the hypotheses. A layer is a control or hop on the request path, in order, named by role: edge, WAF, bot defence, gateway, application, downstream provider. Detection layers that record or watch the activity (audit trail, alerting) get their own rows too, by role, with the same fields: the owner of a log source is the Owner of its layer's row, and a detection layer missing from the map is added. Sources for the map, in order of trust: IaC and application code at a ref, architecture documents, environment notes (a lead), the operator.
 
 For each layer record, in [ledger.md `## Layer map`](../templates/ledger.md#layer-map):
 
@@ -33,7 +33,7 @@ Put each in [ledger.md `## Hypotheses`](../templates/ledger.md#hypotheses) with 
 
 ### History lookup
 
-Only after your own table exists. Grep the case records' front matter (`env`, `flow`, `layers`, `behaviours`) for this case's flow, layers and behaviour terms. Case bodies are not searched. Each matched file becomes its own row, `from-history:<file>.md`, with no label, tested like the others. The ledger records the grep command and the matched file names, nothing else. Never write a past case's cause or label into the ledger: history is a lead for where to look, never evidence.
+Only after your own table exists. Grep the case records' front matter (`env`, `flow`, `layers`, `behaviours`) for this case's flow, layers and behaviour terms. Case bodies are not searched. Each matched file becomes its own row, `from-history:<file>.md`, with no label, tested like the others. The row's statement restates the past `path` as a hypothesis to test, with the past `layer_classes` only as its expected result if true. The history-lookup block records the grep command and the matched file names, nothing else, and a past `label` is never written into the ledger: history is a lead for where to look, never evidence.
 
 ## Impact and the external cross-check
 

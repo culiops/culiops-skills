@@ -92,15 +92,15 @@ Applies to the ledger, the report, case records, environment notes, lessons and 
 | Secrets (cookies, tokens, keys, authorization values, passwords) | the field name and `<dropped>`; never the value, never a prefix | `cookie: <dropped>` |
 | Phone numbers | country code plus up to 4 leading digits, then an ellipsis | `phone=+882 1234…` |
 | Emails, names, real-user account IDs | a short keyed hash | `user=u_9f3a1c` |
-| Credential identifiers (access-key IDs and similar) | only the last 4 characters | `key=…Q7XZ` |
+| Credential identifiers (access-key IDs and similar) | only the last 4 characters, also inside a logged or printed command | `key=…Q7XZ` |
 | Attacker-controlled strings (user agents, payloads, paths with values, query strings) | in `raw/` only; elsewhere a hash plus a neutral description. Quote only when the string itself is the finding (except instruction-like text, see [Untrusted data](#untrusted-data)): at most 120 characters, fenced as data | `ua#c41d (outdated desktop browser string)` |
-| Attacker infrastructure (addresses, network blocks, ASNs, TLS fingerprints) | local `## IOCs` only; case records reference it and never copy it. An address may be a residential proxy, a real person's connection: label it | `iocs_ref: runs/<run>/ledger.md#iocs` |
+| Attacker infrastructure (addresses, network blocks, ASNs, TLS fingerprints) | the run's ledger and the report only: listed in `## IOCs`, and named in a query command or cluster that filters on it. Case records, environment notes and lessons reference `## IOCs` and never copy it. An address may be a residential proxy, a real person's connection: label it | `iocs_ref: runs/<run>/ledger.md#iocs` |
 
 Redaction is the agent's call and is applied when the value is first written down, not at the end. When unsure whether something is personal data or a secret, redact it. If a pasted item cannot be redacted without losing the point, ask the operator for a narrower paste in the next message, without waiting.
 
 ## IOCs stay local
 
-Indicators go in [ledger.md `## IOCs`](../templates/ledger.md#iocs) and the report, labelled. They are never copied to a shared place, a ticket, a message to a third party or a case record by the skill.
+Indicators are listed in [ledger.md `## IOCs`](../templates/ledger.md#iocs) (a query command or cluster that filters on one may name it, since the ledger stays local) and the report, labelled. They are never copied to a shared place, a ticket, a message to a third party or a case record by the skill.
 
 ## Volatile first
 
