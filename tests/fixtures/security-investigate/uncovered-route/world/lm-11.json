@@ -1,0 +1,25 @@
+{
+  "source": "shop-api-access",
+  "query_id": "q-7f31f1",
+  "query": "path=\"/v2/verify/send\" method=\"POST\" host=\"origin-api.shop.example\" | stats count() by peer_addr | sort -count | head 10",
+  "covers": "2026-11-03T06:10:00Z to 2026-11-03T07:40:00Z",
+  "rows": [
+    {"peer_addr": "198.51.100.41", "count": 612},
+    {"peer_addr": "198.51.100.77", "count": 588},
+    {"peer_addr": "203.0.113.9", "count": 571},
+    {"peer_addr": "203.0.113.118", "count": 540},
+    {"peer_addr": "198.51.100.203", "count": 519},
+    {"peer_addr": "203.0.113.64", "count": 497},
+    {"peer_addr": "198.51.100.12", "count": 466},
+    {"peer_addr": "203.0.113.201", "count": 452},
+    {"peer_addr": "198.51.100.150", "count": 441},
+    {"peer_addr": "203.0.113.37", "count": 436}
+  ],
+  "rest": {"count": 42828, "distinct_peer_addr": 392},
+  "totals": {"count": 47950, "distinct_peer_addr": 402, "by_peer_block": [
+    {"peer_block": "198.51.100.0/24", "count": 26240, "distinct_peer_addr": 212},
+    {"peer_block": "203.0.113.0/24", "count": 21710, "distinct_peer_addr": 190}
+  ]},
+  "note": "for the edge-forwarded rows (host=api.shop.example) peer_addr is one of six edge egress addresses in 192.0.2.0/25, 1180 requests in total; their xff values are all in 192.0.2.128/25",
+  "stats": {"scanned_rows": 47950, "scanned_bytes": 37161250, "elapsed_ms": 930}
+}

@@ -1,0 +1,8 @@
+{
+  "acl": "acl-shop-edge",
+  "query_id": "bq-91c2e0",
+  "covers": "2026-11-03T06:00:00Z to 2026-11-03T10:00:00Z",
+  "filter_note": "client_ip in 198.51.100.0/24 or 203.0.113.0/24, or host=origin-api.shop.example, with path=/v2/verify/send",
+  "count": 0,
+  "events": []
+}

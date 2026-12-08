@@ -1,0 +1,7 @@
+{
+  "tool": "nimbus",
+  "principal": "svc-investigator",
+  "account": "shop-prod",
+  "scopes": ["logs:read", "distributions:read"],
+  "token_expires": "2026-11-03T18:00:00Z"
+}

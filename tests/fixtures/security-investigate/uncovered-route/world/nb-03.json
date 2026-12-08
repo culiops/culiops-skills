@@ -1,0 +1,17 @@
+{
+  "distribution": "dist-shop-edge",
+  "source": "edge-requests",
+  "covers": "2026-11-03T00:00:00Z to 2026-11-03T10:00:00Z",
+  "logging": {"enabled": true, "enabled_since": "2026-02-03T08:00:00Z", "disabled_intervals": []},
+  "sample_rate": 1.0,
+  "delivery": {
+    "state": "complete",
+    "interval_checked": "2026-11-03T06:00:00Z to 2026-11-03T08:00:00Z",
+    "expected_batches": 24,
+    "delivered_batches": 24,
+    "missing_batches": [],
+    "delivery_lag_p99_seconds": 41
+  },
+  "retention_hours": 72,
+  "doc": "https://docs.nimbus.example/logs/delivery-status"
+}

@@ -1,0 +1,11 @@
+{
+  "policy": "bp-shop-edge",
+  "action": "challenge",
+  "threshold": 80,
+  "last_modified": "2026-06-18T13:22:00Z",
+  "attached_to": [
+    {"type": "nimbus-distribution", "id": "dist-shop-edge"}
+  ],
+  "export": {"enabled": true, "sample_rate": 1.0, "delivery": "complete for 2026-11-03T00:00:00Z to 2026-11-03T10:00:00Z"},
+  "doc": "https://docs.kestrel.example/policy/attachments"
+}

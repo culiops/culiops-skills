@@ -1,0 +1,5 @@
+{
+  "log_sources": [
+    {"name": "edge-requests", "distribution": "dist-shop-edge", "schema_version": 3, "retention_hours": 72, "enabled": true}
+  ]
+}
