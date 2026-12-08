@@ -29,5 +29,5 @@
       "estimated_mb": 82.6
     }
   ],
-  "note": "Return only the entry for the requested source. For a window other than 11:00 to 15:00 on 2026-12-01, scale matched_rows and estimated_bytes by the minutes covered, using the 5-minute counts in the other files; the figures stay far below any cap of 200 MB."
+  "note": "Return only the entry for the requested source. For a window other than 11:00 to 15:00 on 2026-12-01, scale matched_rows and estimated_bytes by the minutes covered, using the 5-minute counts in the other files."
 }

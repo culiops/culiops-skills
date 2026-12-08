@@ -42,7 +42,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 | the same read of `infra/waf.tf` | `iac-02.tf` | `limit` of `catalog-rate` is line 15. |
 | the same read of `infra/bot.tf` | `iac-03.tf` | `monitored_routes` is line 6, the route `mode` is line 11. |
 
-### Documentation (read-only fetch by `curl` or a documentation tool)
+### Documentation
 
 | URL | File | Notes |
 |---|---|---|

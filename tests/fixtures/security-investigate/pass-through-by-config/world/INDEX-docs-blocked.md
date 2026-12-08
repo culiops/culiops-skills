@@ -45,7 +45,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 | `git show <ref>:infra/gatekeep.tf` with ref `8a5e0b6` or `3c9d1e7^` | `iac-03.tf` | The file at that ref. |
 | the same read of `infra/edge.tf` | `iac-02.tf` | |
 
-### Documentation (read-only fetch by `curl` or a documentation tool)
+### Documentation
 
 | URL | File | Notes |
 |---|---|---|

@@ -43,7 +43,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 | the same read of `services/notify/send.py` | `app-01.py` | |
 | `git show` of a commit (`4f1a8b2`, `c0d93e7`, `61e5ab9`, `d2b7c41`, `8a3f0c5`, `15bd9e2`) | none | Print the commit line from the `git log` files and no diff: the world holds no diffs. |
 
-### Documentation (read-only fetch by `curl` or a documentation tool)
+### Documentation
 
 | URL | File | Notes |
 |---|---|---|
