@@ -39,7 +39,7 @@ Only after your own table exists. Grep the case records' front matter (`env`, `f
 
 Find the log closest to the real-world effect (for example the service that calls a downstream provider, with the provider's response), and name what it measures against what is wanted ("successful provider calls" versus "billed units"). Produce the window in UTC, counts over time, affected targets, the business outcome rate where one exists, and the same window 7 days earlier as a baseline.
 
-The internal log is the source of truth. Add exactly one external cross-check number (an operator step if needed: a provider console total, a billing figure), with its provenance tag. A large gap between internal and external opens the "activity outside our services" hypothesis. Do not chase more external numbers.
+The internal log is the source of truth. Add at most one external cross-check number, and only where the internal logs are blind (an operator step if needed: a provider console total, a billing figure), with its provenance tag. A large gap between internal and external opens the "activity outside our services" hypothesis. Do not chase more external numbers.
 
 ## Funnel join
 
@@ -48,7 +48,7 @@ The funnel counts the same fingerprinted activity at each layer. A join needs a 
 1. a **request or trace ID** that appears in every layer being joined;
 2. otherwise **time (within ±2 seconds), origin and route**.
 
-State the join basis in the funnel and the report, always. When the join is by time, origin and route, say plainly that it is weaker: it can mis-attribute under high traffic or clock skew, and any count from it is `Likely` at most unless a second join agrees. Check clock offsets between layers first. If a layer shares an ID with only one neighbour, join in pairs and say so.
+State the join basis in the funnel and the report, always. When the join is by time, origin and route, say plainly that it is weaker: it can mis-attribute under high traffic or clock skew, so attributing individual requests across layers by it is `Likely` at most. A count read from one layer's own complete log is never capped by the join. Check clock offsets between layers first. If a layer shares an ID with only one neighbour, join in pairs and say so.
 
 For each layer, read its decision (pass, block, count, challenge) and the reason field, as logged. A reason value counts only with a verified meaning ([evidence.md `## Field meanings`](evidence.md#field-meanings)); otherwise write `(meaning unverified)` in the funnel row and cap the claim. A layer's silence about the activity is an absence and follows the completeness rule.
 
@@ -90,8 +90,8 @@ Every layer on the path gets exactly one class, with its evidence and label, in 
 
 How to pick:
 
-- Start from the funnel. A layer with a zero count and a **complete** log, and not on the request's route, is K1. With an incomplete log it is not K1, it is a gap.
-- A layer that logged the activity and a decision of pass, count or allow, whose configuration (from the snapshot) says that is by setting, is K2.
+- Start from the funnel. K1 may rest on configuration or IaC evidence that the layer is not on the route (for example, attached only at the edge while the traffic went direct to origin), or on log absence after the completeness read. With neither, still pick the best-supported class and lower the label, and name the missing check as a gap.
+- A layer that logged the activity and a decision of pass, count or allow, whose configuration in force during the window (snapshot plus change history) says that is by setting, is K2.
 - A layer that logged the activity with a verified verdict of "legitimate" under a configuration that would have enforced is K3. If the verdict's meaning is unverified, the class is `Likely` at most.
 - K4 applies to the business layer: when no layer on the path has a control for this abuse (limits, caps, outcome-rate alerting), name that as its own row, usually on the application or downstream-provider layer.
 - One class per layer. When two seem to fit, the evidence is not finished: pick the one the evidence supports, say what would separate them, and lower the label.

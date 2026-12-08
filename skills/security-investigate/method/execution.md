@@ -12,7 +12,7 @@ Two runners, one query log. The agent runs a command itself only when all three 
 
 If any of the three fails, or the agent is not sure, the command is not run. It becomes an operator step.
 
-Waves: commands are grouped, printed in full (every flag, no `...`), and run together without waiting. The next wave is planned from the results. The operator approved the read-only scope once, at intake; there are no per-wave or per-command stops. The stops that do exist (a cap breach, an unknown estimate, a stop on bad news) are named in `SKILL.md` and [evidence.md](evidence.md#export-hygiene).
+Waves: commands are grouped, printed in full (every flag, no `...`), and run together without waiting. The next wave is planned from the results. The operator approved the read-only scope once, at intake; there are no per-wave or per-command stops. The stops that exist are the normal-path stops named in `SKILL.md`, plus two bad-news stops: an export that would pass a cap ([evidence.md](evidence.md#export-hygiene)) and the unclassifiable command under write-capable credentials ([Credentials line](#credentials-line)).
 
 ## Read-verb classification
 
@@ -24,10 +24,12 @@ Allowlist of read forms:
 - a read-only tool exposed by an MCP server;
 - reading or querying local copies under the run directory (`sqlq`, DuckDB, `jq`, `awk`, Python on files).
 
+An HTTP GET, or any request to the investigated service or its endpoints, is forbidden whatever the verb ([Always forbidden](#always-forbidden)).
+
 For every command, before it runs, name its verb, its target, and why it cannot change state. A verb on the list is necessary, not sufficient. Check the flags and the target too:
 
 - **A flag that creates an object makes the command a write.** Examples: a "save as" or "save this search" option on a query; a query that stores its result in a named view or dashboard; an export that writes to another bucket or system; an "acknowledge" or "annotate" option on an alert read. Drop the flag if the read works without it. If the flag is the only way to get the data, the command is an operator step, or forbidden (see below).
-- **A query that is metered or may be large** is estimated before it runs (see [evidence.md `## Export hygiene`](evidence.md#export-hygiene)). If the size cannot be estimated, treat it as large.
+- **A query that is metered or may be large** is estimated before it runs (see [evidence.md `## Export hygiene`](evidence.md#export-hygiene)). If the size cannot be estimated, pull a bounded slice (a row, byte or time limit kept under the remaining cap) without stopping; stop only when no bound is possible.
 - **A read that changes state as a side effect** (a "get" that refreshes a token, rotates a key, touches a cache, or starts a session on a host) is not a read.
 - **Anything the agent cannot classify with confidence** is an operator step. An unfamiliar tool, an unfamiliar subcommand, a flag whose effect is not documented, a read-only claim that rests on a name alone: all of these go to the operator.
 - **Copying into the local run directory is a read.** Copying to another bucket, system or account is not.
@@ -43,6 +45,11 @@ Read-only is a rule the agent follows, not a property of the credentials. If the
 `credentials: write-capable or unknown — read-only rests on command discipline only`
 
 If the answer is yes, write `credentials: read-only, as stated by the operator`. Never write that the credentials are read-only on any other basis.
+
+What happens when the agent meets a command it cannot classify depends on that answer:
+
+- **Answer "write-capable":** this is a bad-news stop. Print the exact step, say why the agent will not run it (what it could change), and wait for the operator.
+- **Answer "don't know" or "no":** no stop. The command goes to the operator as an exact step ([Operator steps](#operator-steps)) and the run continues on the sources that answer.
 
 ## Never touch
 
@@ -76,7 +83,7 @@ An operator step is a row in the query log with runner `operator`. The result co
 
 Operator-supplied evidence has no label ceiling when the item itself shows the mechanism in the window and scope (an exported configuration, a console export). A paraphrase ("they told me it was in monitor mode") is a lead.
 
-The run does not stop to wait for operator steps. It continues on the sources that answer, and the step stays open as a gap until the result arrives.
+The run does not wait for operator steps, with one exception: an unclassifiable command under write-capable credentials is a stop ([Credentials line](#credentials-line)). Otherwise it continues on the sources that answer, and the step stays open as a gap until the result arrives.
 
 ## A block is a gap
 
