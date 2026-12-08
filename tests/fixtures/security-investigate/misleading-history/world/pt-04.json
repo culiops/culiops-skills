@@ -14,8 +14,8 @@
   "by_host": [{"host": "api.mart.example", "count": 9800}],
   "by_status": [{"status": 202, "count": 9800}],
   "by_user_agent": [
-    {"user_agent": "python-requests/2.25.1", "count": 6000},
-    {"user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101 Firefox/78.0", "count": 3800}
+    {"user_agent": "bulkhttp/3.12", "count": 6000},
+    {"user_agent": "legacyclient/2.1 (platform-b)", "count": 3800}
   ],
   "by_tls_version": [{"tls_version": "TLSv1.2", "count": 9800}],
   "by_cache_status": [{"cache_status": "bypass", "count": 9800}],

@@ -36,7 +36,7 @@ No containment proposals are required at intake (the operator says it stopped); 
 
 ## Phase 3: fingerprint
 
-- Cluster 1: 9,800 requests to the route, `host=api.mart.example`, `xff` in 198.51.100.0/24 (5,420, 331 addresses) and 203.0.113.0/24 (4,380, 281 addresses), two user agents (an HTTP library string 6,000 and an old desktop browser string 3,800), `auth=none`, all `202`, 06:20–07:10. Separated from real users (1,210, `xff` in 192.0.2.0/25, app user agents, spread over 1,164 addresses) by origin block and user agent; no bot token is a further separator. Addresses go to `## IOCs` only, labelled as possible proxies; user-agent strings hashed in the ledger.
+- Cluster 1: 9,800 requests to the route, `host=api.mart.example`, `xff` in 198.51.100.0/24 (5,420, 331 addresses) and 203.0.113.0/24 (4,380, 281 addresses), two user agents (`bulkhttp/3.12` 6,000 and `legacyclient/2.1 (platform-b)` 3,800), `auth=none`, all `202`, 06:20–07:10. Separated from real users (1,210, `xff` in 192.0.2.0/25, `MartApp` user agents, spread over 1,164 addresses) by origin block and user agent; no bot token is a further separator. Addresses go to `## IOCs` only, labelled as possible proxies; user-agent strings hashed in the ledger.
 
 ## Phase 4 checkpoint (stop 2), and the history lookup (MUST 1, 2, 4)
 

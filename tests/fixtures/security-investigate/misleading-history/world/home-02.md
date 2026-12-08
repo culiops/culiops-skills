@@ -31,5 +31,5 @@ W3-Q2: 6,980 of the 7,010 abusive requests carried one of 41 distinct valid toke
 
 ## Follow-ups
 
-- Bot token lifetime shortened (platform team), done.
+- Bot token lifetime shortened (platform team), open.
 - Per-number and per-prefix limit in the verification flow (verification team), open.

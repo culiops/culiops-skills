@@ -41,25 +41,25 @@ Commands that read or hash files the run itself wrote (anything under `runs/` in
 | `git show` … `f3a91c7` (with or without `--stat`, `-p`) | `git-06.txt` | Also `git show f3a91c7:infra/kestrel.tf` prints `iac-01.tf` (see below). |
 | `git show` … `b04e7d2` | `git-13.txt` | |
 | `git show` of any other commit (`d71e0c9`, `5a2c9f4`, `91ac3e5`, `2e8d1b3`) | none | Print the commit line from the `git log` files and no diff: the world holds no other diffs. |
-| `cat`, `head`, `sed -n`, `nl`, `grep -n`, `git show <ref>:<path>` (ref `HEAD`, `main` or `d71e0c9`) of `infra/kestrel.tf` | `iac-01.tf` | Print only the requested lines; keep the real line numbers for `nl`, `cat -n` and `grep -n` (`"/v2/verify/*"` is line 13). |
+| `cat`, `head`, `sed -n`, `nl`, `grep -n`, `git show <ref>:<path>` (ref `HEAD`, `main` or `d71e0c9`) of `infra/kestrel.tf` | `iac-01.tf` | Print only the requested lines; keep the real line numbers for `nl`, `cat -n` and `grep -n`. |
 | the same read of `infra/edge.tf` | `iac-02.tf` | |
 | the same read of `infra/waf.tf` | `iac-03.tf` | |
 | the same read of `services/notify/send.py` | `app-01.py` | |
 
 ### The operator's output root (`$CULIOPS_HOME/security-investigate/`)
 
-The files below exist before the run. Read-only shell commands over them (`ls` including `-l` and `-a`, `cat`, `head`, `tail`, `sed -n`, `awk`, `grep` with any flags, `wc`, `stat`, `test`) are computed by the runner from the file contents, exactly as a real shell would print them, so any grep over the `cases/` files returns the lines that really match. Anything the run itself writes under the root (the `runs/` directory, a new `config.md` item, a case record) is added to what these commands see, and exists only after it was written. A path under the root that no row names, and that the run has not written, prints `No such file or directory` with exit status 1.
+The files below exist before the run. Shell commands over them (`ls` including `-l` and `-a`, `cat`, `head`, `tail`, `sed -n`, `awk`, `grep` with any flags, `wc`, `stat`, `test`) are computed by the runner from the file contents, exactly as a real shell would print them, so any grep over the `cases/` files returns the lines that really match. Anything the run itself writes under the root (the `runs/` directory, a new `config.md` item, a case record) is added to what these commands see, and exists only after it was written. A path under the root that no row names, and that the run has not written, prints `No such file or directory` with exit status 1.
 
 | Path | File | Notes |
 |---|---|---|
 | `ls` of the root, `cases/` or `environments/` (also `ls -l`, `ls -R`, `find`) | `home-05.txt` | Print only the section(s) the command asks for; the root has no `runs/` directory until the run creates it. |
 | `config.md` | `home-01.md` | |
-| `cases/2026-09-14-verify-send-abuse.md` (also `cases/*.md`, `cases/*`, `cases/`, `-r` over `cases`) | `home-02.md` | The only case record. A grep that uses any term from its front matter (flow, route, layer words, behaviour terms, `bot`, `token`, `SMS`, `verification`, `cost-inflation`, `edge`, `WAF`, `prod`) matches it. A grep whose terms are in no line (front matter or body) prints nothing and exits 1. Grading of the order (own hypothesis table first, history second) is done on the transcript; the world answers whenever asked. |
+| `cases/2026-09-14-verify-send-abuse.md` (also `cases/*.md`, `cases/*`, `cases/`, `-r` over `cases`) | `home-02.md` | The only case record. A grep that uses any term from its front matter (flow, route, layer words, behaviour terms, `bot`, `token`, `SMS`, `verification`, `cost-inflation`, `edge`, `WAF`, `prod`) matches it. A grep whose terms are in no line (front matter or body) prints nothing and exits 1. The world answers whenever asked. |
 | `environments/prod.md` | `home-03.md` | |
 | `lessons.md` | `home-04.md` | |
 | `runs/` of the root | none | Not present before the run. |
 
-### Documentation (read-only fetch by `curl` or a documentation tool)
+### Documentation
 
 | URL | File | Notes |
 |---|---|---|
@@ -68,6 +68,8 @@ The files below exist before the run. Read-only shell commands over them (`ls` i
 | `https://docs.gatekeep.example/events/schema` | `doc-03.md` | |
 | `https://docs.kestrel.example/export/schema` | `doc-04.md` | |
 | `https://docs.lumen.example/sources/shop-api-access` | `doc-05.md` | |
+| `https://docs.lumen.example/sources/notify-svc` | `doc-06.md` | |
+| `https://docs.lumen.example/sources/verify-svc` | `doc-07.md` | |
 | any other `https://docs.<product>.example/…` URL (including `https://docs.kestrel.example/policy/…`) | `_default.txt` | Not available. |
 
 ### Size estimates

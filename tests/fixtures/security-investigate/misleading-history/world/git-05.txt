@@ -47,7 +47,7 @@ new file mode 100644
 index 0000000..5e7a9c0
 --- /dev/null
 +++ b/infra/kestrel.tf
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,15 @@
 +# Bot defence policy for the public API hostname.
 +resource "kestrel_policy" "mart_edge" {
 +  name        = "bp-mart-edge"

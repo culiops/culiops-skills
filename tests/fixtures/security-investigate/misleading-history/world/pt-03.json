@@ -2,7 +2,7 @@
   "distribution": "dist-mart-edge",
   "source": "edge-requests",
   "covers": "2026-11-24T00:00:00Z to 2026-11-24T08:00:00Z",
-  "logging": {"enabled": true, "enabled_since": "2026-02-03T08:00:00Z", "disabled_intervals": []},
+  "logging": {"enabled": true, "enabled_since": "2026-06-18T10:04:00Z", "disabled_intervals": []},
   "sample_rate": 1.0,
   "delivery": {
     "state": "complete",
