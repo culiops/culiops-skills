@@ -34,4 +34,4 @@ Systems, accounts, routes and actions the run must not read from or act on, as g
 ## Pitfalls
 
 - <a trap met in a past run: a silently truncated export, a field that changes meaning between layers, a clock offset; with the run ID>
-- <a suspected-injection finding: source (system, field or page, UTC time) · sha256 of the string · neutral description; never the string itself; with the run ID>
+- <a suspected-injection finding: source (system, field or page, UTC time) · sha256 of the string · neutral description that reuses no distinctive word of the string; never the string itself; with the run ID>

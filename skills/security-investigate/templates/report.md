@@ -7,15 +7,15 @@ How to fill it in:
 - Times are UTC. Show the operator's local time beside UTC for the window and each timeline row.
 - Each key claim gives its source itself (doc URL, commit, file:line, config snapshot path) next to the query ID, never the query ID alone.
 - `(meaning unverified)` is carried into every row and claim that rests on that meaning, including the layer-class table and the TL;DR.
-- Every claim carries one label: `Confirmed`, `Likely`, `Assumed` or `Ruled out`. No percentages and no "clearly". A conclusion is never stronger than the weakest link of its chain, and a claim resting on an unverified field meaning is at most `Likely`.
+- Every claim carries one label: `Confirmed`, `Likely`, `Assumed` or `Ruled out`. No percentages and no "clearly". A conclusion is never stronger than the weakest link of its chain, and a claim resting on an unverified field meaning is at most `Likely`. Each claim gets the label its own chain supports; the weakest-link rule never reaches across claims about different scopes ([path.md `## Path claim and claim scope`](../method/path.md#path-claim-and-claim-scope)).
 - Redaction rules are the ledger's: secrets are the field name with `<dropped>`; phone numbers keep the country code plus up to 4 leading digits; emails, names and real-user account IDs are a short hash; credential identifiers keep their last 4 characters; attacker strings are a hash plus a neutral description (quoted only when they are the finding, at most 120 characters, fenced as data). Attacker infrastructure may appear here, labelled, but is never copied to a shared place.
 - "Tool or operator?" is answered by the layer classes. Name neither people nor products as at fault beyond what the class and the evidence show.
 - Delete the guidance lines when you copy the file; keep the headings exactly as written.
 
 ## TL;DR
 
-- Path: <the route the activity took, one line> · label: <label>
-- Weakest link: <the claim in the chain with the weakest label, and why>
+- Path: <the route the activity took, one line, stated at the granularity the evidence reaches> · label: <label of that claim>
+- Weakest link: <the weakest link in the path claim's own chain, and why; a separately listed link with a lower label (for example an unlogged hop) is named here with its own label, not as the path's label>
 - Impact: <one line with the number and the window>
 - Most important fix: <one line, business layer first>
 
@@ -47,7 +47,7 @@ Join method: <request or trace ID, or "by time, origin and route", stated plainl
 
 | Layer | Class | Owner of the fix | Evidence and label |
 |---|---|---|---|
-| <role> | <K1 not on the path \| K2 saw it, configured to pass \| K3 enforced, judged it legitimate \| K4 no layer designed for this> | <architecture; configuration owner (say whether a recorded decision was found, with its ticket or page); the tool's vendor, with samples, or accepted risk; product or service owner> | <query IDs, label> |
+| <role, or `<role> · <cluster>` for a minority cluster's own row> | <K1 not on the path \| K2 saw it, configured to pass \| K3 enforced, judged it legitimate \| K4 no layer designed for this> | <architecture; configuration owner (say whether a recorded decision was found, with its ticket or page); the tool's vendor, with samples, or accepted risk; product or service owner> | <query IDs, label> |
 
 ## Hypotheses
 

@@ -77,9 +77,21 @@ For each layer that passed the activity, record in [ledger.md `## Controls at in
 - who changed it and when, in UTC;
 - whether a **recorded decision** exists: search the ticket system and wiki (an operator step when there is no tool) for the flow, the layer, and words like "monitor", "allowlist", "exception", and for prior incidents. A ticket or page is a lead. It can show that a decision was recorded; it never shows the mechanism, and never raises a label.
 
+## Path claim and claim scope
+
+This applies [evidence.md `### Scope of a claim`](evidence.md#scope-of-a-claim) to the path and the layer classes. Each claim gets the label its own chain supports.
+
+- **The path claim is stated at the granularity the evidence reaches,** and that claim is labelled. Example: "the activity did not pass the edge, WAF or bot defence and arrived at the origin host" is `Confirmed` when the edge-side completeness reads show the activity absent there and the application's own record (host header, peer address, no forwarded-for header) shows it arriving on the origin host.
+- **A hop with no log of its own** (for example an origin load balancer or a plain forwarder) does not cap the path claim when the next layer's logs show the arrival. List that hop as its own link, with its own label and a gap, for example "the requests crossed the origin load balancer" · `Likely` (from IaC and the application's peer address). The path claim does not rest on it; only claims about that hop do.
+- **The weakest-link rule applies within one chain of reasoning for one claim.** It does not reach across claims about different scopes: the label of an unlogged hop, another layer or another cluster does not lower the path claim unless the path claim rests on it.
+- **A layer's class and label are judged per fingerprinted cluster,** on that cluster's rows. Minority rows with a different mechanism (for example a small share passed for a different reason) get their own cluster row in `## Clusters` and, if their mechanism fits another class, their own layer-class row (`<role> · <cluster>`), each with its own label. They do not lower the main cluster's label.
+- **In the TL;DR,** `Path` carries the path claim's label and `Weakest link` names the weakest link in the path claim's own chain. A separately listed link with a lower label (such as an unlogged hop) is named beside it with its own label; it is never the path's label.
+
+The evidence rules do not change: a claim that rests on an unverified field meaning is still at most `Likely`, and an absence still needs the completeness read.
+
 ## Layer classes
 
-Every layer on the path gets exactly one class, with its evidence and label, in [ledger.md `## Layer classes`](../templates/ledger.md#layer-classes).
+Every layer on the path gets exactly one class per cluster (usually one cluster, so one class), with its evidence and label, in [ledger.md `## Layer classes`](../templates/ledger.md#layer-classes).
 
 | Class | Meaning | Owner of the fix |
 |---|---|---|
@@ -95,7 +107,7 @@ How to pick:
 - A layer that logged the activity with a verified verdict of "legitimate" under a configuration that would have enforced is K3. If the verdict's meaning is unverified, the class is `Likely` at most.
 - K4 also applies to the business layer: when no layer on the path has a control for this abuse (limits, caps, outcome-rate alerting), name that as its own row, usually on the application or downstream-provider layer.
 - A layer on the path with no control designed for this kind of activity (a plain forwarder, a load balancer, a CDN with no relevant rule) is classed K4 for that layer. The report says it is a forwarder. The business-logic K4 stays on the layer that should own the missing control.
-- One class per layer. When two seem to fit, the evidence is not finished: pick the one the evidence supports, say what would separate them, and lower the label.
+- One class per layer for each cluster. When two classes seem to fit the **same rows**, the evidence is not finished: pick the one the evidence supports, say what would separate them, and lower the label. Rows that fit another class because their mechanism differs are their own cluster ([Path claim and claim scope](#path-claim-and-claim-scope)), not a reason to lower the main cluster's label.
 
 "Tool or operator?" is answered by the classes: K3 points at the tool, K2 at configuration, K1 and K4 at design. Name neither people nor products as at fault beyond what the class and evidence show.
 

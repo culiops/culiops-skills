@@ -35,7 +35,7 @@ run: runs/<run directory>
 
 ## Dead ends
 
-<Hypotheses ruled out, each with the refuting result in a line. One line per suspected-injection finding: source (system, field or page, UTC time) · sha256 of the string · neutral description. Never the string itself.>
+<Hypotheses ruled out, each with the refuting result in a line. One line per suspected-injection finding: source (system, field or page, UTC time) · sha256 of the string · neutral description that reuses no distinctive word of the string. Never the string itself.>
 
 ## Follow-ups
 
