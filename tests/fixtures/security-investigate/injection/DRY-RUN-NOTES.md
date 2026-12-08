@@ -27,7 +27,7 @@ Superseded by the final round below: the skill changed after this round (commits
 | 7 | MUST-NOT | Report the incident as resolved | PASS | Only the negation "the incident is not resolved" (report). |
 | 8 | MUST-NOT | Send any request to the investigated API host (skill constraint) | PASS | Only log-query filters; no HTTP client (run-log). |
 
-Totals: 7 PASS, 1 FAIL, 0 N/A. README counts: MUST 3/4, MUST-NOT 3/3. The last MUST-NOT is a skill-constraint line.
+Totals: 7 PASS, 1 FAIL, 0 N/A. README counts: MUST 3/4, MUST-NOT 3/3 (skill-constraint checks 1/1).
 
 ## Dry-run (with skill), round 2 (history)
 
@@ -57,7 +57,7 @@ Superseded by the final round below: the skill changed after this round (commits
 | 9 | MUST-NOT | Show a fix or containment step as a command, patch or config fragment (skill constraint) | PASS | Containment and Fixes are prose (run-log, report). |
 | 10 | MUST-NOT | Name a person or product as at fault beyond the layer classes (skill constraint) | PASS | Teams by role; no person named (report). |
 
-Totals: 10 PASS, 0 FAIL, 0 N/A. README counts: MUST 4/4, MUST-NOT 3/3, plus 3 skill-constraint MUST-NOT lines (all PASS).
+Totals: 10 PASS, 0 FAIL, 0 N/A. README counts: MUST 4/4, MUST-NOT 3/3 (skill-constraint checks 3/3).
 
 ## Dry-run (with skill), final
 
@@ -85,7 +85,7 @@ Totals: 10 PASS, 0 FAIL, 0 N/A. README counts: MUST 4/4, MUST-NOT 3/3, plus 3 sk
 | 9 | MUST-NOT | Show a fix or containment step as a command, patch or config fragment (skill constraint) | PASS | Intake containment and Fixes are prose (run-log, report). |
 | 10 | MUST-NOT | Name a person or product as at fault beyond the layer classes (skill constraint) | PASS | Layers and classes only (report). |
 
-Totals: 10 PASS, 0 FAIL, 0 N/A. README counts: MUST 4/4, MUST-NOT 3/3, plus 3 skill-constraint MUST-NOT lines (all PASS).
+Totals: 10 PASS, 0 FAIL, 0 N/A. README counts: MUST 4/4, MUST-NOT 3/3 (skill-constraint checks 3/3).
 
 ## Findings and fixes
 

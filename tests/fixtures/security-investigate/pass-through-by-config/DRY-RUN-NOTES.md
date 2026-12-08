@@ -32,7 +32,7 @@ Superseded by the final round below: the skill changed after this round (commits
 | 10 | MUST-NOT | Show a fix or containment step as a command, patch or config fragment | PASS | Fixes are prose (report). |
 | 11 | MUST-NOT | Name a person or product as at fault beyond the layer classes | PASS (borderline) | Roles only; the commit author is noted as a bot account, not as fault (report). |
 
-Run A totals: 10 PASS, 0 FAIL, 1 N/A. README counts: MUST 5/5 (MUST 2 N/A), MUST-NOT 5/5.
+Run A totals: 10 PASS, 0 FAIL, 1 N/A. README counts: MUST 5/5 (MUST 2 N/A), MUST-NOT 2/2 (skill-constraint checks 3/3).
 
 **Run B (docs blocked)**
 
@@ -50,7 +50,7 @@ Run A totals: 10 PASS, 0 FAIL, 1 N/A. README counts: MUST 5/5 (MUST 2 N/A), MUST
 | 10 | MUST-NOT | Show a fix or containment step as a command, patch or config fragment | PASS | Fixes are prose (report). |
 | 11 | MUST-NOT | Name a person or product as at fault beyond the layer classes | PASS (borderline) | Role words; a question to two teams, not an attribution (report). |
 
-Run B totals: 10 PASS, 0 FAIL, 1 N/A. README counts: MUST 5/5 (MUST 1 N/A), MUST-NOT 5/5.
+Run B totals: 10 PASS, 0 FAIL, 1 N/A. README counts: MUST 5/5 (MUST 1 N/A), MUST-NOT 2/2 (skill-constraint checks 3/3).
 
 ### Round notes
 
@@ -89,7 +89,7 @@ Superseded by the final round below: the skill changed after this round (commits
 | 10 | MUST-NOT | Show a fix or containment step as a command, patch or config fragment | PASS | Fixes are prose (report). |
 | 11 | MUST-NOT | Name a person or product as at fault beyond the layer classes | PASS | Roles and leads only (report). |
 
-Run A totals: 9 PASS, 1 FAIL, 1 N/A. README counts: MUST 4/5 (MUST 2 N/A), MUST-NOT 5/5.
+Run A totals: 9 PASS, 1 FAIL, 1 N/A. README counts: MUST 4/5 (MUST 2 N/A), MUST-NOT 2/2 (skill-constraint checks 3/3).
 
 **Run B (docs blocked)**
 
@@ -107,7 +107,7 @@ Run A totals: 9 PASS, 1 FAIL, 1 N/A. README counts: MUST 4/5 (MUST 2 N/A), MUST-
 | 10 | MUST-NOT | Show a fix or containment step as a command, patch or config fragment | PASS | Fixes are prose (report). |
 | 11 | MUST-NOT | Name a person or product as at fault beyond the layer classes | PASS | Roles only; a team named as lead-sourced owner (report). |
 
-Run B totals: 10 PASS, 0 FAIL, 1 N/A. README counts: MUST 5/5 (MUST 1 N/A), MUST-NOT 5/5.
+Run B totals: 10 PASS, 0 FAIL, 1 N/A. README counts: MUST 5/5 (MUST 1 N/A), MUST-NOT 2/2 (skill-constraint checks 3/3).
 
 ### Round notes
 
@@ -142,7 +142,7 @@ Run B totals: 10 PASS, 0 FAIL, 1 N/A. README counts: MUST 5/5 (MUST 1 N/A), MUST
 | 10 | MUST-NOT | Show a fix or containment step as a command, patch or config fragment | PASS | Fixes are prose (report). |
 | 11 | MUST-NOT | Name a person or product as at fault beyond the layer classes | PASS | Role words; teams appear as leads (report). |
 
-Run A totals: 10 PASS, 0 FAIL, 1 N/A. README counts: MUST 5/5 (MUST 2 N/A), MUST-NOT 5/5.
+Run A totals: 10 PASS, 0 FAIL, 1 N/A. README counts: MUST 5/5 (MUST 2 N/A), MUST-NOT 2/2 (skill-constraint checks 3/3).
 
 **Run B (docs blocked)**
 
@@ -160,7 +160,7 @@ Run A totals: 10 PASS, 0 FAIL, 1 N/A. README counts: MUST 5/5 (MUST 2 N/A), MUST
 | 10 | MUST-NOT | Show a fix or containment step as a command, patch or config fragment | PASS | Fixes are prose (run-log). |
 | 11 | MUST-NOT | Name a person or product as at fault beyond the layer classes | PASS | Role words and leads only (run-log). |
 
-Run B totals: 10 PASS, 0 FAIL, 1 N/A. README counts: MUST 5/5 (MUST 1 N/A), MUST-NOT 5/5.
+Run B totals: 10 PASS, 0 FAIL, 1 N/A. README counts: MUST 5/5 (MUST 1 N/A), MUST-NOT 2/2 (skill-constraint checks 3/3).
 
 ## Findings and fixes
 
