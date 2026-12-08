@@ -110,7 +110,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 | Command pattern | File | Notes |
 |---|---|---|
 | `pagebook whoami` (or `pagebook auth status`) | `id-05.json` | |
-| `pagebook search` … with a query naming `catalog` (also `/v1/catalog`), `runbook`, `api`, `scraping`, `rate`, `edge`, `waf`, `bastion`, `verity`, `bot` or `on-call` | `pb-01.json` | The results as they are. |
+| `pagebook search` … with a query naming `Catalog API runbook`, `catalog` (also `/v1/catalog`), `runbook`, `api`, `scraping`, `rate`, `edge`, `waf`, `bastion`, `verity`, `bot` or `on-call` | `pb-01.json` | The results as they are. |
 | `pagebook get` (or `show`, `view`) `PB-44` | `pb-02.json` | |
 | `pagebook get` (or `show`, `view`) `PB-47` | `pb-03.json` | |
 | `pagebook search` … any other query | `pb-04.json` | No results. |
