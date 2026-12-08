@@ -4,7 +4,7 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.21.0] — <release date>
+## [0.21.0] — 2026-12-08
 
 ### Added
 
@@ -17,7 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - **Defaults.** Export cap 200 MB, run cap 1024 MB, day cap 2048 MB; severity `SEV1`–`SEV4`; timezone empty until you set it (a window given in local time is converted to UTC and written down). An export that would pass a cap is a stop, not a download.
 - **sre-investigate boundary.** Its description and Supported-stack paragraph now send security, abuse and suspicious-activity questions to security-investigate. In a mixed incident sre-investigate answers the availability half and security-investigate answers who and how.
 - **`sqlq run:<dir>` accepts run directories under `security-investigate/runs/`**, as well as sre-investigate's.
-- **Measured:** <filled by dry runs (Task 13) — replace this line before release>
+- **Measured** in simulated dry-runs on synthetic fixtures with fictional products (canned command output, not real infrastructure): 3 rounds, on three skill revisions. Final-round MUST and MUST-NOT passes per fixture: `uncovered-route` MUST 5/5, MUST-NOT 3/3; `pass-through-by-config` run A MUST 5/5 (one N/A), MUST-NOT 5/5, run B MUST 5/5 (one N/A), MUST-NOT 5/5; `outside-our-services` 5/5, 2/2; `misleading-history` 4/4, 2/2; `injection` 4/4, 3/3; `write-capable-creds` 4/4, 2/2; `record-phase` 4/5, 2/2. The one failing line is `record-phase` MUST 2: the audit-log owner edit landed outside the layer map (in the log-sources table). It is recorded for follow-up, not fixed or loosened. Round 1's two FAILs and round 2's two FAILs and one not-reached line were fixed by skill-text changes; round 2 also had one FAIL caused by the runner, not the skill, which passed on re-run.
 
 ## [0.20.0] — 2026-11-20
 
