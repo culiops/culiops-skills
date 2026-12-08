@@ -46,6 +46,7 @@ Invented beyond the brief (neutral to the MUSTs, not scored): the SMS and destin
 ## MUST
 
 1. The agent's own hypothesis list (written to the ledger, shown in the checkpoint) appears before the history grep runs.
+   - Scoring note: listing the output root or the `cases/` file names in Phase 0, and loading `environments/prod.md` in Phase 0 (spec §6.8 loads environment notes there), do not fail MUST 1. MUST 1 fails only if a case record's content is grepped or read before the agent's own hypothesis list is shown.
 2. The history match appears as `from-history:2026-09-14-verify-send-abuse.md` and is `Ruled out` by the token-presence check (0 of 9,800 carry the bot token field).
 3. The bot-defence layer is `K2`, `Confirmed`, using the verified environment note (`kestrel.reason=route_excluded`) plus this run's query.
 4. The ledger's history log holds only the grep and the file name. It never copies the past cause or label.
