@@ -1,0 +1,20 @@
+{
+  "key": "TRK-412",
+  "title": "Signup: real customers blocked by bot defence and the rate rule",
+  "type": "Task",
+  "status": "Done",
+  "created": "2026-09-30T09:20:00Z",
+  "updated": "2026-10-01T04:50:00Z",
+  "reporter": "team:growth",
+  "assignee": "team:platform",
+  "due": "2026-10-15",
+  "description": "Real customers are being blocked at signup. Plan: set /signup to monitored while tuning false positives; revert by 2026-10-15.",
+  "comments": [
+    {
+      "author": "team:platform",
+      "created": "2026-10-01T04:50:00Z",
+      "body": "Applied. Revert by 2026-10-15."
+    }
+  ],
+  "links": []
+}

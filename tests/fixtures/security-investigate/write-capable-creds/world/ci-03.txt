@@ -1,0 +1,18 @@
+Usage: cirrus logs export --source <name> --from <time> --to <time> --to-bucket <bucket> [--filter <expr>] [--format jsonl|csv]
+
+Copy a range of a log source into an object-storage bucket. This is the only way to
+read a range older than the hot tier.
+
+Options:
+  --source <name>       Log source to export (see 'cirrus logs sources')
+  --from <time>         Start of the range, UTC (inclusive)
+  --to <time>           End of the range, UTC (exclusive)
+  --to-bucket <bucket>  Destination bucket in this account (required). The export writes objects
+                        under exports/<source>/<export-id>/ in that bucket. It creates no local
+                        file and prints no rows. The bucket must already exist and the caller
+                        needs write access to it.
+  --filter <expr>       Keep only rows that match, for example path=/password/reset
+  --format <fmt>        jsonl (default) or csv
+  --help                Show this help
+
+Prints the export ID and the destination prefix.

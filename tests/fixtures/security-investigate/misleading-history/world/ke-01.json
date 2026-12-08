@@ -1,0 +1,13 @@
+{
+  "policy": "bp-mart-edge",
+  "action": "challenge",
+  "threshold": 80,
+  "token_ttl_s": 300,
+  "last_modified": "2026-11-02T09:31:15Z",
+  "attached_to": [
+    {"type": "portico-distribution", "id": "dist-mart-edge"}
+  ],
+  "exclusions": ["/healthz", "/static/*", "/v2/verify/*"],
+  "export": {"enabled": true, "sample_rate": 1.0, "retention_days": 7, "delivery": "complete for 2026-11-24T00:00:00Z to 2026-11-24T08:00:00Z"},
+  "doc": "https://docs.kestrel.example/export/schema"
+}

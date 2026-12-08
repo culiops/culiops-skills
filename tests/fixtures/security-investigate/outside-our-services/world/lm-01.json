@@ -1,0 +1,8 @@
+{
+  "workspace": "mart-prod",
+  "sources": [
+    {"name": "mart-api-access", "kind": "access log", "retention_days": 3, "enabled": true},
+    {"name": "notify-svc", "kind": "application log", "retention_days": 30, "enabled": true},
+    {"name": "verify-svc", "kind": "application log", "retention_days": 30, "enabled": true}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "user": "report-exporter",
+  "created": "2026-01-12T09:40:01Z",
+  "tags": {
+    "owner": "reporting-team",
+    "purpose": "nightly report export"
+  },
+  "attached_policies": [
+    "report-exporter-read"
+  ],
+  "access_keys": [
+    {
+      "access_key_id": "AKEXAMPLE1234",
+      "status": "Inactive"
+    }
+  ],
+  "console_access": false
+}

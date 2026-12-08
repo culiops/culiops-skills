@@ -1,0 +1,30 @@
+{
+  "id": "dist-market-edge",
+  "hostnames": [
+    "www.market.example"
+  ],
+  "origin": "lb-market-origin",
+  "routes": [
+    {
+      "path": "/*",
+      "origin": "lb-market-origin"
+    }
+  ],
+  "attachments": {
+    "waf": {
+      "type": "gatekeep-acl",
+      "id": "acl-market-edge"
+    },
+    "bot_defense": {
+      "type": "verity-site",
+      "id": "market-web"
+    }
+  },
+  "logging": {
+    "enabled": true,
+    "sample_rate": 1.0,
+    "source": "edge-requests"
+  },
+  "last_modified": "2026-11-04T08:10:00Z",
+  "doc": "https://docs.portico.example/logs/delivery-status"
+}

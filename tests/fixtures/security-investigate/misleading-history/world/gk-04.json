@@ -1,0 +1,14 @@
+{
+  "ruleset": "rs-mart-edge",
+  "query_id": "gq-6e02e8",
+  "covers": "2026-11-24T06:00:00Z to 2026-11-24T07:30:00Z",
+  "filter_note": "path=/v2/verify/send",
+  "count": 11010,
+  "by_action": [{"action": "allow", "count": 11010}, {"action": "block", "count": 0}, {"action": "count", "count": 0}],
+  "by_reason": [{"reason": "no_rule_matched", "count": 11010}],
+  "by_client_block": [
+    {"client_block": "198.51.100.0/24", "count": 5420},
+    {"client_block": "203.0.113.0/24", "count": 4380},
+    {"client_block": "192.0.2.0/25", "count": 1210}
+  ]
+}

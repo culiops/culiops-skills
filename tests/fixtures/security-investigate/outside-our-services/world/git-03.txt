@@ -1,0 +1,6 @@
+4f1a8b2 2026-11-12 notify: bump provider client to 4.3
+c0d93e7 2026-10-20 mart-api: log api_version on access lines
+61e5ab9 2026-06-03 infra: edge route for /v2/*
+d2b7c41 2024-02-19 infra: provider secret for notify-svc
+8a3f0c5 2024-02-12 notify: send verification SMS through the provider
+15bd9e2 2024-02-01 infra: edge distribution and WAF ACL

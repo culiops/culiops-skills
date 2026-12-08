@@ -1,0 +1,7 @@
+{
+  "trail": "enabled",
+  "covers": "2025-12-03T11:00:00Z to 2026-12-03T11:00:00Z",
+  "delivery": {"state": "complete"},
+  "retention_days": 400,
+  "event_classes": ["management", "iam"]
+}

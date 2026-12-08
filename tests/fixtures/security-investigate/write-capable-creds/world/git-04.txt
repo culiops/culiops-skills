@@ -1,0 +1,2 @@
+3be40a9 2026-08-19T08:02:11Z infra-bot gatekeep: add login rate rule
+71c2d5e 2026-03-02T10:28:05Z infra-bot gatekeep: baseline ACL for the shop edge

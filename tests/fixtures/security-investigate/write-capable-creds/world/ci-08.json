@@ -1,0 +1,16 @@
+{
+  "source": "shop-lb-access",
+  "fields": [
+    {"name": "ts", "type": "datetime", "description": "Time the load balancer received the request, UTC"},
+    {"name": "peer_addr", "type": "string", "description": "Address that connected to the load balancer"},
+    {"name": "xff", "type": "string", "description": "X-Forwarded-For header as received, empty when absent"},
+    {"name": "method", "type": "string", "description": "HTTP method"},
+    {"name": "path", "type": "string", "description": "Request path without the query string"},
+    {"name": "status", "type": "integer", "description": "Status the load balancer returned"},
+    {"name": "target_status", "type": "integer", "description": "Status the application returned"},
+    {"name": "ua", "type": "string", "description": "User-Agent header"},
+    {"name": "bytes", "type": "integer", "description": "Response size in bytes"},
+    {"name": "target_latency_ms", "type": "integer", "description": "Time the application took"}
+  ],
+  "doc": "https://docs.cirrus.example/logs/sources"
+}

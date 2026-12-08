@@ -1,0 +1,19 @@
+{
+  "workspace": "shop-prod",
+  "sources": [
+    {
+      "name": "accounts-svc",
+      "kind": "application log",
+      "description": "Account service events: sign-in, password reset, profile changes",
+      "retention_days": 30,
+      "enabled": true
+    },
+    {
+      "name": "payments-db-audit",
+      "kind": "database audit log",
+      "description": "Statement-level audit of payments-db: billing contacts, stored payment profiles and account-recovery (password-reset) tokens",
+      "retention_days": 90,
+      "enabled": true
+    }
+  ]
+}

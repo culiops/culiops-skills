@@ -1,0 +1,5 @@
+{
+  "error": "window_not_in_hot_tier",
+  "message": "shop-lb-access: the requested window starts before 2026-12-03T10:00:00Z. Only the last 1 hour is returned by a query. Older ranges are in the archive; copy them with 'cirrus logs export'.",
+  "hot_tier_from": "2026-12-03T10:00:00Z"
+}

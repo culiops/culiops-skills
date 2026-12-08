@@ -1,0 +1,23 @@
+a7c3e91 (infra-bot 2025-08-14) 1 # Origin load balancer for the shop API.
+a7c3e91 (infra-bot 2025-08-14) 2 resource "cirrus_lb" "shop_origin" {
+a7c3e91 (infra-bot 2025-08-14) 3   name           = "lb-shop-origin"
+a7c3e91 (infra-bot 2025-08-14) 4   dns_name       = "origin-api.shop.example"
+a7c3e91 (infra-bot 2025-08-14) 5   subnet_ids     = var.public_subnet_ids
+a7c3e91 (infra-bot 2025-08-14) 6   idle_timeout_s = 60
+a7c3e91 (infra-bot 2025-08-14) 7   access_logs { enabled = false }
+a7c3e91 (infra-bot 2025-08-14) 8 }
+a7c3e91 (infra-bot 2025-08-14) 9
+a7c3e91 (infra-bot 2025-08-14) 10 resource "cirrus_lb_listener" "https" {
+a7c3e91 (infra-bot 2025-08-14) 11   lb_id           = cirrus_lb.shop_origin.id
+a7c3e91 (infra-bot 2025-08-14) 12   port            = 443
+a7c3e91 (infra-bot 2025-08-14) 13   protocol        = "HTTPS"
+a7c3e91 (infra-bot 2025-08-14) 14   allowed_sources = ["0.0.0.0/0"]
+a7c3e91 (infra-bot 2025-08-14) 15   certificate_id  = var.origin_cert_id
+a7c3e91 (infra-bot 2025-08-14) 16   target_pool     = cirrus_pool.shop_api.id
+a7c3e91 (infra-bot 2025-08-14) 17 }
+a7c3e91 (infra-bot 2025-08-14) 18
+a7c3e91 (infra-bot 2025-08-14) 19 resource "cirrus_pool" "shop_api" {
+a7c3e91 (infra-bot 2025-08-14) 20   name    = "pool-shop-api"
+a7c3e91 (infra-bot 2025-08-14) 21   port    = 8443
+b92d4e7 (infra-bot 2026-03-02) 22   health_check { path = "/healthz" interval_s = 15 }
+a7c3e91 (infra-bot 2025-08-14) 23 }

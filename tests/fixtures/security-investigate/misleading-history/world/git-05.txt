@@ -1,0 +1,65 @@
+commit f3a91c7e20b6d4a8915c3f07be2d6a41c98e5b03
+Author: r.okafor
+Date:   2026-11-02T09:12:40Z
+
+    kestrel: exclude /v2/verify/* from scoring (web checkout false positives, PR #412)
+
+diff --git a/infra/kestrel.tf b/infra/kestrel.tf
+index 8c1e2a4..d93f0b7 100644
+--- a/infra/kestrel.tf
++++ b/infra/kestrel.tf
+@@ -10,6 +10,7 @@ resource "kestrel_policy" "mart_edge" {
+   exclusions = [
+     "/healthz",
+     "/static/*",
++    "/v2/verify/*",
+   ]
+
+   export { enabled = true  sample_rate = 1.0 }
+
+commit b04e7d2c71f9a3e5d806b2c4a19f7e03d5b8a6c1
+Author: s.mehta
+Date:   2026-09-22T14:05:11Z
+
+    kestrel: set bot token lifetime to 300 seconds
+
+diff --git a/infra/kestrel.tf b/infra/kestrel.tf
+index 5e7a9c0..8c1e2a4 100644
+--- a/infra/kestrel.tf
++++ b/infra/kestrel.tf
+@@ -3,6 +3,7 @@ resource "kestrel_policy" "mart_edge" {
+   name        = "bp-mart-edge"
+   action      = "challenge"
+   threshold   = 80
++  token_ttl_s = 300
+   attached_to = [portico_distribution.mart_edge.id]
+
+   # Paths that are not scored.
+
+commit 91ac3e5b08d27f4c6a193e50d8b7c2f41a09e6d3
+Author: infra-bot
+Date:   2026-06-18T10:01:09Z
+
+    infra: edge distribution, rule set and bot policy for the public API
+
+diff --git a/infra/kestrel.tf b/infra/kestrel.tf
+new file mode 100644
+index 0000000..5e7a9c0
+--- /dev/null
++++ b/infra/kestrel.tf
+@@ -0,0 +1,15 @@
++# Bot defence policy for the public API hostname.
++resource "kestrel_policy" "mart_edge" {
++  name        = "bp-mart-edge"
++  action      = "challenge"
++  threshold   = 80
++  attached_to = [portico_distribution.mart_edge.id]
++
++  # Paths that are not scored.
++  exclusions = [
++    "/healthz",
++    "/static/*",
++  ]
++
++  export { enabled = true  sample_rate = 1.0 }
++}

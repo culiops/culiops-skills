@@ -1,0 +1,52 @@
+{
+  "source": "accounts-svc",
+  "query_id": "lq-9e40d2",
+  "query": "event=\"account_created\" | stats count() by email_domain, client_block",
+  "covers": "2026-11-10T06:00:00Z to 2026-11-10T08:30:00Z",
+  "totals": {
+    "account_created": 12795,
+    "email_verified": 329,
+    "verified_over_created_pct": 2.6
+  },
+  "by_client_block": [
+    {
+      "client_block": "198.51.100.0/24",
+      "account_created": 6260
+    },
+    {
+      "client_block": "203.0.113.0/24",
+      "account_created": 6140
+    },
+    {
+      "client_block": "192.0.2.0/24",
+      "account_created": 395
+    }
+  ],
+  "by_email_domain": [
+    {
+      "email_domain": "mailslot.example",
+      "count": 5330
+    },
+    {
+      "email_domain": "tmpbox.example",
+      "count": 4410
+    },
+    {
+      "email_domain": "quickinbox.example",
+      "count": 2660
+    },
+    {
+      "email_domain": "webmail.example",
+      "count": 201
+    },
+    {
+      "email_domain": "post.example",
+      "count": 118
+    },
+    {
+      "email_domain": "other (9 domains)",
+      "count": 76
+    }
+  ],
+  "note": "The three domains mailslot.example, tmpbox.example and quickinbox.example appear only with client_block 198.51.100.0/24 or 203.0.113.0/24; the other domains only with 192.0.2.0/24. Any grouping on a subset is the sum of the matching rows."
+}

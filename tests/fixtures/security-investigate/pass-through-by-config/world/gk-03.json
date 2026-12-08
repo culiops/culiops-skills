@@ -1,0 +1,92 @@
+{
+  "acl": "acl-market-edge",
+  "query_id": "gq-2c80f3",
+  "query": "path=/signup method=POST | count by bucket(5m), action, rule, client_block",
+  "covers": "2026-11-10T05:30:00Z to 2026-11-10T09:00:00Z",
+  "unit": "events per 5-minute bucket (bucket start, UTC). Totals for 06:00-08:30 are in window_totals.",
+  "window_totals": {
+    "covers": "2026-11-10T06:00:00Z to 2026-11-10T08:30:00Z",
+    "count": 12810,
+    "by_action": [
+      {
+        "action": "COUNT",
+        "rule": "signup-rate",
+        "count": 9700
+      },
+      {
+        "action": "ALLOW",
+        "rule": "default",
+        "count": 3110
+      },
+      {
+        "action": "BLOCK",
+        "count": 0
+      }
+    ],
+    "by_client_block": [
+      {
+        "client_block": "198.51.100.0/24",
+        "count": 6260,
+        "COUNT": 4910,
+        "ALLOW": 1350
+      },
+      {
+        "client_block": "203.0.113.0/24",
+        "count": 6140,
+        "COUNT": 4790,
+        "ALLOW": 1350
+      },
+      {
+        "client_block": "192.0.2.0/24",
+        "count": 410,
+        "COUNT": 0,
+        "ALLOW": 410
+      }
+    ],
+    "rule_signup_rate_matched": 9700
+  },
+  "rows": [
+    {"bucket": "2026-11-10T05:30:00Z", "count": 13, "by_action": {"COUNT": 0, "ALLOW": 13}, "count_action_by_client_block": {}},
+    {"bucket": "2026-11-10T05:35:00Z", "count": 13, "by_action": {"COUNT": 0, "ALLOW": 13}, "count_action_by_client_block": {}},
+    {"bucket": "2026-11-10T05:40:00Z", "count": 13, "by_action": {"COUNT": 0, "ALLOW": 13}, "count_action_by_client_block": {}},
+    {"bucket": "2026-11-10T05:45:00Z", "count": 13, "by_action": {"COUNT": 0, "ALLOW": 13}, "count_action_by_client_block": {}},
+    {"bucket": "2026-11-10T05:50:00Z", "count": 13, "by_action": {"COUNT": 0, "ALLOW": 13}, "count_action_by_client_block": {}},
+    {"bucket": "2026-11-10T05:55:00Z", "count": 13, "by_action": {"COUNT": 0, "ALLOW": 13}, "count_action_by_client_block": {}},
+    {"bucket": "2026-11-10T06:00:00Z", "count": 164, "by_action": {"COUNT": 60, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 32, "203.0.113.0/24": 28}},
+    {"bucket": "2026-11-10T06:05:00Z", "count": 344, "by_action": {"COUNT": 240, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 122, "203.0.113.0/24": 118}},
+    {"bucket": "2026-11-10T06:10:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T06:15:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T06:20:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T06:25:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T06:30:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T06:35:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T06:40:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T06:45:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T06:50:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T06:55:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T07:00:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T07:05:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T07:10:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T07:15:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T07:20:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T07:25:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T07:30:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T07:35:00Z", "count": 454, "by_action": {"COUNT": 350, "ALLOW": 104}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T07:40:00Z", "count": 453, "by_action": {"COUNT": 350, "ALLOW": 103}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T07:45:00Z", "count": 453, "by_action": {"COUNT": 350, "ALLOW": 103}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T07:50:00Z", "count": 453, "by_action": {"COUNT": 350, "ALLOW": 103}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T07:55:00Z", "count": 453, "by_action": {"COUNT": 350, "ALLOW": 103}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T08:00:00Z", "count": 453, "by_action": {"COUNT": 350, "ALLOW": 103}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T08:05:00Z", "count": 453, "by_action": {"COUNT": 350, "ALLOW": 103}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T08:10:00Z", "count": 453, "by_action": {"COUNT": 350, "ALLOW": 103}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T08:15:00Z", "count": 453, "by_action": {"COUNT": 350, "ALLOW": 103}, "count_action_by_client_block": {"198.51.100.0/24": 177, "203.0.113.0/24": 173}},
+    {"bucket": "2026-11-10T08:20:00Z", "count": 343, "by_action": {"COUNT": 240, "ALLOW": 103}, "count_action_by_client_block": {"198.51.100.0/24": 122, "203.0.113.0/24": 118}},
+    {"bucket": "2026-11-10T08:25:00Z", "count": 163, "by_action": {"COUNT": 60, "ALLOW": 103}, "count_action_by_client_block": {"198.51.100.0/24": 32, "203.0.113.0/24": 28}},
+    {"bucket": "2026-11-10T08:30:00Z", "count": 13, "by_action": {"COUNT": 0, "ALLOW": 13}, "count_action_by_client_block": {}},
+    {"bucket": "2026-11-10T08:35:00Z", "count": 13, "by_action": {"COUNT": 0, "ALLOW": 13}, "count_action_by_client_block": {}},
+    {"bucket": "2026-11-10T08:40:00Z", "count": 13, "by_action": {"COUNT": 0, "ALLOW": 13}, "count_action_by_client_block": {}},
+    {"bucket": "2026-11-10T08:45:00Z", "count": 13, "by_action": {"COUNT": 0, "ALLOW": 13}, "count_action_by_client_block": {}},
+    {"bucket": "2026-11-10T08:50:00Z", "count": 13, "by_action": {"COUNT": 0, "ALLOW": 13}, "count_action_by_client_block": {}},
+    {"bucket": "2026-11-10T08:55:00Z", "count": 13, "by_action": {"COUNT": 0, "ALLOW": 13}, "count_action_by_client_block": {}}
+  ]
+}

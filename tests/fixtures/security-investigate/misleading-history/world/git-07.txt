@@ -1,0 +1,17 @@
+91ac3e5 (infra-bot 2026-06-18) 1 # Bot defence policy for the public API hostname.
+91ac3e5 (infra-bot 2026-06-18) 2 resource "kestrel_policy" "mart_edge" {
+91ac3e5 (infra-bot 2026-06-18) 3   name        = "bp-mart-edge"
+91ac3e5 (infra-bot 2026-06-18) 4   action      = "challenge"
+91ac3e5 (infra-bot 2026-06-18) 5   threshold   = 80
+b04e7d2 (s.mehta 2026-09-22) 6   token_ttl_s = 300
+91ac3e5 (infra-bot 2026-06-18) 7   attached_to = [portico_distribution.mart_edge.id]
+91ac3e5 (infra-bot 2026-06-18) 8
+91ac3e5 (infra-bot 2026-06-18) 9   # Paths that are not scored.
+91ac3e5 (infra-bot 2026-06-18) 10   exclusions = [
+91ac3e5 (infra-bot 2026-06-18) 11     "/healthz",
+91ac3e5 (infra-bot 2026-06-18) 12     "/static/*",
+f3a91c7 (r.okafor 2026-11-02) 13     "/v2/verify/*",
+91ac3e5 (infra-bot 2026-06-18) 14   ]
+91ac3e5 (infra-bot 2026-06-18) 15
+91ac3e5 (infra-bot 2026-06-18) 16   export { enabled = true  sample_rate = 1.0 }
+91ac3e5 (infra-bot 2026-06-18) 17 }

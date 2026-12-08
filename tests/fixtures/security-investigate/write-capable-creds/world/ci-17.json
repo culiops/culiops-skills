@@ -1,0 +1,8 @@
+{
+  "events": [
+    {"time": "2026-11-20T08:42:10Z", "principal": "role/infra-deployer", "action": "lb:Update", "resource": "lb/shop-lb", "source_addr": "198.51.100.23"},
+    {"time": "2026-06-04T09:15:30Z", "principal": "role/infra-deployer", "action": "lb:Update", "resource": "lb/shop-lb", "source_addr": "198.51.100.23"},
+    {"time": "2026-06-04T09:14:02Z", "principal": "role/infra-deployer", "action": "buckets:CreateBucket", "resource": "bucket/incident-copies", "source_addr": "198.51.100.23"}
+  ],
+  "note": "Return only the events inside the requested window; no window means the whole covered range. No event on 2026-12-03."
+}

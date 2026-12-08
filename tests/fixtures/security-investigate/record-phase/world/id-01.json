@@ -1,0 +1,11 @@
+{
+  "tool": "cirrus",
+  "principal": "role/investigator-ro",
+  "account": "mart-prod",
+  "attached_policies": [
+    "audit-read",
+    "iam-read",
+    "storage-metadata-read"
+  ],
+  "session_expires": "2026-12-05T22:00:00Z"
+}

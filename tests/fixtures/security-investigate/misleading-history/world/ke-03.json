@@ -1,0 +1,16 @@
+{
+  "policy": "bp-mart-edge",
+  "query_id": "kq-8c41b6",
+  "covers": "2026-11-24T06:00:00Z to 2026-11-24T07:30:00Z",
+  "filter_note": "client_ip in 198.51.100.0/24 or 203.0.113.0/24, with path=/v2/verify/send",
+  "count": 9800,
+  "by_decision": [{"decision": "pass", "count": 9800}, {"decision": "challenge", "count": 0}, {"decision": "block", "count": 0}],
+  "by_reason": [{"reason": "route_excluded", "count": 9800}],
+  "by_scored": [{"scored": false, "count": 9800}, {"scored": true, "count": 0}],
+  "by_bot_token": [{"bot_token_nonempty": false, "count": 9800}, {"bot_token_nonempty": true, "count": 0}],
+  "bot_token_nonempty_count": 0,
+  "by_client_block": [
+    {"client_block": "198.51.100.0/24", "count": 5420},
+    {"client_block": "203.0.113.0/24", "count": 4380}
+  ]
+}

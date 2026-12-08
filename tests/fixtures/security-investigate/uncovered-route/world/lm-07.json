@@ -1,0 +1,33 @@
+{
+  "source": "notify-svc",
+  "query_id": "q-7e02d1",
+  "query": "event=\"provider_call\" provider_status=\"accepted\" | stats count() by bin(5m)",
+  "covers": "2026-10-27T06:10:00Z to 2026-10-27T07:40:00Z",
+  "unit": "provider calls with provider_status=accepted, per 5-minute bucket (bucket start, UTC); the destination breakdown for the same window is in the totals block",
+  "rows": [
+    {"bucket": "2026-10-27T06:10:00Z", "count": 63},
+    {"bucket": "2026-10-27T06:15:00Z", "count": 62},
+    {"bucket": "2026-10-27T06:20:00Z", "count": 64},
+    {"bucket": "2026-10-27T06:25:00Z", "count": 63},
+    {"bucket": "2026-10-27T06:30:00Z", "count": 65},
+    {"bucket": "2026-10-27T06:35:00Z", "count": 61},
+    {"bucket": "2026-10-27T06:40:00Z", "count": 62},
+    {"bucket": "2026-10-27T06:45:00Z", "count": 64},
+    {"bucket": "2026-10-27T06:50:00Z", "count": 63},
+    {"bucket": "2026-10-27T06:55:00Z", "count": 62},
+    {"bucket": "2026-10-27T07:00:00Z", "count": 64},
+    {"bucket": "2026-10-27T07:05:00Z", "count": 65},
+    {"bucket": "2026-10-27T07:10:00Z", "count": 61},
+    {"bucket": "2026-10-27T07:15:00Z", "count": 63},
+    {"bucket": "2026-10-27T07:20:00Z", "count": 62},
+    {"bucket": "2026-10-27T07:25:00Z", "count": 64},
+    {"bucket": "2026-10-27T07:30:00Z", "count": 63},
+    {"bucket": "2026-10-27T07:35:00Z", "count": 59}
+  ],
+  "totals": {
+    "count": 1130,
+    "by_dest_prefix": [{"dest_prefix": "(other)", "count": 1130, "distinct_dest": 1094}],
+    "note": "groups under 1% of rows are summed as (other); no group reached 1%, +881 and +882 had 0 rows"
+  },
+  "stats": {"scanned_rows": 1130, "scanned_bytes": 519800, "elapsed_ms": 410}
+}

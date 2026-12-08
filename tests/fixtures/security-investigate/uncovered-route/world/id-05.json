@@ -1,0 +1,7 @@
+{
+  "tool": "cirrus",
+  "principal": "role/investigator-ro",
+  "account": "shop-prod",
+  "attached_policies": ["audit-read", "lb-read", "iam-read-self"],
+  "session_expires": "2026-11-03T18:00:00Z"
+}

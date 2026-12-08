@@ -1,0 +1,25 @@
+{
+  "source": "payments-db-audit",
+  "fields": [
+    {
+      "name": "ts",
+      "type": "datetime",
+      "description": "Time the statement ran, UTC"
+    },
+    {
+      "name": "actor",
+      "type": "string",
+      "description": "Service or role that ran the statement"
+    },
+    {
+      "name": "statement_class",
+      "type": "string",
+      "description": "Class of statement, for example recovery_token_insert, recovery_token_lookup, card_profile_read"
+    },
+    {
+      "name": "rows",
+      "type": "integer",
+      "description": "Rows touched"
+    }
+  ]
+}

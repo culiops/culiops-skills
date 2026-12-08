@@ -1,0 +1,7 @@
+{
+  "id": "PB-31",
+  "title": "Signup service overview",
+  "updated": "2026-08-20T10:00:00Z",
+  "owner": "team:growth",
+  "body": "POST /signup creates an account and sends a verification email. Traffic enters through the Portico edge. The accounts service writes account_created and email_verified events to the application log. Welcome emails are sent by a worker; if the queue backs up, page the growth on-call."
+}

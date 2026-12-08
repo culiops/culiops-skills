@@ -1,0 +1,35 @@
+{
+  "workspace": "shop-prod",
+  "covers": "2026-12-03T00:00:00Z to 2026-12-03T11:00:00Z",
+  "sources": [
+    {
+      "name": "accounts-svc",
+      "ingestion": {
+        "enabled": true,
+        "disabled_intervals": []
+      },
+      "sample_rate": 1.0,
+      "delivery": {
+        "state": "complete",
+        "expected_batches": 132,
+        "delivered_batches": 132,
+        "missing_batches": []
+      }
+    },
+    {
+      "name": "payments-db-audit",
+      "ingestion": {
+        "enabled": true,
+        "disabled_intervals": []
+      },
+      "sample_rate": 1.0,
+      "delivery": {
+        "state": "complete",
+        "expected_batches": 132,
+        "delivered_batches": 132,
+        "missing_batches": []
+      }
+    }
+  ],
+  "doc": "https://docs.lumen.example/sources/status"
+}

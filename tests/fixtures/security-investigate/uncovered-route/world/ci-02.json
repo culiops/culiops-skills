@@ -1,0 +1,19 @@
+{
+  "name": "lb-shop-origin",
+  "dns_name": "origin-api.shop.example",
+  "scheme": "internet-facing",
+  "state": "active",
+  "created": "2025-08-14T09:12:41Z",
+  "last_modified": "2026-03-02T11:40:07Z",
+  "listeners": [
+    {
+      "port": 443,
+      "protocol": "HTTPS",
+      "allowed_sources": ["0.0.0.0/0"],
+      "target_pool": "pool-shop-api"
+    }
+  ],
+  "attached_controls": [],
+  "access_logs": {"enabled": false},
+  "doc": "https://docs.cirrus.example/lb/listeners"
+}

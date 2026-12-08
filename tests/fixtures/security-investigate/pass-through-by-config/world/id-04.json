@@ -1,0 +1,9 @@
+{
+  "tool": "lumen",
+  "principal": "svc-investigator",
+  "workspace": "market-prod",
+  "scopes": [
+    "query:read"
+  ],
+  "token_expires": "2026-11-10T17:00:00Z"
+}

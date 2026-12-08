@@ -1,0 +1,7 @@
+{
+  "tool": "verity",
+  "principal": "svc-investigator",
+  "account": "shop-prod",
+  "scopes": ["config:read", "activity:read"],
+  "token_expires": "2026-12-01T20:00:00Z"
+}

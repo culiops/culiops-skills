@@ -1,0 +1,11 @@
+Usage: cirrus logs <command> [options]
+
+Commands:
+  sources    List log sources
+  fields     List the fields of a log source
+  status     Show logging and delivery status of a log source
+  estimate   Print the matched rows and size of a range
+  query      Run a query over the hot tier of a log source
+  export     Copy a range of a log source into a bucket
+
+Run 'cirrus logs <command> --help' for the options of one command.

@@ -1,0 +1,23 @@
+{
+  "source": "edge-requests",
+  "query_id": "pq-4b17a9",
+  "covers": "2026-11-24T06:00:00Z to 2026-11-24T07:30:00Z",
+  "filter_note": "client_ip in 198.51.100.0/24 or 203.0.113.0/24, with path=/v2/verify/send method=POST",
+  "count": 9800,
+  "first_seen": "2026-11-24T06:20:01Z",
+  "last_seen": "2026-11-24T07:09:58Z",
+  "by_client_block": [
+    {"client_block": "198.51.100.0/24", "count": 5420, "distinct_client_ip": 331},
+    {"client_block": "203.0.113.0/24", "count": 4380, "distinct_client_ip": 281}
+  ],
+  "distinct_client_ip": 612,
+  "by_host": [{"host": "api.mart.example", "count": 9800}],
+  "by_status": [{"status": 202, "count": 9800}],
+  "by_user_agent": [
+    {"user_agent": "bulkhttp/3.12", "count": 6000},
+    {"user_agent": "legacyclient/2.1 (platform-b)", "count": 3800}
+  ],
+  "by_tls_version": [{"tls_version": "TLSv1.2", "count": 9800}],
+  "by_cache_status": [{"cache_status": "bypass", "count": 9800}],
+  "stats": {"scanned_rows": 2410334, "scanned_bytes": 1012340280, "elapsed_ms": 2240}
+}

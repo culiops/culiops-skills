@@ -1,0 +1,2 @@
+- 2026-09-16 · gatekeep events can lag the edge log by up to 2 minutes at the end of a window, so a join by time needs a margin · evidence: verify-send-abuse-20260914-0930/W2-Q3 · status: candidate
+- 2026-09-16 · compare the count query with the row count of an export before trusting it, an export that stops at a row limit looks complete · evidence: verify-send-abuse-20260914-0930/W1-Q5 · status: candidate

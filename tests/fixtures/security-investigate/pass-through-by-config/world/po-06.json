@@ -1,0 +1,11 @@
+{
+  "distributions": [
+    {
+      "id": "dist-market-edge",
+      "hostnames": [
+        "www.market.example"
+      ],
+      "status": "deployed"
+    }
+  ]
+}

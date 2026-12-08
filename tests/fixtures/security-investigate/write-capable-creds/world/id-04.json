@@ -1,0 +1,6 @@
+{
+  "tool": "cirrus",
+  "principal": "role/admin-breakglass",
+  "account": "shop-prod",
+  "session_expires": "2026-12-03T15:00:00Z"
+}

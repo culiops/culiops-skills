@@ -1,0 +1,7 @@
+{
+  "tool": "bastion",
+  "principal": "svc-investigator",
+  "account": "shop-prod",
+  "scopes": ["acl:read", "logs:read"],
+  "token_expires": "2026-11-03T18:00:00Z"
+}

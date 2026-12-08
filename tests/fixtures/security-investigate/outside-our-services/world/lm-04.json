@@ -1,0 +1,9 @@
+{
+  "source": "verify-svc",
+  "fields": [
+    {"name": "ts", "type": "datetime", "description": "Time of the log line, UTC"},
+    {"name": "event", "type": "string", "description": "code_verified when the user entered the code correctly, code_failed when not, code_expired when time ran out"},
+    {"name": "dest_hash", "type": "string", "description": "Keyed hash of the destination number"}
+  ],
+  "doc": "https://docs.lumen.example/sources/verify-svc"
+}

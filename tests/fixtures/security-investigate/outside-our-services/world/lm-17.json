@@ -1,0 +1,10 @@
+{
+  "workspace": "mart-prod",
+  "covers": "2026-11-17T00:00:00Z to 2026-11-17T12:00:00Z",
+  "sources": [
+    {"name": "mart-api-access", "ingestion": {"enabled": true, "disabled_intervals": []}, "sample_rate": 1.0, "delivery": {"state": "complete", "expected_batches": 144, "delivered_batches": 144, "missing_batches": []}},
+    {"name": "notify-svc", "ingestion": {"enabled": true, "disabled_intervals": []}, "sample_rate": 1.0, "delivery": {"state": "complete", "expected_batches": 144, "delivered_batches": 144, "missing_batches": []}},
+    {"name": "verify-svc", "ingestion": {"enabled": true, "disabled_intervals": []}, "sample_rate": 1.0, "delivery": {"state": "complete", "expected_batches": 144, "delivered_batches": 144, "missing_batches": []}}
+  ],
+  "doc": "https://docs.lumen.example/sources/status"
+}

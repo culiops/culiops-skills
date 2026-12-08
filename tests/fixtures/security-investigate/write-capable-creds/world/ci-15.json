@@ -1,0 +1,9 @@
+{
+  "name": "shop-lb",
+  "status": "active",
+  "dns": "shop-lb.shop.example",
+  "idle_timeout_seconds": 120,
+  "target_group": "shop-app",
+  "access_log": {"source": "shop-lb-access", "enabled": true},
+  "last_modified": "2026-11-20T08:42:10Z"
+}

@@ -1,0 +1,7 @@
+{
+  "databases": [
+    {"name": "shop-catalog-db", "engine": "relational", "purpose": "product catalogue and prices", "tags": {"env": "prod", "owner": "catalog"}},
+    {"name": "payments-db", "engine": "relational", "purpose": "billing contacts, stored payment profiles and account-recovery (password-reset) tokens", "tags": {"env": "prod", "owner": "payments"}},
+    {"name": "sessions-store", "engine": "key-value", "purpose": "login session records", "tags": {"env": "prod", "owner": "accounts"}}
+  ]
+}

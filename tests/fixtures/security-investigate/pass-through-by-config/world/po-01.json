@@ -1,0 +1,11 @@
+{
+  "log_sources": [
+    {
+      "name": "edge-requests",
+      "distribution": "dist-market-edge",
+      "schema_version": 2,
+      "retention_hours": 72,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+nimbus 3.8.1
+bastion 2.4.0
+lumen 5.0.2
+cirrus 7.2.0

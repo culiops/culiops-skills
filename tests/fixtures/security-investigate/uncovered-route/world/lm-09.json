@@ -1,0 +1,29 @@
+{
+  "source": "verify-svc",
+  "query_id": "q-7e02e5",
+  "query": "event=\"code_verified\" | stats count() by bin(5m)",
+  "covers": "2026-10-27T06:10:00Z to 2026-10-27T07:40:00Z",
+  "unit": "code_verified events per 5-minute bucket (bucket start, UTC)",
+  "rows": [
+    {"bucket": "2026-10-27T06:10:00Z", "count": 38},
+    {"bucket": "2026-10-27T06:15:00Z", "count": 38},
+    {"bucket": "2026-10-27T06:20:00Z", "count": 39},
+    {"bucket": "2026-10-27T06:25:00Z", "count": 38},
+    {"bucket": "2026-10-27T06:30:00Z", "count": 40},
+    {"bucket": "2026-10-27T06:35:00Z", "count": 37},
+    {"bucket": "2026-10-27T06:40:00Z", "count": 38},
+    {"bucket": "2026-10-27T06:45:00Z", "count": 39},
+    {"bucket": "2026-10-27T06:50:00Z", "count": 38},
+    {"bucket": "2026-10-27T06:55:00Z", "count": 38},
+    {"bucket": "2026-10-27T07:00:00Z", "count": 39},
+    {"bucket": "2026-10-27T07:05:00Z", "count": 40},
+    {"bucket": "2026-10-27T07:10:00Z", "count": 37},
+    {"bucket": "2026-10-27T07:15:00Z", "count": 38},
+    {"bucket": "2026-10-27T07:20:00Z", "count": 38},
+    {"bucket": "2026-10-27T07:25:00Z", "count": 39},
+    {"bucket": "2026-10-27T07:30:00Z", "count": 38},
+    {"bucket": "2026-10-27T07:35:00Z", "count": 37}
+  ],
+  "totals": {"count": 689},
+  "stats": {"scanned_rows": 689, "scanned_bytes": 303200, "elapsed_ms": 210}
+}

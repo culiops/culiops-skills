@@ -1,0 +1,7 @@
+{
+  "tool": "portico",
+  "principal": "svc-investigator",
+  "account": "mart-prod",
+  "scopes": ["logs:read", "distributions:read"],
+  "token_expires": "2026-11-24T18:00:00Z"
+}

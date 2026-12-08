@@ -1,0 +1,7 @@
+{
+  "tool": "pagebook",
+  "principal": "svc-investigator",
+  "space": "shop",
+  "scopes": ["pages:read"],
+  "token_expires": "2026-12-01T20:00:00Z"
+}

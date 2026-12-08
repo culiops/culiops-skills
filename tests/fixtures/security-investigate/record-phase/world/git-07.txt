@@ -1,0 +1,25 @@
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z  1) resource "cirrus_iam_user" "report_exporter" {
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z  2)   name = "report-exporter"
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z  3)   tags = { owner = "reporting-team", purpose = "nightly report export" }
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z  4) }
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z  5) 
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z  6) resource "cirrus_iam_access_key" "report_exporter" {
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z  7)   user = cirrus_iam_user.report_exporter.name
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z  8)   # no expiry and no rotation schedule are configured
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z  9) }
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 10) 
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 11) resource "cirrus_iam_policy" "report_exporter_read" {
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 12)   name     = "report-exporter-read"
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 13)   attached = [cirrus_iam_user.report_exporter.name]
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 14)   statement {
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 15)     effect    = "allow"
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 16)     actions   = ["storage:ListObjects", "storage:GetObject"]
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 17)     resources = ["storage:mart-store-01", "storage:mart-store-02", "storage:mart-store-03"]
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 18)   }
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 19)   statement {
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 20)     effect    = "allow"
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 21)     actions   = ["storage:ListBuckets"]
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 22)     resources = ["*"]
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 23)   }
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 24)   # no source-address condition
+ e17a5f2 (infra-bot 2026-01-12T09:31:52Z 25) }

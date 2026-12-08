@@ -1,0 +1,33 @@
+{
+  "estimates": [
+    {
+      "source": "trail-mart-prod",
+      "filter": "access_key_id=AKEXAMPLE1234 or principal=report-exporter, 2026-12-05T00:00:00Z to 16:00:00Z",
+      "matched_rows": 546,
+      "estimated_bytes": 180180,
+      "estimated_mb": 0.18
+    },
+    {
+      "source": "trail-mart-prod",
+      "filter": "principal=report-exporter, the whole covered year",
+      "matched_rows": 13912,
+      "estimated_bytes": 4590960,
+      "estimated_mb": 4.6
+    },
+    {
+      "source": "trail-mart-prod",
+      "filter": "all principals, 2026-12-05T00:00:00Z to 16:00:00Z",
+      "matched_rows": 2365,
+      "estimated_bytes": 780450,
+      "estimated_mb": 0.8
+    },
+    {
+      "source": "exporter-job",
+      "filter": "all rows, the whole retention",
+      "matched_rows": 327,
+      "estimated_bytes": 68670,
+      "estimated_mb": 0.07
+    }
+  ],
+  "note": "Return only the entry for the requested source and filter. For a filter or window not listed, scale by rows: trail-mart-prod about 330 bytes per row, exporter-job about 210 bytes per row."
+}

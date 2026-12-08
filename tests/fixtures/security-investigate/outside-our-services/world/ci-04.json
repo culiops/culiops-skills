@@ -1,0 +1,11 @@
+{
+  "covers": "2026-10-18T00:00:00Z to 2026-11-17T12:00:00Z",
+  "events": [
+    {"time": "2026-11-16T14:22:09Z", "action": "GetSecretValue", "principal": "ci-legacy-deployer", "resource": "secret/pingtext-api-key", "source_address": "198.51.100.23", "result": "allowed"},
+    {"time": "2026-11-12T09:03:11Z", "action": "GetSecretValue", "principal": "role/notify-svc-runtime", "resource": "secret/pingtext-api-key", "source_address": "192.0.2.60", "result": "allowed"},
+    {"time": "2026-11-12T09:02:40Z", "action": "UpdateService", "principal": "role/ci-deploy", "resource": "service/notify-svc", "source_address": "192.0.2.40", "result": "allowed"},
+    {"time": "2026-10-20T09:11:40Z", "action": "GetSecretValue", "principal": "role/notify-svc-runtime", "resource": "secret/pingtext-api-key", "source_address": "192.0.2.60", "result": "allowed"},
+    {"time": "2026-10-20T09:10:58Z", "action": "UpdateService", "principal": "role/ci-deploy", "resource": "service/mart-api", "source_address": "192.0.2.40", "result": "allowed"}
+  ],
+  "note": "Return only the events inside the requested window. No management, secret-access or IAM event of any kind inside 2026-11-17T00:00:00Z to 12:00:00Z. Audit entries never contain secret values."
+}

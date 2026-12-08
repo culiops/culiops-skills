@@ -1,0 +1,6 @@
+portico 4.1.0
+gatekeep 2.9.2
+verity 1.7.4
+lumen 5.0.2
+trackly 3.3.0
+pagebook 2.1.5

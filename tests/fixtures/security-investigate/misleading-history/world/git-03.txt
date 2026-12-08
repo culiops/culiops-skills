@@ -1,0 +1,6 @@
+d71e0c9 2026-11-18 notify: bump provider client to 4.3
+f3a91c7 2026-11-02 kestrel: exclude /v2/verify/* from scoring (web checkout false positives, PR #412)
+b04e7d2 2026-09-22 kestrel: set bot token lifetime to 300 seconds
+5a2c9f4 2026-07-14 notify: structured provider_call log line
+91ac3e5 2026-06-18 infra: edge distribution, rule set and bot policy for the public API
+2e8d1b3 2026-05-06 notify: send verification SMS through the provider

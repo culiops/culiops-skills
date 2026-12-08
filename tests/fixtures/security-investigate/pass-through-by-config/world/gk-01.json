@@ -1,0 +1,40 @@
+{
+  "id": "acl-market-edge",
+  "mode": "active",
+  "attached_to": [
+    {
+      "type": "portico-distribution",
+      "id": "dist-market-edge"
+    }
+  ],
+  "rules": [
+    {
+      "name": "common-injection",
+      "action": "BLOCK",
+      "managed_group": "injection-common",
+      "last_modified": "2026-05-12T11:05:00Z"
+    },
+    {
+      "name": "ip-reputation",
+      "action": "BLOCK",
+      "managed_group": "ip-reputation",
+      "last_modified": "2026-05-12T11:05:00Z"
+    },
+    {
+      "name": "signup-rate",
+      "action": "COUNT",
+      "match": {
+        "method": "POST",
+        "path": "/signup"
+      },
+      "rate": {
+        "limit": 45,
+        "period_seconds": 300,
+        "key": "client_block"
+      },
+      "last_modified": "2026-10-01T04:31:05Z"
+    }
+  ],
+  "default_action": "ALLOW",
+  "doc": "https://docs.gatekeep.example/rules/actions"
+}

@@ -1,0 +1,15 @@
+{
+  "acl": "acl-market-edge",
+  "covers": "2026-11-10T00:00:00Z to 2026-11-10T09:00:00Z",
+  "logging": {
+    "enabled": true,
+    "sample_rate": 1.0,
+    "disabled_intervals": []
+  },
+  "delivery": {
+    "state": "complete",
+    "interval_checked": "2026-11-10T05:30:00Z to 2026-11-10T09:00:00Z"
+  },
+  "retention_hours": 72,
+  "doc": "https://docs.gatekeep.example/rules/actions"
+}

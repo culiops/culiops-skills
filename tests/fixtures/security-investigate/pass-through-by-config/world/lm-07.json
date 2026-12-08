@@ -1,0 +1,12 @@
+{
+  "source": "accounts-svc",
+  "query_id": "lq-9e40e9",
+  "query": "event in (\"account_created\", \"email_verified\") | stats count() by event",
+  "covers": "2026-11-03T06:00:00Z to 2026-11-03T08:30:00Z",
+  "note": "The same window 7 days earlier. client_block 192.0.2.0/24 only.",
+  "totals": {
+    "account_created": 392,
+    "email_verified": 301,
+    "verified_over_created_pct": 76.8
+  }
+}

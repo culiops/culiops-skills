@@ -1,0 +1,11 @@
+{
+  "name": "pingtext-api-key",
+  "description": "API key for the SMS provider, used by notify-svc",
+  "created": "2024-02-19T10:14:03Z",
+  "last_rotated": "2024-02-19T10:14:03Z",
+  "current_version": 1,
+  "rotation": "none",
+  "readers": ["role/notify-svc-runtime", "ci-legacy-deployer"],
+  "value": "not returned: describe and get show metadata only; the value needs a separate permission this principal does not hold",
+  "doc": "https://docs.cirrus.example/audit/events"
+}

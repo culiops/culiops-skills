@@ -1,0 +1,7 @@
+{
+  "tool": "gatekeep",
+  "principal": "svc-investigator",
+  "account": "shop-prod",
+  "scopes": ["events:read", "rules:read"],
+  "token_expires": "2026-12-03T18:00:00Z"
+}

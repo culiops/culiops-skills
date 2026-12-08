@@ -1,0 +1,7 @@
+{
+  "tool": "kestrel",
+  "principal": "svc-investigator",
+  "account": "mart-prod",
+  "scopes": ["policy:read", "export:read"],
+  "token_expires": "2026-11-24T18:00:00Z"
+}

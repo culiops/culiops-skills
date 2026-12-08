@@ -1,0 +1,2 @@
+b92d4e7 2026-03-02T11:38:22Z infra-bot infra: origin health check path
+a7c3e91 2025-08-14T09:10:05Z infra-bot infra: origin load balancer and listener for shop-api

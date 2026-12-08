@@ -1,0 +1,16 @@
+{
+  "source": "waf-events",
+  "ruleset": "rs-mart-edge",
+  "retention_days": 30,
+  "fields": [
+    {"name": "timestamp", "type": "datetime", "description": "Time the rule set evaluated the request, UTC"},
+    {"name": "client_ip", "type": "string", "description": "Address of the client that connected to the edge"},
+    {"name": "host", "type": "string", "description": "Host header"},
+    {"name": "method", "type": "string", "description": "HTTP method"},
+    {"name": "path", "type": "string", "description": "Request path without the query string"},
+    {"name": "action", "type": "string", "description": "allow, block or count"},
+    {"name": "rule_group", "type": "string", "description": "Rule group that decided, empty when none matched"},
+    {"name": "reason", "type": "string", "description": "Why the action was taken"}
+  ],
+  "doc": "https://docs.gatekeep.example/events/schema"
+}

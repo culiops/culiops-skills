@@ -1,0 +1,2 @@
+e7a60f5 2026-09-15T10:02:19Z infra-bot infra: edge route for /v2/*
+a7c3e91 2025-08-14T09:10:05Z infra-bot infra: origin load balancer and listener for shop-api

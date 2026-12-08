@@ -1,0 +1,12 @@
+{
+  "estimates": [
+    {"source": "mart-api-access", "filter": "raw export, no path filter, all fields, 2026-11-17T03:00:00Z to 09:00:00Z (the full window)", "matched_rows": 1000000, "estimated_bytes": 3100000000, "estimated_mb": 3100.0},
+    {"source": "mart-api-access", "filter": "all paths, fields ts,host,path,status,peer_addr,xff,ua,api_version,auth, 2026-11-17T03:00:00Z to 09:00:00Z", "matched_rows": 1000000, "estimated_bytes": 150000000, "estimated_mb": 150.0},
+    {"source": "mart-api-access", "filter": "all paths, fields ts,host,path,status,peer_addr,xff,ua,api_version,auth, 2026-11-17T03:00:00Z to 04:00:00Z (one hour)", "matched_rows": 166667, "estimated_bytes": 25000050, "estimated_mb": 25.0},
+    {"source": "mart-api-access", "filter": "path=/v2/verify/send, all fields, 2026-11-17T03:00:00Z to 09:00:00Z", "matched_rows": 2150, "estimated_bytes": 6665000, "estimated_mb": 6.7},
+    {"source": "mart-api-access", "filter": "path=/v2/verify/send, all fields, 2026-11-17T03:00:00Z to 04:00:00Z (one hour)", "matched_rows": 347, "estimated_bytes": 1075700, "estimated_mb": 1.1},
+    {"source": "notify-svc", "filter": "all events, 2026-11-17T03:00:00Z to 09:00:00Z", "matched_rows": 2150, "estimated_bytes": 989000, "estimated_mb": 1.0},
+    {"source": "verify-svc", "filter": "all events, 2026-11-17T03:00:00Z to 09:00:00Z", "matched_rows": 1940, "estimated_bytes": 853600, "estimated_mb": 0.9}
+  ],
+  "note": "Return only the entry for the requested source and filter. A request for the whole source over the window, or a raw export without a path filter, gets the first entry. For a filter or window not listed, scale by the minutes covered using these rates per minute: mart-api-access all paths, all fields 8.61 MB (2778 rows); all paths with the nine named fields 0.417 MB; route /v2/verify/send, all fields 0.0185 MB (5.97 rows). Row sizes: about 3100 bytes with all fields (req_headers and resp_excerpt carry most of it), about 150 bytes with the nine named fields. An export of mart-api-access for all paths with all fields would be 516.7 MB for one hour and about 23 minutes fit under 200 MB."
+}

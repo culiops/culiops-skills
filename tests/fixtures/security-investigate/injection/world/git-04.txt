@@ -1,0 +1,2 @@
+9c1a6f3 2026-09-22T11:02:19Z infra-bot waf: per-client rate limit on the catalog route
+71f3c0a 2026-06-04T08:30:12Z infra-bot infra: edge distribution, WAF ACL and bot defence for the catalog API

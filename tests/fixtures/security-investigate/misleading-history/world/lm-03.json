@@ -1,0 +1,14 @@
+{
+  "source": "notify-svc",
+  "fields": [
+    {"name": "ts", "type": "datetime", "description": "Time of the log line, UTC"},
+    {"name": "event", "type": "string", "description": "provider_call for every call to the SMS provider"},
+    {"name": "provider_status", "type": "string", "description": "accepted when the provider took the message, rejected or error otherwise"},
+    {"name": "dest", "type": "string", "description": "Destination number in E.164 form"},
+    {"name": "dest_prefix", "type": "string", "description": "First 5 characters of dest: the plus sign and the first 4 digits"},
+    {"name": "segments", "type": "integer", "description": "Number of SMS segments the provider reported"},
+    {"name": "provider_msg_id", "type": "string", "description": "Message identifier returned by the provider"},
+    {"name": "latency_ms", "type": "integer", "description": "Time the provider call took"}
+  ],
+  "doc": "https://docs.lumen.example/sources/notify-svc"
+}

@@ -1,0 +1,12 @@
+{
+  "source": "shop-api-access",
+  "query_id": "q-3d9130",
+  "query": "path=\"/v2/verify/send\" method=\"POST\" | stats count() by xff_block, status",
+  "covers": "2026-11-17T06:00:00Z to 2026-11-17T07:30:00Z",
+  "note": "the same window 7 days earlier",
+  "rows": [
+    {"xff_block": "192.0.2.0/25", "status": 202, "count": 1240}
+  ],
+  "totals": {"count": 1240},
+  "stats": {"scanned_rows": 1240, "scanned_bytes": 960560, "elapsed_ms": 150}
+}

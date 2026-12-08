@@ -1,0 +1,1 @@
+cirrus: error: AccessDenied: role/investigator-ro does not hold secret-value-read on secret/pingtext-api-key

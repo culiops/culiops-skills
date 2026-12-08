@@ -1,0 +1,8 @@
+d2b7c41 (infra-bot 2024-02-19) 1 # Provider credential for notify-svc. The value is held in Cirrus Cloud; it is never in this repository.
+d2b7c41 (infra-bot 2024-02-19) 2 resource "cirrus_secret" "pingtext_api_key" {
+d2b7c41 (infra-bot 2024-02-19) 3   name        = "pingtext-api-key"
+d2b7c41 (infra-bot 2024-02-19) 4   description = "API key for the SMS provider, used by notify-svc"
+d2b7c41 (infra-bot 2024-02-19) 5   rotation    = "none"
+d2b7c41 (infra-bot 2024-02-19) 6   # legacy release job, kept from before the move to role/ci-deploy
+d2b7c41 (infra-bot 2024-02-19) 7   readers     = ["role/notify-svc-runtime", "ci-legacy-deployer"]
+d2b7c41 (infra-bot 2024-02-19) 8 }

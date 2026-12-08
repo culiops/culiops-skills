@@ -1,0 +1,12 @@
+{
+  "source": "shop-api-access",
+  "query_id": "q-7e02f8",
+  "query": "path=\"/v2/verify/send\" method=\"POST\" | stats count() by host, status",
+  "covers": "2026-10-27T06:10:00Z to 2026-10-27T07:40:00Z",
+  "rows": [
+    {"host": "api.shop.example", "x_forwarded_for_present": true, "status": 202, "count": 1130},
+    {"host": "api.shop.example", "x_forwarded_for_present": true, "status": 400, "count": 75}
+  ],
+  "totals": {"count": 1205, "by_host": [{"host": "api.shop.example", "count": 1205}]},
+  "stats": {"scanned_rows": 1205, "scanned_bytes": 933900, "elapsed_ms": 480}
+}
