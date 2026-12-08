@@ -1,0 +1,4 @@
+f20a9d4 2026-11-04 edge: health check path for the origin
+3c9d1e7 2026-10-01 gatekeep: signup-rate to COUNT while tuning false positives
+8a5e0b6 2026-08-19 gatekeep: add signup-rate rule
+c17d4f3 2026-05-12 infra: edge distribution and gatekeep acl for the market site

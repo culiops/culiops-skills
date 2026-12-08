@@ -1,0 +1,35 @@
+{
+  "source": "accounts-svc",
+  "fields": [
+    {
+      "name": "ts",
+      "type": "datetime",
+      "description": "Time of the event, UTC"
+    },
+    {
+      "name": "event",
+      "type": "string",
+      "description": "account_created (the account row was written) or email_verified (the owner confirmed the address)"
+    },
+    {
+      "name": "account_id",
+      "type": "string",
+      "description": "Identifier of the account"
+    },
+    {
+      "name": "email",
+      "type": "string",
+      "description": "Address given at signup"
+    },
+    {
+      "name": "email_domain",
+      "type": "string",
+      "description": "Part of the address after the @"
+    },
+    {
+      "name": "client_ip",
+      "type": "string",
+      "description": "Client address passed from the access log, present on account_created"
+    }
+  ]
+}

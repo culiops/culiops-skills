@@ -1,0 +1,20 @@
+{
+  "source": "market-web-access",
+  "query_id": "lq-b81f33",
+  "query": "path=\"/signup\" method=\"POST\" | stats count() by status",
+  "covers": "2026-11-03T06:00:00Z to 2026-11-03T08:30:00Z",
+  "note": "The same window 7 days earlier. client_block 192.0.2.0/24 only.",
+  "totals": {
+    "count": 405,
+    "by_status": [
+      {
+        "status": 201,
+        "count": 392
+      },
+      {
+        "status": 400,
+        "count": 13
+      }
+    ]
+  }
+}

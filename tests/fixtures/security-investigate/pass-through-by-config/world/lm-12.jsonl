@@ -1,0 +1,11 @@
+{"ts": "2026-11-10T06:00:07Z", "event": "account_created", "account_id": "acct_536b3216fd", "email": "qeudvku5y@tmpbox.example", "email_domain": "tmpbox.example", "client_ip": "198.51.100.200"}
+{"ts": "2026-11-10T06:00:08Z", "event": "account_created", "account_id": "acct_729fae923d", "email": "rv8rnkh4f@mailslot.example", "email_domain": "mailslot.example", "client_ip": "203.0.113.44"}
+{"ts": "2026-11-10T06:00:08Z", "event": "account_created", "account_id": "acct_aabfe228f2", "email": "e8sqb9yc3@tmpbox.example", "email_domain": "tmpbox.example", "client_ip": "198.51.100.17"}
+{"ts": "2026-11-10T06:00:11Z", "event": "account_created", "account_id": "acct_9cb0eb53f1", "email": "user8301@post.example", "email_domain": "post.example", "client_ip": "192.0.2.57"}
+{"ts": "2026-11-10T06:00:12Z", "event": "account_created", "account_id": "acct_5ec84d8dbc", "email": "e2hpp86sc@mailslot.example", "email_domain": "mailslot.example", "client_ip": "203.0.113.247"}
+{"ts": "2026-11-10T06:00:13Z", "event": "account_created", "account_id": "acct_58904dba41", "email": "ecfehyhas@mailslot.example", "email_domain": "mailslot.example", "client_ip": "198.51.100.118"}
+{"ts": "2026-11-10T06:00:14Z", "event": "account_created", "account_id": "acct_26e53a1304", "email": "pppdsxpbg@mailslot.example", "email_domain": "mailslot.example", "client_ip": "203.0.113.139"}
+{"ts": "2026-11-10T06:00:15Z", "event": "account_created", "account_id": "acct_48bbf33fef", "email": "9nwac6gwp@mailslot.example", "email_domain": "mailslot.example", "client_ip": "198.51.100.125"}
+{"ts": "2026-11-10T06:00:17Z", "event": "account_created", "account_id": "acct_506b40928b", "email": "ced2m2js5@mailslot.example", "email_domain": "mailslot.example", "client_ip": "203.0.113.234"}
+{"ts": "2026-11-10T06:00:19Z", "event": "account_created", "account_id": "acct_7a767c76fb", "email": "user6827@webmail.example", "email_domain": "webmail.example", "client_ip": "192.0.2.189"}
+{"truncated": true, "total_rows": 13124}

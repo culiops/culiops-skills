@@ -1,0 +1,3 @@
+3c9d1e7 2026-10-01T04:12:40Z infra-bot gatekeep: signup-rate to COUNT while tuning false positives
+8a5e0b6 2026-08-19T08:02:11Z infra-bot gatekeep: add signup-rate rule
+c17d4f3 2026-05-12T10:40:03Z infra-bot infra: edge distribution and gatekeep acl for the market site

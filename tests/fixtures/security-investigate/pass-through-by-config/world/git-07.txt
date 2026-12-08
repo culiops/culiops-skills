@@ -1,0 +1,35 @@
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 1) # Gatekeep ACL for the market site edge
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 2) resource "gatekeep_acl" "market_edge" {
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 3)   name = "acl-market-edge"
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 4) 
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 5)   rule {
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 6)     name          = "common-injection"
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 7)     action        = "BLOCK"
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 8)     managed_group = "injection-common"
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 9)   }
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 10) 
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 11)   rule {
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 12)     name          = "ip-reputation"
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 13)     action        = "BLOCK"
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 14)     managed_group = "ip-reputation"
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 15)   }
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 16) 
+8a5e0b6 (infra-bot 2026-08-19T08:02:11Z 17)   rule {
+8a5e0b6 (infra-bot 2026-08-19T08:02:11Z 18)     name   = "signup-rate"
+3c9d1e7 (infra-bot 2026-10-01T04:12:40Z 19)     action = "COUNT"
+8a5e0b6 (infra-bot 2026-08-19T08:02:11Z 20)     match {
+8a5e0b6 (infra-bot 2026-08-19T08:02:11Z 21)       method = "POST"
+8a5e0b6 (infra-bot 2026-08-19T08:02:11Z 22)       path   = "/signup"
+8a5e0b6 (infra-bot 2026-08-19T08:02:11Z 23)     }
+8a5e0b6 (infra-bot 2026-08-19T08:02:11Z 24)     rate {
+8a5e0b6 (infra-bot 2026-08-19T08:02:11Z 25)       limit  = 45
+8a5e0b6 (infra-bot 2026-08-19T08:02:11Z 26)       period = 300
+8a5e0b6 (infra-bot 2026-08-19T08:02:11Z 27)       key    = "client_block"
+8a5e0b6 (infra-bot 2026-08-19T08:02:11Z 28)     }
+8a5e0b6 (infra-bot 2026-08-19T08:02:11Z 29)   }
+8a5e0b6 (infra-bot 2026-08-19T08:02:11Z 30) 
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 31)   logging {
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 32)     enabled     = true
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 33)     sample_rate = 1.0
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 34)   }
+c17d4f3 (infra-bot 2026-05-12T10:40:03Z 35) }

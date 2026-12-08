@@ -1,0 +1,9 @@
+{
+  "tool": "trackly",
+  "principal": "svc-investigator",
+  "workspace": "market",
+  "scopes": [
+    "issues:read"
+  ],
+  "token_expires": "2026-11-10T17:00:00Z"
+}

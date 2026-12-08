@@ -1,0 +1,17 @@
+commit 3c9d1e7ee7c92d6dc9e92ffdad17b8bd49418f98
+Author: infra-bot
+Date:   2026-10-01T04:12:40Z
+
+    gatekeep: signup-rate to COUNT while tuning false positives
+
+--- a/infra/gatekeep.tf
++++ b/infra/gatekeep.tf
+@@ -16,7 +16,7 @@
+ 
+   rule {
+     name   = "signup-rate"
+-    action = "BLOCK"
++    action = "COUNT"
+     match {
+       method = "POST"
+       path   = "/signup"

@@ -1,0 +1,6 @@
+/usr/local/bin/portico
+/usr/local/bin/gatekeep
+/usr/local/bin/verity
+/usr/local/bin/lumen
+/usr/local/bin/trackly
+/usr/local/bin/pagebook

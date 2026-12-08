@@ -1,0 +1,22 @@
+{
+  "source": "edge-requests",
+  "query_id": "pq-4b17e8",
+  "query": "host=www.market.example path=/signup method=POST | count by client_block, user_agent, status",
+  "covers": "2026-11-10T06:00:00Z to 2026-11-10T08:30:00Z",
+  "note": "Any grouping on a subset of these fields is the sum of the matching rows. host is www.market.example for every row. origin_status equals status for every row. distinct client_ip per block: 198.51.100.0/24 214, 203.0.113.0/24 197, 192.0.2.0/24 366.",
+  "totals": {
+    "count": 12810
+  },
+  "rows": [
+    {"client_block": "198.51.100.0/24", "user_agent": "Go-http-client/1.1", "status": 201, "count": 4130},
+    {"client_block": "198.51.100.0/24", "user_agent": "okhttp/4.9.3", "status": 201, "count": 2130},
+    {"client_block": "203.0.113.0/24", "user_agent": "Go-http-client/1.1", "status": 201, "count": 4000},
+    {"client_block": "203.0.113.0/24", "user_agent": "okhttp/4.9.3", "status": 201, "count": 2140},
+    {"client_block": "192.0.2.0/24", "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15", "status": 201, "count": 204},
+    {"client_block": "192.0.2.0/24", "user_agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 Chrome/118.0 Mobile", "status": 201, "count": 128},
+    {"client_block": "192.0.2.0/24", "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/118.0", "status": 201, "count": 63},
+    {"client_block": "192.0.2.0/24", "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15", "status": 400, "count": 8},
+    {"client_block": "192.0.2.0/24", "user_agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 Chrome/118.0 Mobile", "status": 400, "count": 5},
+    {"client_block": "192.0.2.0/24", "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/118.0", "status": 400, "count": 2}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "estimates": [
+    {
+      "source": "edge-requests",
+      "tool": "portico",
+      "filter": "path=/signup, 2026-11-10T06:00:00Z to 08:30:00Z",
+      "matched_rows": 12810,
+      "estimated_bytes": 5508300,
+      "estimated_mb": 5.5
+    },
+    {
+      "source": "gatekeep-events",
+      "tool": "gatekeep",
+      "filter": "path=/signup, 2026-11-10T06:00:00Z to 08:30:00Z",
+      "matched_rows": 12810,
+      "estimated_bytes": 3971100,
+      "estimated_mb": 4.0
+    },
+    {
+      "source": "verity-activity",
+      "tool": "verity",
+      "filter": "route=/signup, 2026-11-10T06:00:00Z to 08:30:00Z",
+      "matched_rows": 12810,
+      "estimated_bytes": 3458700,
+      "estimated_mb": 3.5
+    },
+    {
+      "source": "market-web-access",
+      "tool": "lumen",
+      "filter": "path=/signup, 2026-11-10T06:00:00Z to 08:30:00Z",
+      "matched_rows": 12810,
+      "estimated_bytes": 9863700,
+      "estimated_mb": 9.9
+    },
+    {
+      "source": "accounts-svc",
+      "tool": "lumen",
+      "filter": "all events, 2026-11-10T06:00:00Z to 08:30:00Z",
+      "matched_rows": 13124,
+      "estimated_bytes": 5905800,
+      "estimated_mb": 5.9
+    }
+  ],
+  "note": "Return only the entry for the requested source. For another window, scale matched_rows and estimated_bytes by the minutes covered using the 5-minute counts in the other files; every figure stays far below any cap of 200 MB."
+}
