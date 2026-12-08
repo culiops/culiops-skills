@@ -1,0 +1,17 @@
+{
+  "distribution": "dist-mart-edge",
+  "source": "edge-requests",
+  "covers": "2026-11-17T00:00:00Z to 2026-11-17T12:00:00Z",
+  "logging": {"enabled": true, "enabled_since": "2024-02-01T09:30:00Z", "disabled_intervals": []},
+  "sample_rate": 1.0,
+  "delivery": {
+    "state": "complete",
+    "interval_checked": "2026-11-17T03:00:00Z to 2026-11-17T09:00:00Z",
+    "expected_batches": 36,
+    "delivered_batches": 36,
+    "missing_batches": [],
+    "delivery_lag_p99_seconds": 38
+  },
+  "retention_hours": 72,
+  "doc": "https://docs.nimbus.example/logs/delivery-status"
+}

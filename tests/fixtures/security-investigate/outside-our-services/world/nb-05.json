@@ -1,0 +1,6 @@
+{
+  "estimates": [
+    {"source": "edge-requests", "filter": "path=/v2/verify/send, 2026-11-17T03:00:00Z to 09:00:00Z", "matched_rows": 2150, "estimated_bytes": 1075000, "estimated_mb": 1.1}
+  ],
+  "note": "Return only the entry for the requested filter. A narrower route-only slice scales by the minutes covered (about 0.003 MB per minute); a filter that is not route-only gets the default."
+}

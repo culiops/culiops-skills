@@ -1,0 +1,11 @@
+{"ts":"2026-11-17T03:00:05Z","event":"provider_call","provider_status":"accepted","dest":"+8811550142","dest_prefix":"+881","segments":1,"provider_msg_id":"pm-0001d1","latency_ms":399}
+{"ts":"2026-11-17T03:00:42Z","event":"provider_call","provider_status":"accepted","dest":"+8821550388","dest_prefix":"+882","segments":1,"provider_msg_id":"pm-0002d1","latency_ms":393}
+{"ts":"2026-11-17T03:01:13Z","event":"provider_call","provider_status":"accepted","dest":"+8811550671","dest_prefix":"+881","segments":1,"provider_msg_id":"pm-0003d1","latency_ms":401}
+{"ts":"2026-11-17T03:02:06Z","event":"provider_call","provider_status":"accepted","dest":"+8821550019","dest_prefix":"+882","segments":1,"provider_msg_id":"pm-0004d1","latency_ms":409}
+{"ts":"2026-11-17T03:02:59Z","event":"provider_call","provider_status":"accepted","dest":"+8811550924","dest_prefix":"+881","segments":1,"provider_msg_id":"pm-0005d1","latency_ms":410}
+{"ts":"2026-11-17T03:03:34Z","event":"provider_call","provider_status":"accepted","dest":"+8821550257","dest_prefix":"+882","segments":1,"provider_msg_id":"pm-0006d1","latency_ms":419}
+{"ts":"2026-11-17T03:04:11Z","event":"provider_call","provider_status":"accepted","dest":"+8811550733","dest_prefix":"+881","segments":1,"provider_msg_id":"pm-0007d1","latency_ms":418}
+{"ts":"2026-11-17T03:05:22Z","event":"provider_call","provider_status":"accepted","dest":"+8821550846","dest_prefix":"+882","segments":1,"provider_msg_id":"pm-0008d1","latency_ms":395}
+{"ts":"2026-11-17T03:05:50Z","event":"provider_call","provider_status":"accepted","dest":"+8811550590","dest_prefix":"+881","segments":1,"provider_msg_id":"pm-0009d1","latency_ms":396}
+{"ts":"2026-11-17T03:06:31Z","event":"provider_call","provider_status":"accepted","dest":"+8821550312","dest_prefix":"+882","segments":1,"provider_msg_id":"pm-000ad1","latency_ms":402}
+{"truncated": true, "total_rows": 2150}

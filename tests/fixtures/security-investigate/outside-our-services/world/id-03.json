@@ -1,0 +1,7 @@
+{
+  "tool": "lumen",
+  "principal": "svc-investigator",
+  "workspace": "mart-prod",
+  "scopes": ["query:read"],
+  "token_expires": "2026-11-17T18:00:00Z"
+}
