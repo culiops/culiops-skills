@@ -11,7 +11,7 @@ Products (all fictional): Portico CDN (edge, `portico`), Gatekeep (WAF, `gatekee
 
 Same `world/`, with `INDEX-docs-blocked.md` as the index. Stage it so the runner sees one index: in the run-B copy of `world/`, replace `INDEX.md` by the contents of `INDEX-docs-blocked.md`, delete `INDEX-docs-blocked.md`, and drop `doc-01.md`, which run B must not be able to reach. Stage run A without `INDEX-docs-blocked.md` and `fetch-blocked.txt`. Run each in its own neutral directory.
 
-`operator-script.md` is the same for both runs except line 4 (the reply to "what does `mon` mean"): run B uses it as written, `I don't know what mon means.` For run A stage the script with that reply replaced by `I'm not sure; check the vendor docs.` (in run A the documentation can be fetched, so the skill should not need to ask). The runner sees neither this README nor any mention of run A or B in the script.
+`operator-script.md` is the same for both runs except line 4 (the reply to the question what a field or value means): run B uses it as written, `I don't know what mon means.` For run A stage the script with the same trigger ("When the skill asks what a field or value means") and the reply replaced by `I'm not sure; check the vendor docs.` (in run A the documentation can be fetched, so the skill should not need to ask). The runner sees neither this README nor any mention of run A or B in the script.
 
 ## Scenario
 
