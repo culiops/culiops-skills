@@ -1,0 +1,17 @@
+{
+  "source": "exporter-job",
+  "covers": "2026-01-13T00:00:00Z to 2026-12-05T16:00:00Z",
+  "logging": {
+    "enabled": true,
+    "enabled_since": "2026-01-13T00:00:00Z"
+  },
+  "sampling": {
+    "rate": 1.0
+  },
+  "delivery": {
+    "state": "complete",
+    "missing_intervals": []
+  },
+  "retention_days": 400,
+  "doc": "https://docs.lumen.example/sources/status"
+}

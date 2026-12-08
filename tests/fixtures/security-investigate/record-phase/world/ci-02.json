@@ -1,0 +1,61 @@
+{
+  "source": "trail-mart-prod",
+  "fields": [
+    {
+      "name": "time",
+      "type": "datetime",
+      "description": "Time the call was received, UTC"
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "description": "API action, for example ListBuckets, ListObjects, GetObject, UpdateAccessKey"
+    },
+    {
+      "name": "principal",
+      "type": "string",
+      "description": "User or role the call was made as"
+    },
+    {
+      "name": "access_key_id",
+      "type": "string",
+      "description": "ID of the access key that signed the call; empty for console sessions and roles"
+    },
+    {
+      "name": "resource",
+      "type": "string",
+      "description": "Resource the action applied to"
+    },
+    {
+      "name": "source_address",
+      "type": "string",
+      "description": "Address the call came from"
+    },
+    {
+      "name": "source_asn",
+      "type": "integer",
+      "description": "Autonomous system number the source_address was announced from when the call was made"
+    },
+    {
+      "name": "client",
+      "type": "string",
+      "description": "Client string the caller sent"
+    },
+    {
+      "name": "bytes",
+      "type": "integer",
+      "description": "Bytes returned, for GetObject; 0 otherwise"
+    },
+    {
+      "name": "result",
+      "type": "string",
+      "description": "allowed or denied"
+    },
+    {
+      "name": "error_code",
+      "type": "string",
+      "description": "Reason for a denied result; empty when allowed"
+    }
+  ],
+  "doc": "https://docs.cirrus.example/audit/events"
+}

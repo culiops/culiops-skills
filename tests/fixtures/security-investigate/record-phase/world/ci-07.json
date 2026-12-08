@@ -1,0 +1,35 @@
+{
+  "filter": "resource access-key AKEXAMPLE1234 (any principal)",
+  "covers": "2025-12-05T16:00:00Z to 2026-12-05T16:00:00Z",
+  "events": [
+    {
+      "time": "2026-12-05T02:10:33Z",
+      "action": "UpdateAccessKey",
+      "principal": "oncall-sre",
+      "access_key_id": "",
+      "resource": "user/report-exporter/access-key/AKEXAMPLE1234",
+      "source_address": "192.0.2.40",
+      "source_asn": 64502,
+      "client": "console",
+      "bytes": 0,
+      "result": "allowed",
+      "error_code": "",
+      "detail": "status Active to Inactive"
+    },
+    {
+      "time": "2026-01-12T09:40:07Z",
+      "action": "CreateAccessKey",
+      "principal": "infra-bot",
+      "access_key_id": "",
+      "resource": "user/report-exporter/access-key/AKEXAMPLE1234",
+      "source_address": "192.0.2.30",
+      "source_asn": 64503,
+      "client": "iac-runner",
+      "bytes": 0,
+      "result": "allowed",
+      "error_code": "",
+      "detail": "status Active"
+    }
+  ],
+  "note": "No rotation, deletion or other change of this key in the covered range."
+}

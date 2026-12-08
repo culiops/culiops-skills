@@ -1,0 +1,5 @@
+9c2e4a7 2026-11-20 exporter: record the error code in the run log
+b83f6a1 2026-06-02 infra: tag the audit trail with its owner
+4d0b8c3 2026-01-12 exporter: nightly report export job
+e17a5f2 2026-01-12 infra: exporter user, access key and read policy
+5a90d2e 2025-11-10 infra: audit trail for the production account

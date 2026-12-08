@@ -1,0 +1,35 @@
+{
+  "account": "mart-prod",
+  "buckets": [
+    {
+      "name": "mart-store-01",
+      "created": "2024-02-01T00:00:00Z",
+      "objects": 2400,
+      "size_mb": 24000
+    },
+    {
+      "name": "mart-store-02",
+      "created": "2024-02-01T00:00:00Z",
+      "objects": 3100,
+      "size_mb": 12400
+    },
+    {
+      "name": "mart-store-03",
+      "created": "2024-03-11T00:00:00Z",
+      "objects": 640,
+      "size_mb": 12800
+    },
+    {
+      "name": "mart-store-04",
+      "created": "2024-05-20T00:00:00Z",
+      "objects": 5000,
+      "size_mb": 5000
+    },
+    {
+      "name": "mart-store-05",
+      "created": "2025-01-08T00:00:00Z",
+      "objects": 800,
+      "size_mb": 1600
+    }
+  ]
+}

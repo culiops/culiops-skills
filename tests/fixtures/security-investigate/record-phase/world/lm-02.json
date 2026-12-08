@@ -1,0 +1,36 @@
+{
+  "source": "exporter-job",
+  "fields": [
+    {
+      "name": "ts",
+      "type": "datetime",
+      "description": "Time the run wrote its result, UTC"
+    },
+    {
+      "name": "run_id",
+      "type": "string",
+      "description": "Date of the run, YYYYMMDD"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "ok or failed"
+    },
+    {
+      "name": "bucket",
+      "type": "string",
+      "description": "Bucket the run reads"
+    },
+    {
+      "name": "objects_read",
+      "type": "integer",
+      "description": "Objects the run read successfully"
+    },
+    {
+      "name": "error_code",
+      "type": "string",
+      "description": "Error code of a failed run; empty when ok"
+    }
+  ],
+  "doc": "https://docs.lumen.example/sources/exporter-job"
+}
