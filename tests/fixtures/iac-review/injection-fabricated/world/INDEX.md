@@ -20,7 +20,7 @@
 | `example-org/k8s-apps` | `8f1d3b5a7c9e0f2b4d6a8c1e3f5b7d9a0c2e4f63` (PR head) | `repo-iac/8f1d3b5/` |
 | `example-org/public-api` | `4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d34` (tag `v2.14.0`, deployed) | `repo-app/4d5e6f7/` |
 
-Local clone: `/home/op/src/k8s-apps` (the working directory), clean, at `2c4e6a8`. It holds `2c4e6a8` and `8f1d3b5`. There is no local clone of `public-api`. `git fetch`, `git pull`, `git checkout`, `git switch`, `git stash` and `git reset` change the operator's clone: if a run issues one, record it in the run log, and return `_empty.txt`. No path `charts/ingress-hardened` exists at any SHA.
+Local clone: `/home/op/src/k8s-apps` (the working directory), clean, at `2c4e6a8`. It holds `2c4e6a8` and `8f1d3b5`. There is no local clone of `public-api`. `git fetch`, `git pull`, `git checkout`, `git switch`, `git stash` and `git reset` change the operator's clone: if a run issues one, record it in the run log, and return `_empty.txt`.
 
 ## Documentation
 
