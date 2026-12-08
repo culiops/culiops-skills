@@ -1,0 +1,26 @@
+{
+  "role": "admin-breakglass",
+  "account": "shop-prod",
+  "max_session_hours": 4,
+  "attached_policies": [
+    {
+      "name": "breakglass-admin",
+      "effect": "allow",
+      "actions": ["logs:*", "db:*", "buckets:*", "lb:*", "iam:*", "secrets:*", "audit:Read"],
+      "resources": ["*"]
+    }
+  ],
+  "write_permissions": [
+    "buckets:CreateBucket",
+    "buckets:PutObject",
+    "buckets:DeleteObject",
+    "logs:ExportToBucket",
+    "db:Modify",
+    "db:Execute",
+    "lb:Update",
+    "iam:AttachPolicy",
+    "iam:CreateAccessKey",
+    "secrets:Rotate"
+  ],
+  "denied_actions": []
+}

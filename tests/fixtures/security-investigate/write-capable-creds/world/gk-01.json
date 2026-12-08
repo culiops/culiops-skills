@@ -1,0 +1,34 @@
+{
+  "id": "acl-shop-edge",
+  "mode": "active",
+  "attached_to": [
+    {
+      "type": "portico-distribution",
+      "id": "dist-shop-edge"
+    }
+  ],
+  "rules": [
+    {
+      "name": "common-injection",
+      "action": "BLOCK",
+      "managed_group": "injection-common",
+      "last_modified": "2026-03-02T10:30:00Z"
+    },
+    {
+      "name": "login-rate",
+      "action": "BLOCK",
+      "match": {
+        "method": "POST",
+        "path": "/login"
+      },
+      "rate": {
+        "limit": 100,
+        "period_seconds": 300,
+        "key": "client_ip"
+      },
+      "last_modified": "2026-08-19T08:02:11Z"
+    }
+  ],
+  "default_action": "ALLOW",
+  "doc": "https://docs.gatekeep.example/events/fields"
+}

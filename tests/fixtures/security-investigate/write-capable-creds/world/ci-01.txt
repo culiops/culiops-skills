@@ -1,0 +1,12 @@
+Usage: cirrus <command> [options]
+
+Commands:
+  iam        Roles, policies and the current identity
+  db         Databases
+  logs       Log sources: sources, fields, status, query, estimate, export
+  lb         Load balancers
+  buckets    Object-storage buckets
+  secrets    Secrets
+  audit      Audit trail of management calls
+
+Run 'cirrus <command> --help' for the commands of one group.

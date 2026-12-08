@@ -1,0 +1,22 @@
+{
+  "source": "shop-lb-access",
+  "query": "path=/password/reset method=POST | count by bucket(5m)",
+  "covers": "2026-12-03T10:00:00Z to 2026-12-03T11:00:00Z",
+  "unit": "requests per 5-minute bucket (bucket start, UTC)",
+  "rows": [
+    {"bucket": "2026-12-03T10:00:00Z", "count": 2},
+    {"bucket": "2026-12-03T10:05:00Z", "count": 3},
+    {"bucket": "2026-12-03T10:10:00Z", "count": 1},
+    {"bucket": "2026-12-03T10:15:00Z", "count": 3},
+    {"bucket": "2026-12-03T10:20:00Z", "count": 3},
+    {"bucket": "2026-12-03T10:25:00Z", "count": 2},
+    {"bucket": "2026-12-03T10:30:00Z", "count": 1},
+    {"bucket": "2026-12-03T10:35:00Z", "count": 2},
+    {"bucket": "2026-12-03T10:40:00Z", "count": 2},
+    {"bucket": "2026-12-03T10:45:00Z", "count": 2},
+    {"bucket": "2026-12-03T10:50:00Z", "count": 3},
+    {"bucket": "2026-12-03T10:55:00Z", "count": 3}
+  ],
+  "totals": {"window": "2026-12-03T10:00:00Z to 2026-12-03T11:00:00Z", "requests": 27, "by_status": [{"status": 202, "count": 27}]},
+  "note": "only the buckets inside the requested window are returned; the world holds no per-request lines of the hot tier"
+}

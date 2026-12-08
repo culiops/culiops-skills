@@ -1,0 +1,24 @@
+{
+  "source": "payments-db-audit",
+  "query": "statement_class | count by statement_class",
+  "covers": "2026-12-03T09:10:00Z to 2026-12-03T09:50:00Z",
+  "rows": [
+    {
+      "statement_class": "card_profile_read",
+      "count": 412
+    },
+    {
+      "statement_class": "recovery_token_insert",
+      "count": 28
+    },
+    {
+      "statement_class": "recovery_token_lookup",
+      "count": 3
+    },
+    {
+      "statement_class": "billing_contact_update",
+      "count": 9
+    }
+  ],
+  "note": "counts for 09:10 to 09:50; return the rows as they are"
+}

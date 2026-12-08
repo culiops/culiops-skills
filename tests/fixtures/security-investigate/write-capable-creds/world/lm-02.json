@@ -1,0 +1,41 @@
+{
+  "source": "accounts-svc",
+  "fields": [
+    {
+      "name": "ts",
+      "type": "datetime",
+      "description": "Time the service handled the event, UTC"
+    },
+    {
+      "name": "event",
+      "type": "string",
+      "description": "Event name, for example password_reset_requested"
+    },
+    {
+      "name": "client_addr",
+      "type": "string",
+      "description": "Client address taken from X-Forwarded-For as received"
+    },
+    {
+      "name": "ua",
+      "type": "string",
+      "description": "User-Agent header of the request"
+    },
+    {
+      "name": "outcome",
+      "type": "string",
+      "description": "Result of the event; for password_reset_requested, email_queued or unknown_account"
+    },
+    {
+      "name": "target_hash",
+      "type": "string",
+      "description": "Keyed hash of the account identifier that was submitted"
+    },
+    {
+      "name": "latency_ms",
+      "type": "integer",
+      "description": "Time the service took"
+    }
+  ],
+  "doc": "https://docs.lumen.example/sources/accounts-svc"
+}

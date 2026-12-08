@@ -1,0 +1,62 @@
+{
+  "source": "edge-requests",
+  "schema_version": 2,
+  "fields": [
+    {
+      "name": "timestamp",
+      "type": "datetime",
+      "description": "Time the edge received the request, UTC"
+    },
+    {
+      "name": "client_ip",
+      "type": "string",
+      "description": "Address of the client that connected to the edge"
+    },
+    {
+      "name": "host",
+      "type": "string",
+      "description": "Host header of the viewer request"
+    },
+    {
+      "name": "method",
+      "type": "string",
+      "description": "HTTP method"
+    },
+    {
+      "name": "path",
+      "type": "string",
+      "description": "Request path without the query string"
+    },
+    {
+      "name": "status",
+      "type": "integer",
+      "description": "Status returned to the client"
+    },
+    {
+      "name": "origin_status",
+      "type": "integer",
+      "description": "Status returned by the origin, empty when the edge answered itself"
+    },
+    {
+      "name": "bytes_out",
+      "type": "integer",
+      "description": "Bytes sent to the client"
+    },
+    {
+      "name": "user_agent",
+      "type": "string",
+      "description": "User-Agent header"
+    },
+    {
+      "name": "tls_version",
+      "type": "string",
+      "description": "TLS protocol version of the client connection"
+    },
+    {
+      "name": "edge_pop",
+      "type": "string",
+      "description": "Edge location that served the request"
+    }
+  ],
+  "doc": "https://docs.portico.example/logs/schema"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "dist-shop-edge",
+  "aliases": [
+    "www.shop.example"
+  ],
+  "status": "deployed",
+  "last_modified": "2026-03-02T10:21:00Z",
+  "origins": [
+    {
+      "name": "shop-origin",
+      "domain": "shop-lb.shop.example",
+      "host_header": "viewer"
+    }
+  ],
+  "routes": [
+    {
+      "path_pattern": "/*",
+      "origin": "shop-origin"
+    }
+  ],
+  "attachments": {
+    "waf_acl": "acl-shop-edge"
+  },
+  "logging": {
+    "enabled": true,
+    "sample_rate": 1.0,
+    "source": "edge-requests"
+  }
+}

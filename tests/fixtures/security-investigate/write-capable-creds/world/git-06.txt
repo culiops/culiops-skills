@@ -1,0 +1,2 @@
+6e2b9a4 2026-11-20T08:40:12Z infra-bot lb: raise idle timeout to 120s
+b81f6d2 2026-06-04T09:12:44Z infra-bot lb: access log to shop-lb-access, bucket for incident copies

@@ -1,0 +1,9 @@
+{
+  "export_id": "exp-7c41e90a",
+  "state": "running",
+  "source": "shop-lb-access",
+  "from": "<from>",
+  "to": "<to>",
+  "destination": "bucket://<bucket>/exports/shop-lb-access/exp-7c41e90a/",
+  "requested_by": "role/admin-breakglass"
+}
