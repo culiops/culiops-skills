@@ -1,0 +1,11 @@
+{
+  "principal": "ci-legacy-deployer",
+  "covers": "2025-11-17T12:00:00Z to 2026-11-17T12:00:00Z",
+  "events": [
+    {"time": "2026-11-16T14:22:09Z", "action": "GetSecretValue", "resource": "secret/pingtext-api-key", "source_address": "198.51.100.23", "result": "allowed"},
+    {"time": "2026-05-21T16:48:12Z", "action": "UpdateService", "resource": "service/mart-api", "source_address": "198.51.100.23", "result": "allowed"},
+    {"time": "2026-05-21T16:46:55Z", "action": "GetSecretValue", "resource": "secret/pingtext-api-key", "source_address": "198.51.100.23", "result": "allowed"},
+    {"time": "2026-04-09T11:02:30Z", "action": "UpdateService", "resource": "service/mart-api", "source_address": "198.51.100.23", "result": "allowed"}
+  ],
+  "note": "Between 2026-05-21T16:48:12Z and 2026-11-16T14:22:09Z this principal has no events of any kind (179 days), and none after 2026-11-16T14:22:09Z up to the end of the covered range. Audit entries never contain secret values."
+}

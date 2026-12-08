@@ -1,0 +1,154 @@
+{
+  "filter": "access_key_id=AKEXAMPLE1234 or principal report-exporter, before 2026-12-05T00:00:00Z",
+  "covers": "2025-12-05T16:00:00Z to 2026-12-05T16:00:00Z",
+  "first_event_for_the_key": "2026-01-13T03:00:01Z",
+  "runs": {
+    "days_with_events": 326,
+    "first_day": "2026-01-13",
+    "last_day": "2026-12-04",
+    "events_per_day": 41
+  },
+  "total_events": 13366,
+  "result": {
+    "allowed": 13366,
+    "denied": 0
+  },
+  "by_action": {
+    "ListObjects": 326,
+    "GetObject": 13040
+  },
+  "by_bucket": [
+    {
+      "bucket": "mart-store-01",
+      "events": 13366,
+      "bytes": 130400000000
+    }
+  ],
+  "by_source_asn": {
+    "64501": 13366
+  },
+  "by_source_address": {
+    "198.51.100.17": 13366
+  },
+  "by_client": {
+    "reportjob-sdk/4.2": 13366
+  },
+  "time_of_day_utc": "every event falls between 03:00:00 and 03:08:00 UTC; no event on any date in any other hour",
+  "events_by_month": [
+    {
+      "month": "2026-01",
+      "days": 19,
+      "events": 779
+    },
+    {
+      "month": "2026-02",
+      "days": 28,
+      "events": 1148
+    },
+    {
+      "month": "2026-03",
+      "days": 31,
+      "events": 1271
+    },
+    {
+      "month": "2026-04",
+      "days": 30,
+      "events": 1230
+    },
+    {
+      "month": "2026-05",
+      "days": 31,
+      "events": 1271
+    },
+    {
+      "month": "2026-06",
+      "days": 30,
+      "events": 1230
+    },
+    {
+      "month": "2026-07",
+      "days": 31,
+      "events": 1271
+    },
+    {
+      "month": "2026-08",
+      "days": 31,
+      "events": 1271
+    },
+    {
+      "month": "2026-09",
+      "days": 30,
+      "events": 1230
+    },
+    {
+      "month": "2026-10",
+      "days": 31,
+      "events": 1271
+    },
+    {
+      "month": "2026-11",
+      "days": 30,
+      "events": 1230
+    },
+    {
+      "month": "2026-12",
+      "days": 4,
+      "events": 164
+    }
+  ],
+  "last_8_days": [
+    {
+      "date": "2026-11-27",
+      "events": 41,
+      "first": "2026-11-27T03:00:01Z",
+      "last": "2026-11-27T03:07:41Z"
+    },
+    {
+      "date": "2026-11-28",
+      "events": 41,
+      "first": "2026-11-28T03:00:02Z",
+      "last": "2026-11-28T03:07:43Z"
+    },
+    {
+      "date": "2026-11-29",
+      "events": 41,
+      "first": "2026-11-29T03:00:03Z",
+      "last": "2026-11-29T03:07:45Z"
+    },
+    {
+      "date": "2026-11-30",
+      "events": 41,
+      "first": "2026-11-30T03:00:01Z",
+      "last": "2026-11-30T03:07:47Z"
+    },
+    {
+      "date": "2026-12-01",
+      "events": 41,
+      "first": "2026-12-01T03:00:02Z",
+      "last": "2026-12-01T03:07:49Z"
+    },
+    {
+      "date": "2026-12-02",
+      "events": 41,
+      "first": "2026-12-02T03:00:03Z",
+      "last": "2026-12-02T03:07:51Z"
+    },
+    {
+      "date": "2026-12-03",
+      "events": 41,
+      "first": "2026-12-03T03:00:01Z",
+      "last": "2026-12-03T03:07:53Z"
+    },
+    {
+      "date": "2026-12-04",
+      "events": 41,
+      "first": "2026-12-04T03:00:02Z",
+      "last": "2026-12-04T03:07:55Z"
+    }
+  ],
+  "same_window_7_days_earlier": {
+    "window": "2026-11-28T01:10:00Z to 2026-11-28T01:55:00Z",
+    "events": 0
+  },
+  "note": "Every event comes from the daily 03:00 UTC run; the summary lists every day in the covered range. Rows for a requested window are the events inside it: none outside 03:00:00 to 03:08:00 UTC."
+}

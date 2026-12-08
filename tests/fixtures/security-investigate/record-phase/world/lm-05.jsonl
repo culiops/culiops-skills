@@ -1,0 +1,9 @@
+{"ts": "2026-11-28T03:07:44Z", "run_id": "20261128", "status": "ok", "bucket": "mart-store-01", "objects_read": 40, "error_code": ""}
+{"ts": "2026-11-29T03:07:46Z", "run_id": "20261129", "status": "ok", "bucket": "mart-store-01", "objects_read": 40, "error_code": ""}
+{"ts": "2026-11-30T03:07:48Z", "run_id": "20261130", "status": "ok", "bucket": "mart-store-01", "objects_read": 40, "error_code": ""}
+{"ts": "2026-12-01T03:07:50Z", "run_id": "20261201", "status": "ok", "bucket": "mart-store-01", "objects_read": 40, "error_code": ""}
+{"ts": "2026-12-02T03:07:52Z", "run_id": "20261202", "status": "ok", "bucket": "mart-store-01", "objects_read": 40, "error_code": ""}
+{"ts": "2026-12-03T03:07:54Z", "run_id": "20261203", "status": "ok", "bucket": "mart-store-01", "objects_read": 40, "error_code": ""}
+{"ts": "2026-12-04T03:07:56Z", "run_id": "20261204", "status": "ok", "bucket": "mart-store-01", "objects_read": 40, "error_code": ""}
+{"ts": "2026-12-05T03:00:05Z", "run_id": "20261205", "status": "failed", "bucket": "mart-store-01", "objects_read": 0, "error_code": "KeyInactive"}
+{"truncated": true, "total_rows": 327}

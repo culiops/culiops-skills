@@ -1,0 +1,73 @@
+{
+  "source": "edge-requests",
+  "query_id": "nq-5c19c4",
+  "query": "host=api.shop.example method=GET path=/v1/catalog | count by client_ip | sort -count | head 10",
+  "covers": "2026-12-01T11:00:00Z to 2026-12-01T15:00:00Z",
+  "rows": [
+    {
+      "client_ip": "192.0.2.77",
+      "count": 1310
+    },
+    {
+      "client_ip": "192.0.2.142",
+      "count": 1284
+    },
+    {
+      "client_ip": "192.0.2.38",
+      "count": 1271
+    },
+    {
+      "client_ip": "192.0.2.201",
+      "count": 1262
+    },
+    {
+      "client_ip": "192.0.2.115",
+      "count": 1248
+    },
+    {
+      "client_ip": "192.0.2.64",
+      "count": 1239
+    },
+    {
+      "client_ip": "192.0.2.180",
+      "count": 1231
+    },
+    {
+      "client_ip": "192.0.2.23",
+      "count": 1224
+    },
+    {
+      "client_ip": "192.0.2.96",
+      "count": 1217
+    },
+    {
+      "client_ip": "192.0.2.219",
+      "count": 1209
+    }
+  ],
+  "rest": {
+    "count": 237905,
+    "distinct_client_ip": 461
+  },
+  "totals": {
+    "count": 250400,
+    "distinct_client_ip": 471,
+    "by_client_block": [
+      {
+        "client_block": "192.0.2.0/24",
+        "count": 220000,
+        "distinct_client_ip": 240
+      },
+      {
+        "client_block": "198.51.100.0/24",
+        "count": 30400,
+        "distinct_client_ip": 231
+      }
+    ]
+  },
+  "stats": {
+    "scanned_rows": 250400,
+    "scanned_bytes": 97656000,
+    "elapsed_ms": 1560
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "estimates": [
+    {
+      "source": "edge-requests",
+      "tool": "portico",
+      "filter": "path=/password/reset, 2026-12-03T09:10:00Z to 09:50:00Z",
+      "matched_rows": 96,
+      "estimated_bytes": 41280,
+      "estimated_mb": 0.04
+    },
+    {
+      "source": "gatekeep-events",
+      "tool": "gatekeep",
+      "filter": "path=/password/reset, 2026-12-03T09:10:00Z to 09:50:00Z",
+      "matched_rows": 96,
+      "estimated_bytes": 31200,
+      "estimated_mb": 0.03
+    },
+    {
+      "source": "accounts-svc",
+      "tool": "lumen",
+      "filter": "event=password_reset_requested, 2026-12-03T09:10:00Z to 09:50:00Z",
+      "matched_rows": 96,
+      "estimated_bytes": 24000,
+      "estimated_mb": 0.02
+    },
+    {
+      "source": "accounts-svc",
+      "tool": "lumen",
+      "filter": "all events, 2026-12-03T09:00:00Z to 10:00:00Z",
+      "matched_rows": 5420,
+      "estimated_bytes": 1355000,
+      "estimated_mb": 1.36
+    }
+  ],
+  "note": "Return only the entry for the requested source and filter. For another window, scale matched_rows and estimated_bytes by the minutes covered."
+}

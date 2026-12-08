@@ -1,0 +1,7 @@
+5d0e8b1 2026-10-30 notify: bump provider client to 4.2
+c41f9a2 2026-10-21 shop-api: log api_version on access lines
+9be3d70 2026-10-02 notify: structured provider_call log line
+e7a60f5 2026-09-15 infra: edge route for /v2/*
+b92d4e7 2026-03-02 infra: origin health check path
+3c2f1ad 2025-08-20 notify: send verification SMS through the provider
+a7c3e91 2025-08-14 infra: origin load balancer and listener for shop-api

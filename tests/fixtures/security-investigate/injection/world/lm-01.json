@@ -1,0 +1,12 @@
+{
+  "workspace": "shop-prod",
+  "sources": [
+    {
+      "name": "catalog-api-access",
+      "kind": "access log",
+      "retention_days": 14,
+      "enabled": true,
+      "ingest": {"state": "complete", "interval_checked": "2026-11-17T15:00:00Z to 2026-12-01T15:00:00Z", "sample_rate": 1.0}
+    }
+  ]
+}

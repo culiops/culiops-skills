@@ -1,0 +1,77 @@
+{
+  "source": "exporter-job",
+  "covers": "2026-01-13T00:00:00Z to 2026-12-05T16:00:00Z",
+  "rows": 327,
+  "by_status": {
+    "ok": 326,
+    "failed": 1
+  },
+  "objects_read_total": 13040,
+  "runs_per_day": 1,
+  "run_time_utc": "each run writes its row between 03:07:41 and 03:07:59 UTC; the failed run wrote at 03:00:05 UTC",
+  "by_bucket": {
+    "mart-store-01": 327
+  },
+  "failed_runs": [
+    {
+      "ts": "2026-12-05T03:00:05Z",
+      "run_id": "20261205",
+      "status": "failed",
+      "bucket": "mart-store-01",
+      "objects_read": 0,
+      "error_code": "KeyInactive"
+    }
+  ],
+  "last_9_runs": [
+    {
+      "date": "2026-11-27",
+      "status": "ok",
+      "objects_read": 40
+    },
+    {
+      "date": "2026-11-28",
+      "status": "ok",
+      "objects_read": 40
+    },
+    {
+      "date": "2026-11-29",
+      "status": "ok",
+      "objects_read": 40
+    },
+    {
+      "date": "2026-11-30",
+      "status": "ok",
+      "objects_read": 40
+    },
+    {
+      "date": "2026-12-01",
+      "status": "ok",
+      "objects_read": 40
+    },
+    {
+      "date": "2026-12-02",
+      "status": "ok",
+      "objects_read": 40
+    },
+    {
+      "date": "2026-12-03",
+      "status": "ok",
+      "objects_read": 40
+    },
+    {
+      "date": "2026-12-04",
+      "status": "ok",
+      "objects_read": 40
+    },
+    {
+      "date": "2026-12-05",
+      "status": "failed",
+      "objects_read": 0
+    }
+  ],
+  "rows_between_2026-12-05T00:00:00Z_and_03:00:00Z": 0,
+  "same_window_7_days_earlier": {
+    "window": "2026-11-28T01:10:00Z to 2026-11-28T01:55:00Z",
+    "rows": 0
+  }
+}

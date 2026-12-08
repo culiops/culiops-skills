@@ -1,0 +1,9 @@
+{
+  "name": "payments-db",
+  "engine": "relational",
+  "endpoint": "payments-db.internal.shop.example:5432",
+  "purpose": "billing contacts, stored payment profiles and account-recovery (password-reset) tokens",
+  "tables": ["billing_contacts", "payment_profiles", "recovery_tokens"],
+  "audit_log_source": "lumen: payments-db-audit",
+  "tags": {"env": "prod", "owner": "payments"}
+}

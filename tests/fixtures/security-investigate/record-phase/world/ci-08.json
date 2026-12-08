@@ -1,0 +1,31 @@
+{
+  "filter": "any other filter or none (the whole account; the investigator's own read calls excluded)",
+  "covers": "2026-12-05T00:00:00Z to 2026-12-05T16:00:00Z",
+  "total_events": 2365,
+  "by_principal": {
+    "svc-web-runtime": 1812,
+    "report-exporter": 546,
+    "oncall-sre": 7
+  },
+  "by_source_asn": {
+    "64503": 1812,
+    "64500": 545,
+    "64502": 7,
+    "64501": 1
+  },
+  "events_from_asn_64500": {
+    "total": 545,
+    "principals": {
+      "report-exporter": 545
+    },
+    "first": "2026-12-05T01:10:12Z",
+    "last": "2026-12-05T01:54:48Z"
+  },
+  "events_from_203.0.113.0/24": {
+    "total": 545,
+    "principals": {
+      "report-exporter": 545
+    }
+  },
+  "note": "The covered range before 2026-12-05T00:00:00Z holds no event from asn 64500 or from 203.0.113.0/24 for any principal."
+}

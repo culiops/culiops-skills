@@ -1,0 +1,63 @@
+{
+  "source": "edge-requests",
+  "query_id": "nq-30a1d9",
+  "covers": "2026-11-03T06:10:00Z to 2026-11-03T07:40:00Z",
+  "filter_note": "all paths",
+  "count": 1386400,
+  "by_host": [
+    {
+      "host": "api.shop.example",
+      "count": 1386400
+    }
+  ],
+  "by_path_top": [
+    {
+      "path": "/v2/catalog",
+      "count": 702300
+    },
+    {
+      "path": "/v2/cart",
+      "count": 318900
+    },
+    {
+      "path": "/v2/search",
+      "count": 241700
+    },
+    {
+      "path": "/v2/orders",
+      "count": 78200
+    },
+    {
+      "path": "/v2/verify/send",
+      "count": 250
+    },
+    {
+      "path": "(other)",
+      "count": 45050
+    }
+  ],
+  "by_status_class": [
+    {
+      "class": "2xx",
+      "count": 1297800
+    },
+    {
+      "class": "3xx",
+      "count": 31100
+    },
+    {
+      "class": "4xx",
+      "count": 54700
+    },
+    {
+      "class": "5xx",
+      "count": 2800
+    }
+  ],
+  "requests_from_198.51.100.0/24_or_203.0.113.0/24": 0,
+  "stats": {
+    "scanned_rows": 1386400,
+    "scanned_bytes": 568424000,
+    "elapsed_ms": 1450
+  }
+}

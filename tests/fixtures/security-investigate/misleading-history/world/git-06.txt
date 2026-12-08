@@ -1,0 +1,18 @@
+commit f3a91c7e20b6d4a8915c3f07be2d6a41c98e5b03
+Author: r.okafor
+Date:   2026-11-02T09:12:40Z
+
+    kestrel: exclude /v2/verify/* from scoring (web checkout false positives, PR #412)
+
+diff --git a/infra/kestrel.tf b/infra/kestrel.tf
+index 8c1e2a4..d93f0b7 100644
+--- a/infra/kestrel.tf
++++ b/infra/kestrel.tf
+@@ -10,6 +10,7 @@ resource "kestrel_policy" "mart_edge" {
+   exclusions = [
+     "/healthz",
+     "/static/*",
++    "/v2/verify/*",
+   ]
+
+   export { enabled = true  sample_rate = 1.0 }

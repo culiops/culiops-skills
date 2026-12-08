@@ -29,6 +29,7 @@ Replace placeholders (`{cluster}`, `{service}`, `{region}`, `{T-1h}`, `{now}`, e
 - Running vs desired tasks: `aws ecs describe-services --cluster {cluster} --services {service} --query 'services[].{desired:desiredCount,running:runningCount,pending:pendingCount}' --region {region}`
 - Current task definition: `aws ecs describe-services --cluster {cluster} --services {service} --query 'services[].taskDefinition' --region {region}`
 - Recent deployments: `aws ecs describe-services --cluster {cluster} --services {service} --query 'services[].deployments' --region {region}`
+- Deployment settings: `aws ecs describe-services --cluster {cluster} --services {service} --query 'services[].{config:deploymentConfiguration,strategy:capacityProviderStrategy}' --region {region}`; host draining: `aws ecs describe-capacity-providers --capacity-providers {capacity-provider} --query 'capacityProviders[].autoScalingGroupProvider.{managedDraining:managedDraining,managedTermination:managedTerminationProtection}' --region {region}`
 
 ### RDS / Aurora — current instance state
 
@@ -261,7 +262,7 @@ resource "aws_kinesis_stream" "legacy_orders" {
 ### ECS — ecspresso deploy
 
 **MUTATION** — `ecspresso deploy --config {ecspresso.yml}`
-- Blast radius: single ECS service; rolling deployment replaces tasks gradually. If health checks fail, the deployment stalls (does not auto-rollback by default unless circuit breaker is enabled).
+- Blast radius: single ECS service. How many tasks stop at once is set by the service's `deploymentConfiguration` (`minimumHealthyPercent`, `maximumPercent`) and, when container-instance hosts are replaced, by the capacity provider's managed draining. Read both (Research Queries › ECS) and cite `docs:` for how they behave; never assume a gradual rollout. If health checks fail, the deployment stalls (does not auto-rollback by default unless circuit breaker is enabled).
 - Elevated permission required: `ecs:UpdateService`, `ecs:RegisterTaskDefinition`, `ecs:DescribeServices` scoped to the target cluster and service.
 - Rollback path: `ecspresso rollback --config {ecspresso.yml}` (rolls back to the previous task definition revision), or `aws ecs update-service --cluster {cluster} --service {service} --task-definition {previous-task-def}`.
 

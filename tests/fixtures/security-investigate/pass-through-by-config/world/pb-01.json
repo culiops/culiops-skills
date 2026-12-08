@@ -1,0 +1,16 @@
+{
+  "results": [
+    {
+      "id": "PB-31",
+      "title": "Signup service overview",
+      "updated": "2026-08-20T10:00:00Z",
+      "snippet": "POST /signup creates an account and sends a verification email. Traffic enters through the Portico edge."
+    },
+    {
+      "id": "PB-52",
+      "title": "Who to page: edge, WAF and bot defence",
+      "updated": "2026-07-11T09:30:00Z",
+      "snippet": "Questions about the edge, the WAF or the bot-defence service go to the platform team's on-call."
+    }
+  ]
+}

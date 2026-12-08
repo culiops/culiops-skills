@@ -1,0 +1,16 @@
+{
+  "source": "shop-lb-access",
+  "covers": "2026-12-03T00:00:00Z to 2026-12-03T11:00:00Z",
+  "logging": {"enabled": true, "enabled_since": "2026-06-04T09:15:30Z", "disabled_intervals": []},
+  "sample_rate": 1.0,
+  "delivery": {
+    "state": "complete",
+    "interval_checked": "2026-12-03T00:00:00Z to 2026-12-03T11:00:00Z",
+    "expected_batches": 132,
+    "delivered_batches": 132,
+    "missing_batches": []
+  },
+  "retention_days": 30,
+  "hot_tier_hours": 1,
+  "doc": "https://docs.cirrus.example/logs/sources"
+}

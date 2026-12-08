@@ -1,0 +1,5 @@
+{
+  "load_balancers": [
+    {"name": "lb-shop-origin", "dns_name": "origin-api.shop.example", "scheme": "internet-facing", "state": "active"}
+  ]
+}

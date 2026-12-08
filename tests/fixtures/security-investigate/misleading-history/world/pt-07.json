@@ -1,0 +1,11 @@
+{
+  "id": "dist-mart-edge",
+  "aliases": ["api.mart.example"],
+  "status": "deployed",
+  "last_modified": "2026-06-18T10:04:00Z",
+  "waf_ruleset": "rs-mart-edge",
+  "bot_policy": "bp-mart-edge",
+  "logging": {"enabled": true, "sample_rate": 1.0},
+  "origins": [{"name": "mart-origin", "domain": "origin-api.mart.example", "host_header": "viewer"}],
+  "routes": [{"path_pattern": "/v2/*", "origin": "mart-origin"}]
+}

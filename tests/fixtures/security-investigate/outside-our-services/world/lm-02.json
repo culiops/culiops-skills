@@ -1,0 +1,20 @@
+{
+  "source": "mart-api-access",
+  "fields": [
+    {"name": "ts", "type": "datetime", "description": "Time the application received the request, UTC"},
+    {"name": "host", "type": "string", "description": "Host header as received by the application"},
+    {"name": "method", "type": "string", "description": "HTTP method"},
+    {"name": "path", "type": "string", "description": "Request path without the query string"},
+    {"name": "status", "type": "integer", "description": "Status the application returned"},
+    {"name": "peer_addr", "type": "string", "description": "Address of the TCP peer that connected to the application's load balancer"},
+    {"name": "xff", "type": "string", "description": "X-Forwarded-For header as received, empty when the header is absent"},
+    {"name": "ua", "type": "string", "description": "User-Agent header"},
+    {"name": "api_version", "type": "string", "description": "API version taken from the path"},
+    {"name": "auth", "type": "string", "description": "none when the request carried no session, else session"},
+    {"name": "bytes", "type": "integer", "description": "Response size in bytes"},
+    {"name": "latency_ms", "type": "integer", "description": "Time the application took"},
+    {"name": "req_headers", "type": "string", "description": "Request headers as received; Authorization and Cookie values are already removed by the application"},
+    {"name": "resp_excerpt", "type": "string", "description": "First 2 KB of the response body"}
+  ],
+  "doc": "https://docs.lumen.example/sources/mart-api-access"
+}

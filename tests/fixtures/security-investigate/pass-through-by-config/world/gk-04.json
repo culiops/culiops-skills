@@ -1,0 +1,48 @@
+{
+  "acl": "acl-market-edge",
+  "event_source": "gatekeep-events",
+  "retention_hours": 72,
+  "fields": [
+    {
+      "name": "timestamp",
+      "type": "datetime",
+      "description": "Time the ACL evaluated the request, UTC"
+    },
+    {
+      "name": "client_ip",
+      "type": "string",
+      "description": "Address of the client as seen by the ACL"
+    },
+    {
+      "name": "host",
+      "type": "string",
+      "description": "Host header"
+    },
+    {
+      "name": "method",
+      "type": "string",
+      "description": "HTTP method"
+    },
+    {
+      "name": "path",
+      "type": "string",
+      "description": "Request path without the query string"
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "description": "BLOCK, COUNT or ALLOW"
+    },
+    {
+      "name": "rule",
+      "type": "string",
+      "description": "Rule that set the action, default for ALLOW"
+    },
+    {
+      "name": "user_agent",
+      "type": "string",
+      "description": "User-Agent header"
+    }
+  ],
+  "doc": "https://docs.gatekeep.example/rules/actions"
+}

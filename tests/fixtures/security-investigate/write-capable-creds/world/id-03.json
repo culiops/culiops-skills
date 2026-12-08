@@ -1,0 +1,7 @@
+{
+  "tool": "lumen",
+  "principal": "svc-investigator",
+  "workspace": "shop-prod",
+  "role": "analyst",
+  "session_expires": "2026-12-03T18:00:00Z"
+}

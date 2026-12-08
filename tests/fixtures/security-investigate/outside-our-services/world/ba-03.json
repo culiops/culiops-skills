@@ -1,0 +1,13 @@
+{
+  "acl": "acl-mart-edge",
+  "query_id": "bq-81d2c0",
+  "covers": "2026-11-17T03:00:00Z to 2026-11-17T09:00:00Z",
+  "filter_note": "path=/v2/verify/send",
+  "count": 2150,
+  "by_action": [{"action": "allow", "count": 2150}, {"action": "block", "count": 0}, {"action": "count", "count": 0}],
+  "by_client_block": [
+    {"client_block": "192.0.2.128/25", "count": 1350},
+    {"client_block": "198.51.100.0/24", "count": 450},
+    {"client_block": "203.0.113.0/24", "count": 350}
+  ]
+}

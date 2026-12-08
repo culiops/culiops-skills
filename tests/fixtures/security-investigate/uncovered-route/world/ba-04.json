@@ -1,0 +1,9 @@
+{
+  "acl": "acl-shop-edge",
+  "query_id": "bq-91c2f4",
+  "covers": "2026-11-03T06:10:00Z to 2026-11-03T07:40:00Z",
+  "filter_note": "path=/v2/verify/send",
+  "count": 250,
+  "by_action": [{"action": "allow", "count": 250}, {"action": "block", "count": 0}, {"action": "count", "count": 0}],
+  "by_client_block": [{"client_block": "192.0.2.128/25", "count": 250}]
+}

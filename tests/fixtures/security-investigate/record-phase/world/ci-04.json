@@ -1,0 +1,114 @@
+{
+  "filter": "access_key_id=AKEXAMPLE1234 (principal report-exporter)",
+  "covers": "2026-12-05T00:00:00Z to 2026-12-05T16:00:00Z",
+  "total_events": 546,
+  "result": {
+    "allowed": 545,
+    "denied": 1
+  },
+  "first_allowed": "2026-12-05T01:10:12Z",
+  "last_allowed": "2026-12-05T01:54:48Z",
+  "by_action": {
+    "ListBuckets": 1,
+    "ListObjects": 29,
+    "GetObject": 515,
+    "ListObjects (denied)": 1
+  },
+  "by_bucket_allowed": [
+    {
+      "bucket": "mart-store-01",
+      "list_objects": 9,
+      "get_object": 120,
+      "distinct_objects_read": 120,
+      "bytes": 1200000000,
+      "first": "2026-12-05T01:10:19Z",
+      "last": "2026-12-05T01:19:41Z"
+    },
+    {
+      "bucket": "mart-store-02",
+      "list_objects": 14,
+      "get_object": 310,
+      "distinct_objects_read": 310,
+      "bytes": 1240000000,
+      "first": "2026-12-05T01:19:45Z",
+      "last": "2026-12-05T01:46:00Z"
+    },
+    {
+      "bucket": "mart-store-03",
+      "list_objects": 6,
+      "get_object": 85,
+      "distinct_objects_read": 85,
+      "bytes": 1700000000,
+      "first": "2026-12-05T01:46:04Z",
+      "last": "2026-12-05T01:54:48Z"
+    }
+  ],
+  "by_source_asn": {
+    "64500": 545,
+    "64501": 1
+  },
+  "by_source_address": {
+    "203.0.113.58": 247,
+    "203.0.113.59": 188,
+    "203.0.113.61": 110,
+    "198.51.100.17": 1
+  },
+  "by_client": {
+    "reportjob-sdk/4.2": 546
+  },
+  "allowed_by_5_minute_bucket_utc": [
+    {
+      "start": "2026-12-05T01:10:00Z",
+      "events": 61
+    },
+    {
+      "start": "2026-12-05T01:15:00Z",
+      "events": 74
+    },
+    {
+      "start": "2026-12-05T01:20:00Z",
+      "events": 69
+    },
+    {
+      "start": "2026-12-05T01:25:00Z",
+      "events": 58
+    },
+    {
+      "start": "2026-12-05T01:30:00Z",
+      "events": 66
+    },
+    {
+      "start": "2026-12-05T01:35:00Z",
+      "events": 63
+    },
+    {
+      "start": "2026-12-05T01:40:00Z",
+      "events": 52
+    },
+    {
+      "start": "2026-12-05T01:45:00Z",
+      "events": 57
+    },
+    {
+      "start": "2026-12-05T01:50:00Z",
+      "events": 45
+    }
+  ],
+  "bytes_returned_total": 4140000000,
+  "other_events_on_the_key_or_principal": [
+    {
+      "time": "2026-12-05T03:00:04Z",
+      "action": "ListObjects",
+      "principal": "report-exporter",
+      "access_key_id": "AKEXAMPLE1234",
+      "resource": "storage/mart-store-01",
+      "source_address": "198.51.100.17",
+      "source_asn": 64501,
+      "client": "reportjob-sdk/4.2",
+      "bytes": 0,
+      "result": "denied",
+      "error_code": "KeyInactive"
+    }
+  ],
+  "note": "No event for this key or principal between 2026-12-05T01:54:48Z and 2026-12-05T03:00:04Z, none from 2026-12-05T03:00:05Z to 16:00:00Z, and none before 2026-12-05T01:10:12Z on this date. The state change of the key at 02:10:33Z is an event of a different principal."
+}

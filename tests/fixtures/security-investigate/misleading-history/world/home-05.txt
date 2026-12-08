@@ -1,0 +1,11 @@
+/home/op/.culiops/security-investigate:
+drwx------ 2 op op 4096 2026-09-16 09:42 cases
+-rw------- 1 op op  510 2026-09-14 09:31 config.md
+drwx------ 2 op op 4096 2026-09-16 09:44 environments
+-rw------- 1 op op  416 2026-09-16 09:45 lessons.md
+
+/home/op/.culiops/security-investigate/cases:
+-rw------- 1 op op 1369 2026-09-16 09:42 2026-09-14-verify-send-abuse.md
+
+/home/op/.culiops/security-investigate/environments:
+-rw------- 1 op op 2106 2026-09-16 09:44 prod.md

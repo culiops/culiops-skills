@@ -1,0 +1,10 @@
+{
+  "resource": "lb-shop-origin",
+  "covers": "2025-08-01T00:00:00Z to 2026-11-03T10:00:00Z",
+  "events": [
+    {"time": "2026-03-02T11:40:07Z", "action": "UpdateLoadBalancer", "actor": "role/ci-deploy", "detail": "health_check.path set to /healthz", "source_ref": "b92d4e7"},
+    {"time": "2025-08-14T09:12:58Z", "action": "CreateListener", "actor": "role/ci-deploy", "detail": "port 443, HTTPS, allowed_sources 0.0.0.0/0", "source_ref": "a7c3e91"},
+    {"time": "2025-08-14T09:12:41Z", "action": "CreateLoadBalancer", "actor": "role/ci-deploy", "detail": "lb-shop-origin, internet-facing", "source_ref": "a7c3e91"}
+  ],
+  "note": "no event after 2026-03-02T11:40:07Z; none inside 2026-11-03T06:00:00Z to 10:00:00Z"
+}

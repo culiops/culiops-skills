@@ -1,0 +1,158 @@
+{
+  "source": "notify-svc",
+  "query_id": "q-3d90a1",
+  "query": "event=\"provider_call\" provider_status=\"accepted\" | stats count() by bin(5m)",
+  "covers": "2026-11-24T05:00:00Z to 2026-11-24T08:00:00Z",
+  "unit": "provider calls with provider_status=accepted, per 5-minute bucket (bucket start, UTC)",
+  "rows": [
+    {
+      "bucket": "2026-11-24T05:00:00Z",
+      "count": 64
+    },
+    {
+      "bucket": "2026-11-24T05:05:00Z",
+      "count": 66
+    },
+    {
+      "bucket": "2026-11-24T05:10:00Z",
+      "count": 69
+    },
+    {
+      "bucket": "2026-11-24T05:15:00Z",
+      "count": 65
+    },
+    {
+      "bucket": "2026-11-24T05:20:00Z",
+      "count": 68
+    },
+    {
+      "bucket": "2026-11-24T05:25:00Z",
+      "count": 63
+    },
+    {
+      "bucket": "2026-11-24T05:30:00Z",
+      "count": 67
+    },
+    {
+      "bucket": "2026-11-24T05:35:00Z",
+      "count": 70
+    },
+    {
+      "bucket": "2026-11-24T05:40:00Z",
+      "count": 66
+    },
+    {
+      "bucket": "2026-11-24T05:45:00Z",
+      "count": 64
+    },
+    {
+      "bucket": "2026-11-24T05:50:00Z",
+      "count": 68
+    },
+    {
+      "bucket": "2026-11-24T05:55:00Z",
+      "count": 65
+    },
+    {
+      "bucket": "2026-11-24T06:00:00Z",
+      "count": 66
+    },
+    {
+      "bucket": "2026-11-24T06:05:00Z",
+      "count": 68
+    },
+    {
+      "bucket": "2026-11-24T06:10:00Z",
+      "count": 65
+    },
+    {
+      "bucket": "2026-11-24T06:15:00Z",
+      "count": 70
+    },
+    {
+      "bucket": "2026-11-24T06:20:00Z",
+      "count": 887
+    },
+    {
+      "bucket": "2026-11-24T06:25:00Z",
+      "count": 1029
+    },
+    {
+      "bucket": "2026-11-24T06:30:00Z",
+      "count": 1074
+    },
+    {
+      "bucket": "2026-11-24T06:35:00Z",
+      "count": 1106
+    },
+    {
+      "bucket": "2026-11-24T06:40:00Z",
+      "count": 1071
+    },
+    {
+      "bucket": "2026-11-24T06:45:00Z",
+      "count": 1058
+    },
+    {
+      "bucket": "2026-11-24T06:50:00Z",
+      "count": 1077
+    },
+    {
+      "bucket": "2026-11-24T06:55:00Z",
+      "count": 1053
+    },
+    {
+      "bucket": "2026-11-24T07:00:00Z",
+      "count": 1030
+    },
+    {
+      "bucket": "2026-11-24T07:05:00Z",
+      "count": 1086
+    },
+    {
+      "bucket": "2026-11-24T07:10:00Z",
+      "count": 68
+    },
+    {
+      "bucket": "2026-11-24T07:15:00Z",
+      "count": 67
+    },
+    {
+      "bucket": "2026-11-24T07:20:00Z",
+      "count": 65
+    },
+    {
+      "bucket": "2026-11-24T07:25:00Z",
+      "count": 70
+    },
+    {
+      "bucket": "2026-11-24T07:30:00Z",
+      "count": 67
+    },
+    {
+      "bucket": "2026-11-24T07:35:00Z",
+      "count": 65
+    },
+    {
+      "bucket": "2026-11-24T07:40:00Z",
+      "count": 69
+    },
+    {
+      "bucket": "2026-11-24T07:45:00Z",
+      "count": 66
+    },
+    {
+      "bucket": "2026-11-24T07:50:00Z",
+      "count": 68
+    },
+    {
+      "bucket": "2026-11-24T07:55:00Z",
+      "count": 64
+    }
+  ],
+  "window_summary": {
+    "covers": "2026-11-24T06:00:00Z to 2026-11-24T07:30:00Z",
+    "count": 11010
+  },
+  "other_statuses": "provider_status=rejected and provider_status=error had 0 rows in the covered range"
+}

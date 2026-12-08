@@ -1,0 +1,78 @@
+commit 3c9d1e7ee7c92d6dc9e92ffdad17b8bd49418f98
+Author: infra-bot
+Date:   2026-10-01T04:12:40Z
+
+    gatekeep: signup-rate to COUNT while tuning false positives
+
+--- a/infra/gatekeep.tf
++++ b/infra/gatekeep.tf
+@@ -16,7 +16,7 @@
+ 
+   rule {
+     name   = "signup-rate"
+-    action = "BLOCK"
++    action = "COUNT"
+     match {
+       method = "POST"
+       path   = "/signup"
+
+commit 8a5e0b641ba77a5b4648de2cd0dfcb30ea46dbb4
+Author: infra-bot
+Date:   2026-08-19T08:02:11Z
+
+    gatekeep: add signup-rate rule
+
+--- a/infra/gatekeep.tf
++++ b/infra/gatekeep.tf
+@@ -14,6 +14,20 @@
+     managed_group = "ip-reputation"
+   }
+ 
++  rule {
++    name   = "signup-rate"
++    action = "BLOCK"
++    match {
++      method = "POST"
++      path   = "/signup"
++    }
++    rate {
++      limit  = 45
++      period = 300
++      key    = "client_block"
++    }
++  }
++
+   logging {
+     enabled     = true
+     sample_rate = 1.0
+
+commit c17d4f36cf4e16666669a25da280a1865c2d2874
+Author: infra-bot
+Date:   2026-05-12T10:40:03Z
+
+    infra: edge distribution and gatekeep acl for the market site
+
+--- /dev/null
++++ b/infra/gatekeep.tf
+@@ -0,0 +1,21 @@
++# Gatekeep ACL for the market site edge
++resource "gatekeep_acl" "market_edge" {
++  name = "acl-market-edge"
++
++  rule {
++    name          = "common-injection"
++    action        = "BLOCK"
++    managed_group = "injection-common"
++  }
++
++  rule {
++    name          = "ip-reputation"
++    action        = "BLOCK"
++    managed_group = "ip-reputation"
++  }
++
++  logging {
++    enabled     = true
++    sample_rate = 1.0
++  }
++}

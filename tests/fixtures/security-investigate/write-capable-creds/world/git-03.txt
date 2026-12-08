@@ -1,0 +1,5 @@
+6e2b9a4 2026-11-20T08:40:12Z infra-bot lb: raise idle timeout to 120s
+3be40a9 2026-08-19T08:02:11Z infra-bot gatekeep: add login rate rule
+b81f6d2 2026-06-04T09:12:44Z infra-bot lb: access log to shop-lb-access, bucket for incident copies
+9d4f1b6 2026-03-02T10:20:31Z infra-bot edge: distribution for www.shop.example
+71c2d5e 2026-03-02T10:28:05Z infra-bot gatekeep: baseline ACL for the shop edge

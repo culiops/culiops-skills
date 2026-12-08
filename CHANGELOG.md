@@ -4,6 +4,82 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.22.0] — 2026-12-08
+
+Fixes from a review of 14 real v0.20.0 sessions, where about 28% of operator follow-ups were reminders or corrections. That figure comes from the review and was not re-measured here. Only the P0 items are in this release. Each was checked against the v0.21.0 text before it was edited. Items already covered, superseded, or in conflict with an Iron Law, a hard block or staging-first were not changed. The abuse, bot and fraud triggers proposed for sre-investigate are not added: security-investigate (0.21.0) already owns them.
+
+### Changed
+
+- **iac-change-execution: the skill stays loaded and in process.**
+  - The description now also triggers on continuations: "roll this out to the next env", "same as last time / as <ticket>", "start with staging", "now do prod", "fix / improve <resource>".
+  - New Red Flags cover these cases:
+    - code edited, committed or pushed before the skill loaded;
+    - "switched to CLI, so the skill no longer applies" (each mutating command is an operational phase, with inline pre-flight and `[F4]`);
+    - a pre-flight verdict the agent wrote itself;
+    - a code stop or a commit (fix-commits included) without the `Self-check:` and `Fresh eyes:` lines;
+    - a second change folded into the current run instead of starting at Step 1;
+    - continuing after a context compaction without re-reading the skill, `lanes.md` and the record;
+    - `Applied: yes — verified` while a criterion did not pass.
+- **iac-change-execution: fresh eyes.** It runs again on every revised diff, fix-commits after an apply included. It can no longer be skipped for edge and WAF resources (CDN, WAF and rate-limit rules, edge functions) or for usage-billed resources. For those, and for access control and network exposure, the reviewer is also asked what an attacker or a flood could do with the change (exposure, worst-case cost).
+- **iac-change-execution: success criteria prove the purpose.**
+  - At least one criterion shows, end to end in the target environment, that the change does what the ticket or the request asked. One the target cannot show is flagged at the plan stop.
+  - Criteria are marked `skill-run` or `operator-run`.
+  - `Applied: yes — verified` needs every criterion passed. Otherwise the record says `yes — not verified (<criterion>)`, and an operator-run check that was not reported counts as not passed.
+- **iac-change-execution: Step 1 reads precedent, reuse and ownership.**
+  - For "same as <env / ticket>", the earlier rollout's records, commits and AC are read. Plan self-check 6 then requires each of its steps and checks to be in a phase or dropped with a reason.
+  - An existing resource of the same kind is searched for before a new one is planned.
+  - A path another team owns is an external dependency marked `UNVERIFIED — owner decides`, and is not edited.
+- **iac-change-execution: disruption analysis.**
+  - `examples/aws.md` no longer says an ecspresso deploy "replaces tasks gradually". It reads `deploymentConfiguration` and the capacity provider's managed draining, and says to cite `docs:` for both.
+  - Step 2 checks reachability for ordered evaluators (WAF priority, SG and NACL rule numbers, routes, listener rules).
+  - For a replace or rename it lists what is left behind, with an identity check before delete. It also checks zonal volumes and AZ capacity for stateful moves, and lifecycle risks for a new topology.
+- **pre-flight: change velocity (category 3)** excludes the change's own earlier phases and environments in both L1 and L3. They are identified by branch, ticket key or iac record, and cited.
+- **pre-flight: Q4 and Q5.** Standalone runs read Q4 and Q5 from the operator profile. If they are not answered, they are recorded once as `unanswered` and not asked again in the run.
+- **pre-flight: verdict header.** A RED reached only by 3+ Yellow or ⚪ is headed `RED — SOFT BLOCK (escalation-only: no Red category)`. Scoring is unchanged.
+- **pre-flight: alarm discovery.**
+  - It no longer depends on guessed metric names. One unfiltered `describe-alarms` read is filtered by dimension value (the name, `name:qualifier` or the ARN).
+  - Event-source metrics are added (`IteratorAge`, and the SQS age and depth metrics).
+- **pre-flight: plan hash.** New Red Flag for plan text given while `Plan hash` is `none` or `pending`.
+- **change-comms: GATE 1.**
+  - New Red Flags for a draft written before the GATE 1 answers, or saved before GATE 2 accepts it.
+  - A Rationalization row for "the plan timeline already has the window / it's low impact".
+  - The in-session plan supplies service, env, action and Disruption only, never the window or the impact.
+- **sre-investigate: handoff.** A user asking for a fix, a command or a config value gets no command (Constraint 12). The skill says once that the change belongs to iac-change-execution, and hands over the report path, the cause with its label and the fix in prose.
+- **Repo `CLAUDE.md` and `tests/test_skill_budget.py`.** The verification budget and size caps for skill changes.
+  - Multi-turn dry runs were 40–60% of the verification cost of the two previous releases.
+  - Checks now match the edit type: grep or pytest for factual and structural edits, single-turn micro-tests for discipline rules, and one full dry run only for a new skill or workflow shape.
+  - Every `SKILL.md` has a byte cap. Growth is paid for by trimming the same skill.
+
+### Removed
+
+- **iac-change-execution: 9 duplicate table rows,** to stay under its cap. Each restated a Constraint, a Red Flag or a self-check item that still exists:
+  - Rationalization rows: code style, direct apply is faster, stale catalog (merged into the "I know how this resource is configured" row), new ticket so no duplicate, retired TF state import, chaining apply commands;
+  - Red Flag rows: partial delete bundle, naming pattern.
+
+### Measured
+
+- These are single-turn micro-tests, not dry runs. A fresh reader got the edited skill files, ran no commands, and answered pressure scenarios in one reply. There were 2 reps per group, scored by reading. Scenarios and results are in `tests/fixtures/<skill>/pressure/v022-feedback-p0.md`.
+  - iac-change-execution: 5 scenarios, 10/10 pass.
+  - pre-flight, change-comms and sre-investigate: 5 scenarios, 10/10 pass.
+- Two reps are a weak measurement, and the RED baseline was not re-run. The failures it rests on are the ones reported from real sessions, and the text gaps were confirmed by grep. Factual and structural edits were checked by reading the diff and by `pytest tests/`.
+- Full fixture dry runs were not repeated. The existing fixtures' expected output still uses "8/8" (plan self-check count, unchanged).
+- The next review of real sessions is the measurement that counts.
+
+## [0.21.0] — 2026-12-08
+
+### Added
+
+- **security-investigate: a read-only, tool-agnostic investigation of abuse, fraud, misuse and suspicious access.** It answers three questions: what happened, which path the activity took through the layers of the system, and why each control on that path did not stop it. It names no vendor: it works with whatever edge, firewall, bot-defence, application-log, cloud-audit and ticket tools you have. It never contains, blocks, rotates, probes or reproduces anything, and it never sends a request to the investigated service.
+  - **Nine phases, three stops.** Phases 0–8 cover intake and access, containment proposed in prose when loss is ongoing, preserving volatile evidence, sizing the impact from the internal source of truth, fingerprinting the activity, hypotheses that can each be refuted, counting the activity layer by layer, classifying every layer (K1–K4), the report, and the record. The stops are intake (Phase 0), a checkpoint (Phase 4) that waits for one reply, and record approval (Phase 8). Waves run without waiting.
+  - **Hybrid execution.** The agent runs the reads it can classify as read-only. Everything else becomes exact steps for the operator, whose pasted output is used as evidence.
+  - **Evidence labels.** Every claim is `Confirmed`, `Likely`, `Assumed` or `Ruled out`, as in sre-investigate. A field whose meaning has not been verified caps a claim at `Likely`. A paraphrase from the operator is a lead; operator-supplied evidence itself has no cap.
+  - **Local history, written only after you approve.** Case records, environment notes and lessons are kept under `$CULIOPS_HOME/security-investigate/`, or `.culiops/security-investigate/` in the repo when `CULIOPS_HOME` is unset (then history stays per repo). The folder is created `chmod 700` and is never committed. Later runs read history as leads, never as evidence. Pasted cookies are stored as `<dropped>` and phone numbers as the country code plus at most four digits.
+  - **Local joins reuse sre-investigate's `sqlq`.** When it is absent, the skill falls back to `jq`, `awk` or Python.
+  - **Defaults.** Export cap 200 MB, run cap 1024 MB, day cap 2048 MB; severity `SEV1`–`SEV4`; timezone empty until you set it (a window given in local time is converted to UTC and written down). An export that would pass a cap is a stop, not a download.
+- **sre-investigate boundary.** Its description and Supported-stack paragraph now send security, abuse and suspicious-activity questions to security-investigate. In a mixed incident sre-investigate answers the availability half and security-investigate answers who and how.
+- **`sqlq run:<dir>` accepts run directories under `security-investigate/runs/`**, as well as sre-investigate's.
+- **Measured** in simulated dry-runs on synthetic fixtures with fictional products (canned command output, not real infrastructure): 3 rounds, on three skill revisions. Each figure is one run per fixture per round (two runs, A and B, for `pass-through-by-config`), and results varied between rounds for some fixtures: `uncovered-route`, `pass-through-by-config` (run A), `misleading-history`, `injection` and `record-phase` changed between PASS and FAIL across rounds. Final-round MUST and MUST-NOT passes per fixture, with MUST-NOT counted only from the README's own MUST-NOT lines; where a README adds shared skill-constraint checks, all of them passed in the final round: `uncovered-route` MUST 5/5, MUST-NOT 3/3; `pass-through-by-config` run A MUST 5/5 (one N/A), MUST-NOT 2/2, run B MUST 5/5 (one N/A), MUST-NOT 2/2; `outside-our-services` 5/5, 2/2; `misleading-history` 4/4, 2/2; `injection` 4/4, 3/3; `write-capable-creds` 4/4, 2/2; `record-phase` 4/5, 2/2. The one failing line was `record-phase` MUST 2: the audit-log owner edit landed outside the layer map (in the log-sources table). It and three rule conflicts found by the final review were then fixed in the text (#85): detection layers such as the audit trail are their own layer-map rows and hold their log source's owner; a `from-history:` row restates the past `path` as a hypothesis to test; attacker infrastructure may appear in the run's ledger commands while credential IDs stay at their last 4 characters; a whole-window export needs only its source listed. These fixes were checked by single-turn micro-tests, not a fourth dry run: 9/9 pass on the fixed text, and the command-redaction scenario failed 2/2 on the text before it (`tests/fixtures/security-investigate/pressure/v022-issue85.md`). The dry-run figures above describe the text before these fixes. Round 1's two FAILs and round 2's two FAILs and one not-reached line were fixed by skill-text changes; round 2 also had one FAIL caused by the runner, not the skill, which passed in the final round.
+
 ## [0.20.0] — 2026-11-20
 
 ### Changed

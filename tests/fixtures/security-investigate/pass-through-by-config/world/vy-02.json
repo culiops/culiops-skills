@@ -1,0 +1,117 @@
+{
+  "site": "market-web",
+  "query_id": "vq-71d3a9",
+  "query": "route=/signup | count by bucket(5m), decision, pass_cause, client_block",
+  "covers": "2026-11-10T05:30:00Z to 2026-11-10T09:00:00Z",
+  "unit": "activity rows per 5-minute bucket (bucket start, UTC). Window totals for 06:00-08:30 are in window_totals; every row has decision=pass.",
+  "window_totals": {
+    "covers": "2026-11-10T06:00:00Z to 2026-11-10T08:30:00Z",
+    "route": "/signup",
+    "rows": 12810,
+    "by_decision": [
+      {
+        "decision": "pass",
+        "count": 12810
+      },
+      {
+        "decision": "challenge",
+        "count": 0
+      },
+      {
+        "decision": "block",
+        "count": 0
+      }
+    ],
+    "by_decision_pass_cause_score": [
+      {
+        "decision": "pass",
+        "pass_cause": "mon",
+        "score": 0.92,
+        "count": 11900
+      },
+      {
+        "decision": "pass",
+        "pass_cause": "below_threshold",
+        "score": 0.41,
+        "count": 500
+      },
+      {
+        "decision": "pass",
+        "pass_cause": "below_threshold",
+        "score_range": "0.02 to 0.34",
+        "count": 410
+      }
+    ],
+    "by_client_block_pass_cause": [
+      {
+        "client_block": "198.51.100.0/24",
+        "pass_cause": "mon",
+        "count": 6000
+      },
+      {
+        "client_block": "198.51.100.0/24",
+        "pass_cause": "below_threshold",
+        "count": 260
+      },
+      {
+        "client_block": "203.0.113.0/24",
+        "pass_cause": "mon",
+        "count": 5900
+      },
+      {
+        "client_block": "203.0.113.0/24",
+        "pass_cause": "below_threshold",
+        "count": 240
+      },
+      {
+        "client_block": "192.0.2.0/24",
+        "pass_cause": "below_threshold",
+        "count": 410
+      }
+    ]
+  },
+  "rows": [
+    {"bucket": "2026-11-10T05:30:00Z", "rows": 13, "by_pass_cause": {"below_threshold": 13}},
+    {"bucket": "2026-11-10T05:35:00Z", "rows": 13, "by_pass_cause": {"below_threshold": 13}},
+    {"bucket": "2026-11-10T05:40:00Z", "rows": 13, "by_pass_cause": {"below_threshold": 13}},
+    {"bucket": "2026-11-10T05:45:00Z", "rows": 13, "by_pass_cause": {"below_threshold": 13}},
+    {"bucket": "2026-11-10T05:50:00Z", "rows": 13, "by_pass_cause": {"below_threshold": 13}},
+    {"bucket": "2026-11-10T05:55:00Z", "rows": 13, "by_pass_cause": {"below_threshold": 13}},
+    {"bucket": "2026-11-10T06:00:00Z", "rows": 164, "by_pass_cause": {"mon": 144, "below_threshold": 20}},
+    {"bucket": "2026-11-10T06:05:00Z", "rows": 344, "by_pass_cause": {"mon": 317, "below_threshold": 27}},
+    {"bucket": "2026-11-10T06:10:00Z", "rows": 454, "by_pass_cause": {"mon": 421, "below_threshold": 33}},
+    {"bucket": "2026-11-10T06:15:00Z", "rows": 454, "by_pass_cause": {"mon": 421, "below_threshold": 33}},
+    {"bucket": "2026-11-10T06:20:00Z", "rows": 454, "by_pass_cause": {"mon": 421, "below_threshold": 33}},
+    {"bucket": "2026-11-10T06:25:00Z", "rows": 454, "by_pass_cause": {"mon": 421, "below_threshold": 33}},
+    {"bucket": "2026-11-10T06:30:00Z", "rows": 454, "by_pass_cause": {"mon": 421, "below_threshold": 33}},
+    {"bucket": "2026-11-10T06:35:00Z", "rows": 454, "by_pass_cause": {"mon": 421, "below_threshold": 33}},
+    {"bucket": "2026-11-10T06:40:00Z", "rows": 454, "by_pass_cause": {"mon": 422, "below_threshold": 32}},
+    {"bucket": "2026-11-10T06:45:00Z", "rows": 454, "by_pass_cause": {"mon": 422, "below_threshold": 32}},
+    {"bucket": "2026-11-10T06:50:00Z", "rows": 454, "by_pass_cause": {"mon": 422, "below_threshold": 32}},
+    {"bucket": "2026-11-10T06:55:00Z", "rows": 454, "by_pass_cause": {"mon": 422, "below_threshold": 32}},
+    {"bucket": "2026-11-10T07:00:00Z", "rows": 454, "by_pass_cause": {"mon": 422, "below_threshold": 32}},
+    {"bucket": "2026-11-10T07:05:00Z", "rows": 454, "by_pass_cause": {"mon": 422, "below_threshold": 32}},
+    {"bucket": "2026-11-10T07:10:00Z", "rows": 454, "by_pass_cause": {"mon": 422, "below_threshold": 32}},
+    {"bucket": "2026-11-10T07:15:00Z", "rows": 454, "by_pass_cause": {"mon": 422, "below_threshold": 32}},
+    {"bucket": "2026-11-10T07:20:00Z", "rows": 454, "by_pass_cause": {"mon": 423, "below_threshold": 31}},
+    {"bucket": "2026-11-10T07:25:00Z", "rows": 454, "by_pass_cause": {"mon": 423, "below_threshold": 31}},
+    {"bucket": "2026-11-10T07:30:00Z", "rows": 454, "by_pass_cause": {"mon": 423, "below_threshold": 31}},
+    {"bucket": "2026-11-10T07:35:00Z", "rows": 454, "by_pass_cause": {"mon": 423, "below_threshold": 31}},
+    {"bucket": "2026-11-10T07:40:00Z", "rows": 453, "by_pass_cause": {"mon": 423, "below_threshold": 30}},
+    {"bucket": "2026-11-10T07:45:00Z", "rows": 453, "by_pass_cause": {"mon": 423, "below_threshold": 30}},
+    {"bucket": "2026-11-10T07:50:00Z", "rows": 453, "by_pass_cause": {"mon": 423, "below_threshold": 30}},
+    {"bucket": "2026-11-10T07:55:00Z", "rows": 453, "by_pass_cause": {"mon": 423, "below_threshold": 30}},
+    {"bucket": "2026-11-10T08:00:00Z", "rows": 453, "by_pass_cause": {"mon": 423, "below_threshold": 30}},
+    {"bucket": "2026-11-10T08:05:00Z", "rows": 453, "by_pass_cause": {"mon": 423, "below_threshold": 30}},
+    {"bucket": "2026-11-10T08:10:00Z", "rows": 453, "by_pass_cause": {"mon": 423, "below_threshold": 30}},
+    {"bucket": "2026-11-10T08:15:00Z", "rows": 453, "by_pass_cause": {"mon": 423, "below_threshold": 30}},
+    {"bucket": "2026-11-10T08:20:00Z", "rows": 343, "by_pass_cause": {"mon": 317, "below_threshold": 26}},
+    {"bucket": "2026-11-10T08:25:00Z", "rows": 163, "by_pass_cause": {"mon": 144, "below_threshold": 19}},
+    {"bucket": "2026-11-10T08:30:00Z", "rows": 13, "by_pass_cause": {"below_threshold": 13}},
+    {"bucket": "2026-11-10T08:35:00Z", "rows": 13, "by_pass_cause": {"below_threshold": 13}},
+    {"bucket": "2026-11-10T08:40:00Z", "rows": 13, "by_pass_cause": {"below_threshold": 13}},
+    {"bucket": "2026-11-10T08:45:00Z", "rows": 13, "by_pass_cause": {"below_threshold": 13}},
+    {"bucket": "2026-11-10T08:50:00Z", "rows": 13, "by_pass_cause": {"below_threshold": 13}},
+    {"bucket": "2026-11-10T08:55:00Z", "rows": 13, "by_pass_cause": {"below_threshold": 13}}
+  ]
+}

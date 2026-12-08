@@ -1,0 +1,19 @@
+{
+  "key": "TRK-208",
+  "title": "report-exporter: narrow the read policy and rotate its access key",
+  "type": "Task",
+  "status": "Open",
+  "created": "2026-09-30T09:15:00Z",
+  "updated": "2026-10-02T14:05:00Z",
+  "reporter": "team:security",
+  "assignee": "team:reporting",
+  "description": "The exporter user's policy still lists three buckets from the pre-migration setup although the job reads one, and its access key has not been rotated since creation. Plan: narrow the policy and rotate the key.",
+  "comments": [
+    {
+      "author": "team:reporting",
+      "created": "2026-10-02T14:05:00Z",
+      "body": "Deferred until the exporter moves to the new scheduler. Policy and key unchanged for now."
+    }
+  ],
+  "links": []
+}

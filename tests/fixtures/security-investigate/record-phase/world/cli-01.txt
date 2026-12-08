@@ -1,0 +1,3 @@
+/usr/local/bin/cirrus
+/usr/local/bin/lumen
+/usr/local/bin/trackly

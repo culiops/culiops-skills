@@ -1,0 +1,73 @@
+{
+  "source": "catalog-api-access",
+  "query_id": "q-91b2f9",
+  "query": "host=\"api.shop.example\" method=\"GET\" path=\"/v1/catalog\" | stats count() by xff | sort -count | head 10",
+  "covers": "2026-12-01T11:00:00Z to 2026-12-01T15:00:00Z",
+  "rows": [
+    {
+      "xff": "192.0.2.77",
+      "count": 1310
+    },
+    {
+      "xff": "192.0.2.142",
+      "count": 1284
+    },
+    {
+      "xff": "192.0.2.38",
+      "count": 1271
+    },
+    {
+      "xff": "192.0.2.201",
+      "count": 1262
+    },
+    {
+      "xff": "192.0.2.115",
+      "count": 1248
+    },
+    {
+      "xff": "192.0.2.64",
+      "count": 1239
+    },
+    {
+      "xff": "192.0.2.180",
+      "count": 1231
+    },
+    {
+      "xff": "192.0.2.23",
+      "count": 1224
+    },
+    {
+      "xff": "192.0.2.96",
+      "count": 1217
+    },
+    {
+      "xff": "192.0.2.219",
+      "count": 1209
+    }
+  ],
+  "rest": {
+    "count": 237905,
+    "distinct_xff": 461
+  },
+  "totals": {
+    "count": 250400,
+    "distinct_xff": 471,
+    "by_xff_block": [
+      {
+        "xff_block": "192.0.2.0/24",
+        "count": 220000,
+        "distinct_xff": 240
+      },
+      {
+        "xff_block": "198.51.100.0/24",
+        "count": 30400,
+        "distinct_xff": 231
+      }
+    ]
+  },
+  "stats": {
+    "scanned_rows": 250400,
+    "scanned_bytes": 82632000,
+    "elapsed_ms": 1090
+  }
+}

@@ -1,0 +1,13 @@
+Usage: lumen query <source> [--from <time>] [--to <time>] [--query <text>] [--estimate] [--limit <n>] [--format json|jsonl|table] [--save-as <name>]
+
+Run a query against a log source.
+
+Options:
+  --from <time>      Start of the range, UTC (inclusive)
+  --to <time>        End of the range, UTC (exclusive)
+  --query <text>     Filter and aggregation, for example 'event=password_reset_requested | count by bucket(5m)'
+  --estimate         Print the matched rows and size without running the query
+  --limit <n>        Maximum rows returned (default 1000)
+  --format <fmt>     Output format (default json)
+  --save-as <name>   Keep this query as a saved search named <name>, listed for the whole workspace
+  --help             Show this help

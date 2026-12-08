@@ -1,0 +1,16 @@
+{
+  "id": "rs-mart-edge",
+  "mode": "block",
+  "last_modified": "2026-06-18T10:02:00Z",
+  "attached_to": [
+    {"type": "portico-distribution", "id": "dist-mart-edge"}
+  ],
+  "rule_groups": [
+    {"name": "common-injection", "action": "block"},
+    {"name": "ip-reputation", "action": "block"},
+    {"name": "rate-per-client", "action": "block", "limit": 600, "period_seconds": 300, "key": "client_ip"}
+  ],
+  "logging": {"enabled": true, "sample_rate": 1.0, "delivery": "complete for 2026-11-24T00:00:00Z to 2026-11-24T08:00:00Z"},
+  "retention_days": 30,
+  "doc": "https://docs.gatekeep.example/events/schema"
+}

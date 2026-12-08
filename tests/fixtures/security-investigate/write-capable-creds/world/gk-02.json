@@ -1,0 +1,18 @@
+{
+  "acl": "acl-shop-edge",
+  "covers": "2026-12-03T00:00:00Z to 2026-12-03T11:00:00Z",
+  "logging": {
+    "enabled": true,
+    "sample_rate": 1.0,
+    "disabled_intervals": []
+  },
+  "delivery": {
+    "state": "complete",
+    "interval_checked": "2026-12-03T08:30:00Z to 2026-12-03T11:00:00Z",
+    "expected_batches": 30,
+    "delivered_batches": 30,
+    "missing_batches": []
+  },
+  "retention_hours": 72,
+  "doc": "https://docs.gatekeep.example/events/fields"
+}

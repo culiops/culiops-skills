@@ -1,0 +1,8 @@
+{
+  "source": "verify-svc",
+  "query_id": "q-3d90f5",
+  "query": "event=\"code_verified\" | stats count()",
+  "covers": "2026-11-17T06:00:00Z to 2026-11-17T07:30:00Z",
+  "note": "the same window 7 days earlier",
+  "count": 1085
+}

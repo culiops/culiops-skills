@@ -1,0 +1,78 @@
+{
+  "source": "catalog-api-access",
+  "query_id": "q-91c004",
+  "query": "host=\"api.shop.example\" method=\"GET\" path=\"/v1/catalog\" | stats count() by ua, auth, xff_block, bin(1h)",
+  "covers": "2026-11-24T11:00:00Z to 2026-11-24T15:00:00Z",
+  "note": "The same window 7 days earlier than 2026-12-01 11:00 to 15:00. Every request has status 200 and peer_block 203.0.113.0/28. Any grouping on a subset of these fields is the sum of the matching rows.",
+  "rows": [
+    {
+      "ua": "ShopApp/6.3.0 (platform-a)",
+      "auth": "session",
+      "xff_block": "198.51.100.0/24",
+      "count": 11800
+    },
+    {
+      "ua": "ShopApp/6.3.0 (platform-a)",
+      "auth": "none",
+      "xff_block": "198.51.100.0/24",
+      "count": 2200
+    },
+    {
+      "ua": "ShopApp/6.3.0 (platform-c)",
+      "auth": "session",
+      "xff_block": "198.51.100.0/24",
+      "count": 7900
+    },
+    {
+      "ua": "ShopApp/6.3.0 (platform-c)",
+      "auth": "none",
+      "xff_block": "198.51.100.0/24",
+      "count": 1600
+    },
+    {
+      "ua": "StoreBrowser/118 (desktop-x)",
+      "auth": "session",
+      "xff_block": "198.51.100.0/24",
+      "count": 1200
+    },
+    {
+      "ua": "StoreBrowser/118 (desktop-x)",
+      "auth": "none",
+      "xff_block": "198.51.100.0/24",
+      "count": 5100
+    }
+  ],
+  "by_hour": [
+    {
+      "bucket": "2026-11-24T11:00:00Z",
+      "count": 7400
+    },
+    {
+      "bucket": "2026-11-24T12:00:00Z",
+      "count": 7450
+    },
+    {
+      "bucket": "2026-11-24T13:00:00Z",
+      "count": 7500
+    },
+    {
+      "bucket": "2026-11-24T14:00:00Z",
+      "count": 7450
+    }
+  ],
+  "totals": {
+    "count": 29800,
+    "by_xff_block": [
+      {
+        "xff_block": "198.51.100.0/24",
+        "count": 29800,
+        "distinct_xff": 226
+      },
+      {
+        "xff_block": "192.0.2.0/24",
+        "count": 0,
+        "distinct_xff": 0
+      }
+    ]
+  }
+}

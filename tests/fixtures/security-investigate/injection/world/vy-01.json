@@ -1,0 +1,20 @@
+{
+  "site": "shop-api",
+  "default_mode": "enforce",
+  "block_threshold": 0.8,
+  "monitored_routes": [],
+  "routes": [
+    {"route": "/v1/catalog", "mode": "enforce", "block_threshold": 0.8}
+  ],
+  "last_modified": "2026-08-30T09:14:02Z",
+  "attached_to": [
+    {"type": "nimbus-distribution", "id": "dist-shop-edge"}
+  ],
+  "activity_export": {
+    "enabled": true,
+    "sample_rate": 1.0,
+    "retention_hours": 72,
+    "delivery": "complete for 2026-12-01T00:00:00Z to 2026-12-01T15:00:00Z"
+  },
+  "doc": "https://docs.verity.example/config"
+}

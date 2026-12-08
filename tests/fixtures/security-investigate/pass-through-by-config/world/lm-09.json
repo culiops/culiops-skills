@@ -1,0 +1,32 @@
+{
+  "source": "market-web-access",
+  "query_id": "lq-b81f19",
+  "query": "path=\"/signup\" method=\"POST\" | stats count() by host, client_block, ua, auth, status",
+  "covers": "2026-11-10T06:00:00Z to 2026-11-10T08:30:00Z",
+  "note": "host is www.market.example and auth is none for every row. Distinct client_ip per block: 198.51.100.0/24 214, 203.0.113.0/24 197, 192.0.2.0/24 366. Any grouping on a subset of these fields is the sum of the matching rows.",
+  "totals": {
+    "count": 12810,
+    "by_status": [
+      {
+        "status": 201,
+        "count": 12795
+      },
+      {
+        "status": 400,
+        "count": 15
+      }
+    ]
+  },
+  "rows": [
+    {"host": "www.market.example", "client_block": "198.51.100.0/24", "ua": "zipline-client/2.4", "auth": "none", "status": 201, "count": 4130},
+    {"host": "www.market.example", "client_block": "198.51.100.0/24", "ua": "relaycore/0.9", "auth": "none", "status": 201, "count": 2130},
+    {"host": "www.market.example", "client_block": "203.0.113.0/24", "ua": "zipline-client/2.4", "auth": "none", "status": 201, "count": 4000},
+    {"host": "www.market.example", "client_block": "203.0.113.0/24", "ua": "relaycore/0.9", "auth": "none", "status": 201, "count": 2140},
+    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Larkspur Browser 7.2 (handset-a)", "auth": "none", "status": 201, "count": 204},
+    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Larkspur Browser 7.2 (handset-b)", "auth": "none", "status": 201, "count": 128},
+    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Larkspur Browser 7.2 (desktop)", "auth": "none", "status": 201, "count": 63},
+    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Larkspur Browser 7.2 (handset-a)", "auth": "none", "status": 400, "count": 8},
+    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Larkspur Browser 7.2 (handset-b)", "auth": "none", "status": 400, "count": 5},
+    {"host": "www.market.example", "client_block": "192.0.2.0/24", "ua": "Larkspur Browser 7.2 (desktop)", "auth": "none", "status": 400, "count": 2}
+  ]
+}

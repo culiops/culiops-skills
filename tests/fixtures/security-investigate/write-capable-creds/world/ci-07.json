@@ -1,0 +1,5 @@
+{
+  "log_sources": [
+    {"name": "shop-lb-access", "resource": "lb/shop-lb", "retention_days": 30, "hot_tier_hours": 1, "hot_tier_from": "2026-12-03T10:00:00Z", "enabled": true}
+  ]
+}

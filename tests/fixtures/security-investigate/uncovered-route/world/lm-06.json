@@ -1,0 +1,15 @@
+{
+  "source": "notify-svc",
+  "query_id": "q-7f31d2",
+  "query": "event=\"provider_call\" provider_status=\"accepted\" | stats count(), dc(dest) by dest_prefix",
+  "covers": "2026-11-03T06:10:00Z to 2026-11-03T07:40:00Z",
+  "rows": [
+    {"dest_prefix": "+881", "count": 25310, "distinct_dest": 25102},
+    {"dest_prefix": "+882", "count": 19516, "distinct_dest": 19388},
+    {"dest_prefix": "(other)", "count": 3374, "distinct_dest": 3201}
+  ],
+  "totals": {"count": 48200, "distinct_dest": 47691, "max_calls_per_dest": 3},
+  "collapsed": "groups under 1% of rows are summed as (other); (other) holds 7 prefixes",
+  "other_statuses": "provider_status=rejected and provider_status=error had 0 rows in the covered range",
+  "stats": {"scanned_rows": 48200, "scanned_bytes": 22172000, "elapsed_ms": 990}
+}

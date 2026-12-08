@@ -1,0 +1,9 @@
+{
+  "audit_log": "trail-mart-prod",
+  "covers": "2025-11-17T12:00:00Z to 2026-11-17T12:00:00Z",
+  "logging": {"enabled": true, "enabled_since": "2024-01-15T00:00:00Z", "disabled_intervals": []},
+  "delivery": {"state": "complete", "missing_intervals": []},
+  "retention_days": 400,
+  "event_classes": ["management", "secret-access", "iam"],
+  "doc": "https://docs.cirrus.example/audit/events"
+}

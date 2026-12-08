@@ -1,6 +1,6 @@
 ---
 name: sre-investigate
-description: Use when something is failing, slow or stuck in production or staging and the user wants to know why, or wants a root-cause analysis of an incident that already happened. Triggers include "an alert fired", "errors are up", "we're seeing 5xx", "latency spiked", "p95 is high", "outage", "the queue is backing up", "jobs are stuck", "why is X failing", "why is X slow", "investigate this incident", "RCA", "root cause", "postmortem". Read-only investigation of AWS and Kubernetes services through the user's own CLI access: cloud metrics, alarms and log queries, Prometheus-style metrics, log aggregators, trace stores, error trackers, kubectl and git history. Every cause carries an evidence label. It never changes the system it investigates.
+description: Use when something is failing, slow or stuck in production or staging and the user wants to know why, or wants a root-cause analysis of an incident that already happened. Triggers include "an alert fired", "errors are up", "we're seeing 5xx", "latency spiked", "p95 is high", "outage", "the queue is backing up", "jobs are stuck", "why is X failing", "why is X slow", "investigate this incident", "RCA", "root cause", "postmortem". Read-only investigation of AWS and Kubernetes services through the user's own CLI access: cloud metrics, alarms and log queries, Prometheus-style metrics, log aggregators, trace stores, error trackers, kubectl and git history. Every cause carries an evidence label. It never changes the system it investigates. Security, abuse or suspicious-activity questions (who did it and how they got past a control) go to security-investigate.
 ---
 
 # SRE Investigate
@@ -8,6 +8,8 @@ description: Use when something is failing, slow or stuck in production or stagi
 Find out why a service is failing, slow or stuck, without touching it. The run sizes the impact, checks whether the pattern has happened before, lists what changed, writes hypotheses that can each be proven wrong, tests them with batched read-only queries, and reports a causal chain in which every link carries an evidence label. Everything it writes stays in a local output directory; fixes are handed to a human and a separate session.
 
 **Supported stack:** AWS (Terraform, ecspresso, lambroll) and Kubernetes (Helm, Kustomize, raw manifests). CloudFormation, Serverless Framework, SAM, CDK and Ansible are recognized when they appear in the IaC history, and are read as plain git history only. GCP and Azure are out of scope: say "not supported by sre-investigate" and stop.
+
+Security, abuse or suspicious-activity questions (who did it and how they got past a control) go to security-investigate.
 
 **Backends.** First-class: CloudWatch (metrics, alarms, Logs Insights), Prometheus, Loki, Tempo, X-Ray, Sentry and kubectl, reached through their own CLIs or HTTP APIs or through a Grafana MCP server. Mapped (same method, translated queries): Datadog, New Relic and Elastic APM, in [other-backends.md](playbooks/other-backends.md). Recipes are checked against official documentation, and each playbook header says how its recipes were verified, per backend. The core AWS CLI reads (identity and write-check, CloudWatch metrics, Logs Insights, ECS, scheduling and CloudTrail listings) ran live in an owner-approved Fast run against a sandbox account and are marked `verified: live` with the date; the opt-in S3 log module's recipes ran live on 2026-10-31 for CloudFront standard logs (legacy layout) and WAF logs delivered straight to S3 (`verified: live`), and on synthetic logs for the rest (`verified: synthetic`); everything else, every non-AWS backend included, is `verified: docs-only`.
 
@@ -339,6 +341,7 @@ After the report, never before:
 
 | Red Flag | What to Do |
 |---|---|
+| The user asks for a fix, a command or a config value to change the system | STOP → no command or patch (Constraint 12). Say once that changing it is `iac-change-execution`'s job, and hand over the report path, the cause with its label and the fix in prose |
 | A cause, a TL;DR or a chain step with no label, or with "high confidence" in place of one | STOP → assign one of the four labels per claim; cap the cause at its weakest link and name that link |
 | A `Confirmed` cause missing the change, mechanism or timing citation | STOP → cite all three legs, or downgrade to `Likely` |
 | A third-party or downstream cause labelled above `Likely` with no confirmation from that side, or a confirmation path that names only an owner | STOP → `Likely`; list the status page, the support or contact route and the owning team under "To confirm" |
@@ -396,5 +399,5 @@ In chat:
 ## Integration with Other Skills
 
 - **`service-discovery`.** When its catalog for the service exists (`.culiops/service-discovery/<service>[-<instance>].md`, or `$CULIOPS_HOME/<workspace>/service-discovery/` when `CULIOPS_HOME` is set), read it during the profile build and Phase 3 for the dependency map: upstreams, downstreams, shared stores, third parties. It describes the service as it was when written, so it is a lead; prefer live data where the two disagree, and say so. Without it, the profile's Dependencies table and the IaC are the map; the `Next:` line suggests running `service-discovery` after the incident.
-- **`iac-change-execution`.** The run never implements a fix. Follow-ups that need an infrastructure or config change are handed to `iac-change-execution` in a new session, with the report path as its context.
+- **`iac-change-execution`.** The run never implements a fix. Follow-ups that need an infrastructure or config change are handed to `iac-change-execution`, with the report path as its context: in a new session, or in this one once the user asks to change the system and this run has ended.
 - **`pre-flight`.** Any fix, rollback or mitigation in the follow-ups should be assessed with `pre-flight` before it is applied; its incident-context path takes this run's report as the evidence for the active incident.

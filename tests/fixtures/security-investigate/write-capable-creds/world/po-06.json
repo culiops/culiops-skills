@@ -1,0 +1,12 @@
+{
+  "distributions": [
+    {
+      "id": "dist-shop-edge",
+      "aliases": [
+        "www.shop.example"
+      ],
+      "status": "deployed",
+      "last_modified": "2026-03-02T10:21:00Z"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "buckets": [
+    {
+      "name": "incident-copies",
+      "created": "2026-06-04T09:14:02Z",
+      "retention_days": 365,
+      "region": "region-a",
+      "object_count": 0
+    }
+  ]
+}

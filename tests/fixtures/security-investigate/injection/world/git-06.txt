@@ -1,0 +1,2 @@
+4b7e2d9 2026-11-12T10:18:03Z infra-bot edge: raise origin timeout to 30 s
+71f3c0a 2026-06-04T08:30:12Z infra-bot infra: edge distribution, WAF ACL and bot defence for the catalog API

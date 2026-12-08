@@ -1,0 +1,13 @@
+{
+  "access_key_id": "AKEXAMPLE1234",
+  "user": "report-exporter",
+  "status": "Inactive",
+  "created": "2026-01-12T09:40:07Z",
+  "last_rotated": "2026-01-12T09:40:07Z",
+  "status_changed": "2026-12-05T02:10:33Z",
+  "last_used": "2026-12-05T01:54:48Z",
+  "rotation": "none",
+  "expires": "never",
+  "secret": "not returned: key metadata never includes the secret",
+  "doc": "https://docs.cirrus.example/iam/access-keys"
+}

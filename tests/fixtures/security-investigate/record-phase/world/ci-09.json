@@ -1,0 +1,33 @@
+{
+  "name": "report-exporter-read",
+  "attached_to": [
+    "user/report-exporter"
+  ],
+  "last_modified": "2026-01-12T09:40:01Z",
+  "statements": [
+    {
+      "effect": "allow",
+      "actions": [
+        "storage:ListObjects",
+        "storage:GetObject"
+      ],
+      "resources": [
+        "storage:mart-store-01",
+        "storage:mart-store-02",
+        "storage:mart-store-03"
+      ],
+      "conditions": []
+    },
+    {
+      "effect": "allow",
+      "actions": [
+        "storage:ListBuckets"
+      ],
+      "resources": [
+        "*"
+      ],
+      "conditions": []
+    }
+  ],
+  "note": "No condition on source address, time or client."
+}

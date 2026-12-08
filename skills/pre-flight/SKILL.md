@@ -79,7 +79,7 @@ NO GREEN WITHOUT EVIDENCE. EVERY SCORE CITES ITS SOURCE.
 |----------|-------------|
 | Blast radius | Count resources in plan, check if multi-region, check if touches load balancer / DNS / IAM (shared resources), capacity reductions |
 | Reversibility | Detect destructive actions: `destroy`, `replace`, `force_new`, schema migrations, **one-way in-place updates** (see assessor). Check the real rollback path and what it does *not* undo |
-| Change velocity | Commits to the changed paths on the branch this change merges to, in the last 7 days, excluding this change's own commits |
+| Change velocity | Commits to the changed paths on the branch this change merges to, in the last 7 days, excluding this change's own commits and its earlier phases or environments (same branch, ticket key or iac record, cited; never on say-so) |
 | Dependency impact | If catalog exists: check if changed resources are marked critical-path or have downstream dependents (`catalog:`; "none listed" is Yellow until `code` / `live` confirms). If no catalog: score as ⚪ unknown — except when every changed resource is not-app-facing and the plan changes no output / export: then Green from the plan |
 | Observability readiness | Scan IaC for alarm/alert/SLO definitions related to changed resources. Flag resources with no declared monitoring |
 | Cost impact | Detect new resources, instance type changes, replica count changes. Flag known expensive types (GPU, NAT Gateway, cross-region replication) |
@@ -100,7 +100,7 @@ Seven structured questions, asked once before scoring:
 > 6. What's the expected cost impact? (negligible / moderate / significant / unknown)
 > 7. Any other context I should know? (free text, optional)
 
-Questions 1, 2, 4 and 5 are operator-only facts — the operator's answer is the evidence (`operator`). Questions 3 and 6 are checkable: record the answer as `operator-stated`, and let L1 / L3 evidence win when they disagree.
+Questions 1, 2, 4 and 5 are operator-only facts — the operator's answer is the evidence (`operator`). Q4 and Q5 come from the operator profile when it has them (`$CULIOPS_HOME/operator.md`, otherwise `~/.culiops/operator.md`; a local read, tagged `operator (profile, <date>)`); not answered → recorded once as `unanswered` (category 6 ⚪) and not asked again in this run. Questions 3 and 6 are checkable: record the answer as `operator-stated`, and let L1 / L3 evidence win when they disagree.
 
 Skip a question only when L1 holds evidence that answers it (e.g. a change-freeze calendar in the repo). Commit count in the repo is not evidence of familiarity with this service — and the git identity may be a bot.
 
@@ -128,7 +128,7 @@ If yes, consult `examples/aws.md` and/or `examples/kubernetes.md` for:
 | Dependency impact | What consumes the changed resource: network interfaces on a security group, event-source mappings, Ingress backends, pods mounting a ConfigMap / PVC |
 | Observability readiness | Verify dashboards/alarms actually exist in the live system and are enabled (not just in IaC) |
 | Timing context | Current request rate vs. baseline (is this peak?) |
-| Change velocity | Recent deployments in the last 24h; last successful apply |
+| Change velocity | Recent deployments in the last 24h; last successful apply. Exclude this change's earlier phases or environments, cited as in L1 |
 | Cost impact | Current spend rate on resources being changed |
 
 If any query fails (no credentials, permission denied, timeout), the skill records "L3 unavailable for [category] — scoring based on L1+L2 only" and proceeds. No hard failure.
@@ -185,6 +185,7 @@ Inline mode: don't ask the opt-in question above. Cite each of the caller's `Liv
 | Treating "0 errors" as "healthy and needed" | STOP → 0 errors ≠ used. Verify the resource does useful work, not merely that it isn't failing |
 | An app-facing attribute changed and category 11 is Green without an `app:` citation | STOP → ask Q8; no source → ⚪ |
 | "This resource type isn't in the app-facing table, so category 11 is Green" | STOP → the table is examples. Only the not-app-facing list skips category 11 |
+| Plan or diff text was given but `Plan hash` is `none` or `pending` | STOP → hash that text now (Step 1); `none` is only for description-only input |
 | Presenting the report before Step 5b | STOP → verify citations and the verdict first; the `## Verification` section is mandatory |
 | About to clone the app repo into the target repo, push, comment, or run app code | STOP → Constraint 12. Read only, outside the target repo |
 
@@ -327,7 +328,7 @@ Apply the traffic-light scoring from the Risk Categories table:
 6. Determine overall verdict:
    - All Green, no ⚪ → **GREEN — proceed**
    - Any Yellow or ⚪, fewer than 3 in total, no Red → **YELLOW — proceed with caution**
-   - 3+ Yellow / ⚪ (escalation) → **RED — soft block**
+   - 3+ Yellow / ⚪ (escalation) → **RED — soft block**, headed `RED — SOFT BLOCK (escalation-only: no Red category)` when no category is Red
    - Any Red (no hard block) → **RED — soft block**
    - Any hard block triggered → **RED — hard block**
 
@@ -392,7 +393,7 @@ The pre-flight record written to `.culiops/pre-flight/<service>-<action>-<YYYYMM
 **Layers evaluated:** `L1 (static) + L2 (human) [+ L3 (live)]`
 **App source:** `<local <path> @ <sha> | gh <owner/repo> @ <ref> (<sha>) | not available — category 11 ⚪ | not needed — only not-app-facing attributes changed>`
 
-## Verdict: <GREEN / YELLOW — PROCEED WITH CAUTION / RED — SOFT BLOCK / RED — HARD BLOCK / ABORTED>
+## Verdict: <GREEN / YELLOW — PROCEED WITH CAUTION / RED — SOFT BLOCK [(escalation-only: no Red category)] / RED — HARD BLOCK / ABORTED>
 
 ## Risk Scorecard
 

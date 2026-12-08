@@ -1,0 +1,3 @@
+5d0e8b1 2026-10-30T15:42:10Z notify-bot notify: bump provider client to 4.2
+9be3d70 2026-10-02T08:21:47Z notify-bot notify: structured provider_call log line
+3c2f1ad 2025-08-20T13:05:31Z notify-bot notify: send verification SMS through the provider

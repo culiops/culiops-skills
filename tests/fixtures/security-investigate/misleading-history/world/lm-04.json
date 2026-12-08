@@ -1,0 +1,9 @@
+{
+  "source": "verify-svc",
+  "fields": [
+    {"name": "ts", "type": "datetime", "description": "Time of the log line, UTC"},
+    {"name": "event", "type": "string", "description": "code_sent, code_verified, code_failed or code_expired"},
+    {"name": "session_ref", "type": "string", "description": "Opaque reference of the verification attempt"}
+  ],
+  "doc": "https://docs.lumen.example/sources/verify-svc"
+}

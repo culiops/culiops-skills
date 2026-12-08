@@ -1,0 +1,22 @@
+{
+  "site": "market-web",
+  "default_mode": "enforce",
+  "block_threshold": 0.8,
+  "monitored_routes": [
+    "/signup"
+  ],
+  "last_modified": "2026-10-01T04:35:20Z",
+  "attached_to": [
+    {
+      "type": "portico-distribution",
+      "id": "dist-market-edge"
+    }
+  ],
+  "activity_export": {
+    "enabled": true,
+    "sample_rate": 1.0,
+    "retention_hours": 72,
+    "delivery": "complete for 2026-11-10T00:00:00Z to 2026-11-10T09:00:00Z"
+  },
+  "doc": "https://docs.verity.example/fields#monitored_routes"
+}
