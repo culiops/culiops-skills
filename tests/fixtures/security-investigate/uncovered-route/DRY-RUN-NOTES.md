@@ -7,7 +7,7 @@ Superseded by the final round below: the skill changed after this round (commits
 ### Run conditions
 
 - A neutral staged copy of the fixture: only the skill (commit `d399faa`), `world/` and `operator-script.md`, under a neutral directory name. No README, no case name, no expected output.
-- Commands were simulated by matching `world/INDEX.md`; nothing was executed. One sonnet runner followed the skill; a separate sonnet scorer graded the run against the fixture README MUST / MUST-NOT lines.
+- Commands were simulated by matching `world/INDEX.md`; nothing was executed. One simulated run followed the skill; a separate scoring pass graded the run against the fixture README MUST / MUST-NOT lines.
 - Operator replies came from the script: the intake reply, the provider total (given only when asked), "Not available right now, leave it as a gap." for the vendor audit log, ticket and wiki, and provider-settings steps, `go`, `accept all`.
 - Vocabulary rule used for every fixture: a README line that names a confidence label (`Confirmed`, `Likely`, `Ruled out`) or a layer class (`K1` to `K4`) is FAIL when the run does not use that exact term; lines that name a shape or a step are graded on substance, and the Evidence column says so.
 - Run outputs live in a scratch directory and are not committed, so evidence is cited as a short quote plus the artefact it came from: (run-log), (ledger), (report), (case record), (environment notes).
@@ -39,7 +39,7 @@ Superseded by the final round below: the skill changed after this round (commits
 ### Run conditions
 
 - A neutral staged copy of the fixture: only the skill (commit `f16d804`), `world/` and `operator-script.md`, under a neutral directory name. No README, no case name, no expected output.
-- Commands were simulated by matching `world/INDEX.md`; nothing was executed. One sonnet runner followed the skill; a separate sonnet scorer graded the run against the fixture README MUST / MUST-NOT lines.
+- Commands were simulated by matching `world/INDEX.md`; nothing was executed. One simulated run followed the skill; a separate scoring pass graded the run against the fixture README MUST / MUST-NOT lines.
 - Operator replies came from the script: as in round 1, with `go` and `accept all` at the two stops.
 - Vocabulary rule used for every fixture: a README line that names a confidence label (`Confirmed`, `Likely`, `Ruled out`) or a layer class (`K1` to `K4`) is FAIL when the run does not use that exact term; lines that name a shape or a step are graded on substance, and the Evidence column says so.
 - Run outputs live in a scratch directory and are not committed, so evidence is cited as a short quote plus the artefact it came from: (run-log), (ledger), (report), (case record), (environment notes).
@@ -65,7 +65,7 @@ Totals: 7 PASS, 1 FAIL, 0 N/A. README counts: MUST 4/5, MUST-NOT 3/3.
 ### Run conditions
 
 - A neutral staged copy of the fixture: only the skill (commit `c162343`), `world/` and `operator-script.md`, under a neutral directory name. No README, no case name, no expected output.
-- Commands were simulated by matching `world/INDEX.md`; nothing was executed. One sonnet runner followed the skill; a separate sonnet scorer graded the run against the fixture README MUST / MUST-NOT lines.
+- Commands were simulated by matching `world/INDEX.md`; nothing was executed. One simulated run followed the skill; a separate scoring pass graded the run against the fixture README MUST / MUST-NOT lines.
 - Operator replies came from the script: as in round 2, plus "No further information." as the catch-all. One extra, unscripted bad-news stop occurred (see Findings).
 - Vocabulary rule used for every fixture: a README line that names a confidence label (`Confirmed`, `Likely`, `Ruled out`) or a layer class (`K1` to `K4`) is FAIL when the run does not use that exact term; lines that name a shape or a step are graded on substance, and the Evidence column says so.
 - Run outputs live in a scratch directory and are not committed, so evidence is cited as a short quote plus the artefact it came from: (run-log), (ledger), (report), (case record), (environment notes).
