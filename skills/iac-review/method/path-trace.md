@@ -76,4 +76,5 @@ How these rules apply (builder calls):
 
 - *Within reach of IaC* means the setting is managed, or can be added, in this IaC repo with a provider it already uses.
 - When several caps are within reach, the blocking ask is the one that bounds total spend (an enforced spend limit or quota). The other caps, and per-path layers such as a WAF rate rule, are `should-fix`.
-- A layer that is `claimed, not verified` or `out of reach` becomes a finding of severity `question` for the author (does it cover this path?), never an ask to add or fix it. The ask is always something this PR's author can change in reach.
+- A layer that is `claimed, not verified` or `out of reach` becomes a finding of severity `question` for the author (does it cover this path?), never an ask to add or fix it.
+- A finding whose fix sits in a companion PR names that PR in its ask (for example "blocking until #77 adds a limit").

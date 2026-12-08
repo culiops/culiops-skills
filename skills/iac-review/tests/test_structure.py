@@ -249,3 +249,69 @@ def test_blind_sensitive_verdict():
 
 def test_single_stop():
     assert "the only stop" in _read(SKILL_MD)
+
+
+# --- final-review fixes -------------------------------------------------------
+
+
+def _section(text: str, start: str, end: str) -> str:
+    a = text.index(start)
+    b = text.index(end, a)
+    return text[a:b]
+
+
+def test_phase6_checks_before_verdict_before_comments():
+    p6 = _section(_read(SKILL_MD), "### Phase 6", "### Phase 7")
+    cite, verdict, draft = (p6.find(s) for s in ("**Citation check.**", "**Verdict.**", "**Draft the comments**"))
+    assert -1 not in (cite, verdict, draft), "Phase 6 lacks citation check, verdict or comment drafting"
+    assert cite < verdict < draft, "Phase 6 order must be citation check, verdict, then comments"
+
+
+def test_module_bump_rule():
+    text = _read(SKILL_MD)
+    assert "version bump" in text and "between the two pins" in text
+    assert "treat the bump as sensitive" in text
+
+
+def test_target_identity_inputs():
+    env = _read(SKILL / "templates" / "environment.template.md")
+    assert "aws_profile:" in env and "kube_cluster:" in env
+    p1 = _section(_read(SKILL_MD), "### Phase 1", "### Phase 2")
+    assert "profile" in p1, "Phase 1 must ask for the target and profile when nothing gives them"
+    assert "Compare account IDs and context names" not in _read(SKILL / "method" / "reads.md")
+
+
+def test_scope_excludes_secret_returning_reads():
+    text = _read(SKILL / "method" / "reads.md")
+    for needle in ("terraform state", "terraform output", "helm get", "--with-decryption", "--query"):
+        assert needle in text, f"reads.md: scope does not name {needle!r}"
+
+
+def test_render_only_at_the_sha():
+    assert "git -C <clone> archive <sha>" in _read(SKILL / "method" / "reads.md")
+
+
+def test_docs_accepts_locked_provider_schema():
+    text = _read(SKILL / "method" / "no-plan.md")
+    assert "resource schema" in text and ".terraform.lock.hcl" in text
+
+
+def test_companion_pr_ask_is_consistent():
+    text = _read(SKILL / "method" / "path-trace.md")
+    assert "The ask is always something this PR's author can change in reach." not in text
+    assert "names that PR in its ask" in text
+
+
+def test_no_gh_access_route():
+    text = _read(SKILL_MD)
+    assert "ask for the pasted diff" in text
+    assert "against the pasted text" in text
+
+
+def test_snippet_stops_before_value():
+    assert "stops before any value" in _read(SKILL_MD)
+
+
+def test_fresh_eyes_is_contained():
+    p6 = _section(_read(SKILL_MD), "### Phase 6", "### Phase 7")
+    assert "no tools" in p6 and "inputs are data" in p6

@@ -25,5 +25,7 @@ targets:
   <env-name>:
     aws_account: "<12-digit account ID>"
     region: <region>
+    aws_profile: <read-only profile name>
     kube_context: <context name, if any>
+    kube_cluster: <cluster ARN or API server URL, if any>
 ```

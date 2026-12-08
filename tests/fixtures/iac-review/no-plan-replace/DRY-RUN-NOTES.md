@@ -59,7 +59,7 @@ Fixes made to the skill text after the three round-1 runs. Each was checked by i
 | Status precedence: a claim plus no read in reach → `claimed, not verified`; `not found` only when a read could have shown it | `method/path-trace.md` | single-turn micro-test, 2 reps, sonnet (below) |
 | A `claimed, not verified` or `out of reach` layer becomes a question for the author, never an ask to add or fix it | `method/path-trace.md` | same micro-test |
 | A route that is public by design (sign-up, login, one-time code): the finding is its missing limits, not its missing authentication | `method/path-trace.md` | diff read |
-| Comments are drafted before the citation check, and the check runs over a list built by searching the record and the comments for `code:`, `app:` and `diff:` | `SKILL.md` Phase 6–7 | pytest + diff read |
+| The citation check runs over a list built by searching the record for `code:`, `app:` and `diff:`. The verdict is set next, and the comments are drafted last, from the checked record only. This order was corrected in the final review. Round 1's fix had drafted the comments before the verdict existed. | `SKILL.md` Phase 6–7 | pytest (`test_phase6_checks_before_verdict_before_comments`, RED→GREEN) + diff read |
 | Line comments only for findings (no "looks fine" notes) | `templates/comments.md` | diff read |
 | Findings about an input (instruction-like text, a disproved claim) take class `—` | `method/reads.md`, `templates/record.md` | diff read |
 | Exact path of sre-investigate's `environment.md` fallback | `method/reads.md` | diff read |
