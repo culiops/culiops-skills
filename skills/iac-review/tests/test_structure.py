@@ -184,9 +184,11 @@ def test_labels_and_statuses():
 
 
 def test_relative_links_resolve():
+    # SKILL.md's existence is pinned by test_iron_law; check what exists so the
+    # method files can be verified before SKILL.md is written.
     files = [SKILL_MD, *_method_files(), *sorted((SKILL / "templates").glob("*.md"))]
-    assert SKILL_MD.exists(), "SKILL.md is missing"
-    for f in files:
+    assert _method_files(), "method/*.md is missing"
+    for f in (f for f in files if f.exists()):
         for target in re.findall(r"\]\(([^)\s]+)\)", f.read_text(encoding="utf-8")):
             if target.startswith("#") or re.match(r"https?:", target):
                 continue
@@ -204,8 +206,8 @@ def test_method_anchors():
 
 
 def test_ticket_tool_agnostic():
-    assert SKILL_MD.exists(), "SKILL.md is missing"
-    for f in [SKILL_MD, *_method_files()]:
+    assert _method_files(), "method/*.md is missing"
+    for f in (f for f in [SKILL_MD, *_method_files()] if f.exists()):
         text = f.read_text(encoding="utf-8")
         for word in TICKET_TOOLS:
             assert not re.search(rf"\b{word}\b", text), f"{f.name}: contains {word!r}"
