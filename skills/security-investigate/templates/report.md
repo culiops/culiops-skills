@@ -47,7 +47,7 @@ Join method: <request or trace ID, or "by time, origin and route", stated plainl
 
 | Layer | Class | Owner of the fix | Evidence and label |
 |---|---|---|---|
-| <role, or `<role> · <cluster>` for a minority cluster's own row> | <K1 not on the path \| K2 saw it, configured to pass \| K3 enforced, judged it legitimate \| K4 no layer designed for this> | <architecture; configuration owner (say whether a recorded decision was found, with its ticket or page); the tool's vendor, with samples, or accepted risk; product or service owner> | <query IDs, label> |
+| <role> | <K1 not on the path \| K2 saw it, configured to pass \| K3 enforced, judged it legitimate \| K4 no layer designed for this> | <architecture; configuration owner (say whether a recorded decision was found, with its ticket or page); the tool's vendor, with samples, or accepted risk; product or service owner> | <query IDs, label; name any sub-cluster `<C1> · <mechanism>` with its count> |
 
 ## Hypotheses
 
