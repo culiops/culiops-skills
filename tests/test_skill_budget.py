@@ -16,6 +16,7 @@ BUDGET = {
     "cloud-cost-investigate": 56 * 1024,
     "cost-optimize-plan": 56 * 1024,
     "iac-change-execution": 80 * 1024,
+    "iac-review": 36 * 1024,
     "pre-flight": 63 * 1024,
     "runtime-trace": 65 * 1024,
     "security-investigate": 38 * 1024,
