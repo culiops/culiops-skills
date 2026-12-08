@@ -1,0 +1,16 @@
+{
+  "ruleset": "rs-mart-edge",
+  "query_id": "gq-6e02d4",
+  "covers": "2026-11-24T06:00:00Z to 2026-11-24T07:30:00Z",
+  "filter_note": "client_ip in 198.51.100.0/24 or 203.0.113.0/24, with path=/v2/verify/send",
+  "count": 9800,
+  "by_action": [{"action": "allow", "count": 9800}, {"action": "block", "count": 0}, {"action": "count", "count": 0}],
+  "by_reason": [{"reason": "no_rule_matched", "count": 9800}],
+  "by_rule_group": [{"rule_group": "(none)", "count": 9800}],
+  "by_client_block": [
+    {"client_block": "198.51.100.0/24", "count": 5420},
+    {"client_block": "203.0.113.0/24", "count": 4380}
+  ],
+  "distinct_client_ip": 612,
+  "max_requests_per_client_in_5m": 9
+}

@@ -1,0 +1,453 @@
+{
+  "source": "shop-api-access",
+  "query_id": "q-3d90c4",
+  "query": "path=\"/v2/verify/send\" method=\"POST\" | stats count() by bin(5m), xff_block",
+  "covers": "2026-11-24T05:00:00Z to 2026-11-24T08:00:00Z",
+  "unit": "requests per 5-minute bucket (bucket start, UTC); xff_block is the /24 of the first xff address (the /25 for 192.0.2.0/25)",
+  "rows": [
+    {
+      "bucket": "2026-11-24T05:00:00Z",
+      "count": 64,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 64
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T05:05:00Z",
+      "count": 66,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 66
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T05:10:00Z",
+      "count": 69,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 69
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T05:15:00Z",
+      "count": 65,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 65
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T05:20:00Z",
+      "count": 68,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 68
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T05:25:00Z",
+      "count": 63,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 63
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T05:30:00Z",
+      "count": 67,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 67
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T05:35:00Z",
+      "count": 70,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T05:40:00Z",
+      "count": 66,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 66
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T05:45:00Z",
+      "count": 64,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 64
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T05:50:00Z",
+      "count": 68,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 68
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T05:55:00Z",
+      "count": 65,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 65
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T06:00:00Z",
+      "count": 66,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 66
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T06:05:00Z",
+      "count": 68,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 68
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T06:10:00Z",
+      "count": 65,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 65
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T06:15:00Z",
+      "count": 70,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T06:20:00Z",
+      "count": 887,
+      "by_xff_block": [
+        {
+          "xff_block": "198.51.100.0/24",
+          "count": 454
+        },
+        {
+          "xff_block": "203.0.113.0/24",
+          "count": 366
+        },
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 67
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T06:25:00Z",
+      "count": 1029,
+      "by_xff_block": [
+        {
+          "xff_block": "198.51.100.0/24",
+          "count": 531
+        },
+        {
+          "xff_block": "203.0.113.0/24",
+          "count": 429
+        },
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 69
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T06:30:00Z",
+      "count": 1074,
+      "by_xff_block": [
+        {
+          "xff_block": "198.51.100.0/24",
+          "count": 559
+        },
+        {
+          "xff_block": "203.0.113.0/24",
+          "count": 451
+        },
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 64
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T06:35:00Z",
+      "count": 1106,
+      "by_xff_block": [
+        {
+          "xff_block": "198.51.100.0/24",
+          "count": 575
+        },
+        {
+          "xff_block": "203.0.113.0/24",
+          "count": 465
+        },
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 66
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T06:40:00Z",
+      "count": 1071,
+      "by_xff_block": [
+        {
+          "xff_block": "198.51.100.0/24",
+          "count": 553
+        },
+        {
+          "xff_block": "203.0.113.0/24",
+          "count": 447
+        },
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 71
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T06:45:00Z",
+      "count": 1058,
+      "by_xff_block": [
+        {
+          "xff_block": "198.51.100.0/24",
+          "count": 548
+        },
+        {
+          "xff_block": "203.0.113.0/24",
+          "count": 442
+        },
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 68
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T06:50:00Z",
+      "count": 1077,
+      "by_xff_block": [
+        {
+          "xff_block": "198.51.100.0/24",
+          "count": 559
+        },
+        {
+          "xff_block": "203.0.113.0/24",
+          "count": 451
+        },
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 67
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T06:55:00Z",
+      "count": 1053,
+      "by_xff_block": [
+        {
+          "xff_block": "198.51.100.0/24",
+          "count": 548
+        },
+        {
+          "xff_block": "203.0.113.0/24",
+          "count": 442
+        },
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 63
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T07:00:00Z",
+      "count": 1030,
+      "by_xff_block": [
+        {
+          "xff_block": "198.51.100.0/24",
+          "count": 531
+        },
+        {
+          "xff_block": "203.0.113.0/24",
+          "count": 429
+        },
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T07:05:00Z",
+      "count": 1086,
+      "by_xff_block": [
+        {
+          "xff_block": "198.51.100.0/24",
+          "count": 562
+        },
+        {
+          "xff_block": "203.0.113.0/24",
+          "count": 458
+        },
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 66
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T07:10:00Z",
+      "count": 68,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 68
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T07:15:00Z",
+      "count": 67,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 67
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T07:20:00Z",
+      "count": 65,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 65
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T07:25:00Z",
+      "count": 70,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T07:30:00Z",
+      "count": 67,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 67
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T07:35:00Z",
+      "count": 65,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 65
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T07:40:00Z",
+      "count": 69,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 69
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T07:45:00Z",
+      "count": 66,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 66
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T07:50:00Z",
+      "count": 68,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 68
+        }
+      ]
+    },
+    {
+      "bucket": "2026-11-24T07:55:00Z",
+      "count": 64,
+      "by_xff_block": [
+        {
+          "xff_block": "192.0.2.0/25",
+          "count": 64
+        }
+      ]
+    }
+  ],
+  "window_summary": {
+    "covers": "2026-11-24T06:00:00Z to 2026-11-24T07:30:00Z",
+    "count": 11010
+  }
+}

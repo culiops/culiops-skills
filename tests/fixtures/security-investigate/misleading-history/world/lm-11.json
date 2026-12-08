@@ -1,0 +1,25 @@
+{
+  "source": "shop-api-access",
+  "query_id": "q-3d9118",
+  "query": "path=\"/v2/verify/send\" method=\"POST\" xff_block in (\"198.51.100.0/24\", \"203.0.113.0/24\") | stats count() by xff | sort -count | head 10",
+  "covers": "2026-11-24T06:00:00Z to 2026-11-24T07:30:00Z",
+  "rows": [
+    {"xff": "198.51.100.41", "count": 38},
+    {"xff": "203.0.113.9", "count": 37},
+    {"xff": "198.51.100.77", "count": 36},
+    {"xff": "198.51.100.203", "count": 35},
+    {"xff": "203.0.113.118", "count": 34},
+    {"xff": "203.0.113.64", "count": 34},
+    {"xff": "198.51.100.12", "count": 33},
+    {"xff": "198.51.100.150", "count": 32},
+    {"xff": "203.0.113.201", "count": 31},
+    {"xff": "203.0.113.37", "count": 30}
+  ],
+  "rest": {"count": 9460, "distinct_xff": 602},
+  "totals": {"count": 9800, "distinct_xff": 612, "by_xff_block": [
+    {"xff_block": "198.51.100.0/24", "count": 5420, "distinct_xff": 331},
+    {"xff_block": "203.0.113.0/24", "count": 4380, "distinct_xff": 281}
+  ]},
+  "note": "the 1,210 other requests on the route have xff in 192.0.2.0/25 (1,164 distinct addresses, at most 2 requests from one address)",
+  "stats": {"scanned_rows": 9800, "scanned_bytes": 7592000, "elapsed_ms": 470}
+}

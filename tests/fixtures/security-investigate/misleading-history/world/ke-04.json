@@ -1,0 +1,17 @@
+{
+  "policy": "bp-mart-edge",
+  "query_id": "kq-8c41d2",
+  "covers": "2026-11-24T06:00:00Z to 2026-11-24T07:30:00Z",
+  "filter_note": "path=/v2/verify/send",
+  "count": 11010,
+  "by_decision": [{"decision": "pass", "count": 11010}, {"decision": "challenge", "count": 0}, {"decision": "block", "count": 0}],
+  "by_reason": [{"reason": "route_excluded", "count": 11010}],
+  "by_scored": [{"scored": false, "count": 11010}, {"scored": true, "count": 0}],
+  "by_bot_token": [{"bot_token_nonempty": true, "count": 1210}, {"bot_token_nonempty": false, "count": 9800}],
+  "bot_token_nonempty_count": 1210,
+  "by_client_block_and_token": [
+    {"client_block": "198.51.100.0/24", "count": 5420, "bot_token_nonempty": 0},
+    {"client_block": "203.0.113.0/24", "count": 4380, "bot_token_nonempty": 0},
+    {"client_block": "192.0.2.0/25", "count": 1210, "bot_token_nonempty": 1210}
+  ]
+}

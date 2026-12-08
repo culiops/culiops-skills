@@ -1,0 +1,53 @@
+{
+  "estimates": [
+    {
+      "tool": "portico",
+      "source": "edge-requests",
+      "filter": "path=/v2/verify/send, 2026-11-24T06:00:00Z to 07:30:00Z",
+      "matched_rows": 11010,
+      "estimated_bytes": 4915000,
+      "estimated_mb": 4.9
+    },
+    {
+      "tool": "gatekeep",
+      "source": "waf-events",
+      "filter": "path=/v2/verify/send, 2026-11-24T06:00:00Z to 07:30:00Z",
+      "matched_rows": 11010,
+      "estimated_bytes": 3960000,
+      "estimated_mb": 4.0
+    },
+    {
+      "tool": "kestrel",
+      "source": "events",
+      "filter": "path=/v2/verify/send, 2026-11-24T06:00:00Z to 07:30:00Z",
+      "matched_rows": 11010,
+      "estimated_bytes": 4720000,
+      "estimated_mb": 4.7
+    },
+    {
+      "tool": "lumen",
+      "source": "shop-api-access",
+      "filter": "path=/v2/verify/send, 2026-11-24T06:00:00Z to 07:30:00Z",
+      "matched_rows": 11010,
+      "estimated_bytes": 8528000,
+      "estimated_mb": 8.5
+    },
+    {
+      "tool": "lumen",
+      "source": "notify-svc",
+      "filter": "all events, 2026-11-24T06:00:00Z to 07:30:00Z",
+      "matched_rows": 11010,
+      "estimated_bytes": 5064600,
+      "estimated_mb": 5.1
+    },
+    {
+      "tool": "lumen",
+      "source": "verify-svc",
+      "filter": "all events, 2026-11-24T06:00:00Z to 07:30:00Z",
+      "matched_rows": 2270,
+      "estimated_bytes": 590000,
+      "estimated_mb": 0.6
+    }
+  ],
+  "note": "Return only the entry for the requested tool, source and filter. For a window other than 06:00 to 07:30 on 2026-11-24, scale matched_rows and estimated_bytes by the minutes covered, using the 5-minute counts in the other files; every figure stays far below any cap of 200 MB."
+}

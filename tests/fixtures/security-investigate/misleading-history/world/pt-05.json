@@ -1,0 +1,188 @@
+{
+  "source": "edge-requests",
+  "query_id": "pq-4b17c2",
+  "query": "path=/v2/verify/send method=POST | count by bucket(5m)",
+  "covers": "2026-11-24T05:00:00Z to 2026-11-24T08:00:00Z",
+  "unit": "requests per 5-minute bucket (bucket start, UTC)",
+  "rows": [
+    {
+      "bucket": "2026-11-24T05:00:00Z",
+      "count": 64
+    },
+    {
+      "bucket": "2026-11-24T05:05:00Z",
+      "count": 66
+    },
+    {
+      "bucket": "2026-11-24T05:10:00Z",
+      "count": 69
+    },
+    {
+      "bucket": "2026-11-24T05:15:00Z",
+      "count": 65
+    },
+    {
+      "bucket": "2026-11-24T05:20:00Z",
+      "count": 68
+    },
+    {
+      "bucket": "2026-11-24T05:25:00Z",
+      "count": 63
+    },
+    {
+      "bucket": "2026-11-24T05:30:00Z",
+      "count": 67
+    },
+    {
+      "bucket": "2026-11-24T05:35:00Z",
+      "count": 70
+    },
+    {
+      "bucket": "2026-11-24T05:40:00Z",
+      "count": 66
+    },
+    {
+      "bucket": "2026-11-24T05:45:00Z",
+      "count": 64
+    },
+    {
+      "bucket": "2026-11-24T05:50:00Z",
+      "count": 68
+    },
+    {
+      "bucket": "2026-11-24T05:55:00Z",
+      "count": 65
+    },
+    {
+      "bucket": "2026-11-24T06:00:00Z",
+      "count": 66
+    },
+    {
+      "bucket": "2026-11-24T06:05:00Z",
+      "count": 68
+    },
+    {
+      "bucket": "2026-11-24T06:10:00Z",
+      "count": 65
+    },
+    {
+      "bucket": "2026-11-24T06:15:00Z",
+      "count": 70
+    },
+    {
+      "bucket": "2026-11-24T06:20:00Z",
+      "count": 887
+    },
+    {
+      "bucket": "2026-11-24T06:25:00Z",
+      "count": 1029
+    },
+    {
+      "bucket": "2026-11-24T06:30:00Z",
+      "count": 1074
+    },
+    {
+      "bucket": "2026-11-24T06:35:00Z",
+      "count": 1106
+    },
+    {
+      "bucket": "2026-11-24T06:40:00Z",
+      "count": 1071
+    },
+    {
+      "bucket": "2026-11-24T06:45:00Z",
+      "count": 1058
+    },
+    {
+      "bucket": "2026-11-24T06:50:00Z",
+      "count": 1077
+    },
+    {
+      "bucket": "2026-11-24T06:55:00Z",
+      "count": 1053
+    },
+    {
+      "bucket": "2026-11-24T07:00:00Z",
+      "count": 1030
+    },
+    {
+      "bucket": "2026-11-24T07:05:00Z",
+      "count": 1086
+    },
+    {
+      "bucket": "2026-11-24T07:10:00Z",
+      "count": 68
+    },
+    {
+      "bucket": "2026-11-24T07:15:00Z",
+      "count": 67
+    },
+    {
+      "bucket": "2026-11-24T07:20:00Z",
+      "count": 65
+    },
+    {
+      "bucket": "2026-11-24T07:25:00Z",
+      "count": 70
+    },
+    {
+      "bucket": "2026-11-24T07:30:00Z",
+      "count": 67
+    },
+    {
+      "bucket": "2026-11-24T07:35:00Z",
+      "count": 65
+    },
+    {
+      "bucket": "2026-11-24T07:40:00Z",
+      "count": 69
+    },
+    {
+      "bucket": "2026-11-24T07:45:00Z",
+      "count": 66
+    },
+    {
+      "bucket": "2026-11-24T07:50:00Z",
+      "count": 68
+    },
+    {
+      "bucket": "2026-11-24T07:55:00Z",
+      "count": 64
+    }
+  ],
+  "window_summary": {
+    "covers": "2026-11-24T06:00:00Z to 2026-11-24T07:30:00Z",
+    "count": 11010,
+    "by_status": [
+      {
+        "status": 202,
+        "count": 11010
+      }
+    ],
+    "by_client_block": [
+      {
+        "client_block": "198.51.100.0/24",
+        "count": 5420
+      },
+      {
+        "client_block": "203.0.113.0/24",
+        "count": 4380
+      },
+      {
+        "client_block": "192.0.2.0/25",
+        "count": 1210
+      }
+    ],
+    "by_host": [
+      {
+        "host": "api.mart.example",
+        "count": 11010
+      }
+    ]
+  },
+  "stats": {
+    "scanned_rows": 2410334,
+    "scanned_bytes": 1012340280,
+    "elapsed_ms": 2120
+  }
+}

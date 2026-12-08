@@ -1,0 +1,18 @@
+{
+  "source": "events",
+  "policy": "bp-mart-edge",
+  "retention_days": 7,
+  "fields": [
+    {"name": "timestamp", "type": "datetime", "description": "Time the policy received the request, UTC"},
+    {"name": "client_ip", "type": "string", "description": "Address of the client"},
+    {"name": "host", "type": "string", "description": "Host header"},
+    {"name": "method", "type": "string", "description": "HTTP method"},
+    {"name": "path", "type": "string", "description": "Request path without the query string"},
+    {"name": "user_agent", "type": "string", "description": "User-Agent header"},
+    {"name": "decision", "type": "string", "description": "pass, challenge or block"},
+    {"name": "reason", "type": "string", "description": "Reason code for the decision"},
+    {"name": "score", "type": "integer", "description": "Bot score 0 to 100, empty when the request was not scored"},
+    {"name": "bot_token", "type": "string", "description": "The BotGuard client token the request carried in the X-Bot-Token header, as sent; empty when the header was absent or empty"}
+  ],
+  "doc": "https://docs.kestrel.example/export/schema"
+}

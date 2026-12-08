@@ -1,0 +1,15 @@
+{
+  "source": "notify-svc",
+  "query_id": "q-3d90e0",
+  "query": "event=\"provider_call\" provider_status=\"accepted\" | stats count(), dc(dest) by dest_prefix",
+  "covers": "2026-11-17T06:00:00Z to 2026-11-17T07:30:00Z",
+  "note": "the same window 7 days earlier; the per-5-minute counts are between 63 and 74 in every bucket",
+  "rows": [
+    {"dest_prefix": "+8810", "count": 421, "distinct_dest": 419},
+    {"dest_prefix": "+8811", "count": 410, "distinct_dest": 407},
+    {"dest_prefix": "+8820", "count": 409, "distinct_dest": 405}
+  ],
+  "totals": {"count": 1240, "distinct_dest": 1231, "max_calls_per_dest": 2},
+  "other_statuses": "provider_status=rejected and provider_status=error had 0 rows in the covered range",
+  "stats": {"scanned_rows": 1240, "scanned_bytes": 570400, "elapsed_ms": 180}
+}

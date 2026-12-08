@@ -1,0 +1,5 @@
+{
+  "distributions": [
+    {"id": "dist-mart-edge", "aliases": ["api.mart.example"], "status": "deployed", "last_modified": "2026-06-18T10:04:00Z"}
+  ]
+}

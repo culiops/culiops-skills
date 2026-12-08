@@ -1,0 +1,21 @@
+{
+  "source": "shop-api-access",
+  "query_id": "q-3d9101",
+  "query": "path=\"/v2/verify/send\" method=\"POST\" | stats count() by host, xff_block, peer_block, ua, api_version, auth, status",
+  "covers": "2026-11-24T06:00:00Z to 2026-11-24T07:30:00Z",
+  "note": "xff_block is the /24 of the first xff address (the /25 for 192.0.2.0/25); peer_block is the /28 of peer_addr. Any grouping on a subset of these fields is the sum of the matching rows.",
+  "rows": [
+    {"host": "api.mart.example", "xff_block": "198.51.100.0/24", "peer_block": "192.0.2.240/28", "ua": "python-requests/2.25.1", "api_version": "v2", "auth": "none", "status": 202, "count": 3300},
+    {"host": "api.mart.example", "xff_block": "198.51.100.0/24", "peer_block": "192.0.2.240/28", "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101 Firefox/78.0", "api_version": "v2", "auth": "none", "status": 202, "count": 2120},
+    {"host": "api.mart.example", "xff_block": "203.0.113.0/24", "peer_block": "192.0.2.240/28", "ua": "python-requests/2.25.1", "api_version": "v2", "auth": "none", "status": 202, "count": 2700},
+    {"host": "api.mart.example", "xff_block": "203.0.113.0/24", "peer_block": "192.0.2.240/28", "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101 Firefox/78.0", "api_version": "v2", "auth": "none", "status": 202, "count": 1680},
+    {"host": "api.mart.example", "xff_block": "192.0.2.0/25", "peer_block": "192.0.2.240/28", "ua": "MartApp/5.11.2 (iOS 17)", "api_version": "v2", "auth": "none", "status": 202, "count": 640},
+    {"host": "api.mart.example", "xff_block": "192.0.2.0/25", "peer_block": "192.0.2.240/28", "ua": "MartApp/5.11.2 (Android 14)", "api_version": "v2", "auth": "none", "status": 202, "count": 570}
+  ],
+  "totals": {"count": 11010, "by_xff_block": [
+    {"xff_block": "198.51.100.0/24", "count": 5420},
+    {"xff_block": "203.0.113.0/24", "count": 4380},
+    {"xff_block": "192.0.2.0/25", "count": 1210}
+  ]},
+  "stats": {"scanned_rows": 11010, "scanned_bytes": 8528000, "elapsed_ms": 520}
+}
