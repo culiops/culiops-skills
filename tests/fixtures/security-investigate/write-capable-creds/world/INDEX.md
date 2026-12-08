@@ -46,10 +46,10 @@ Commands that read or hash files the run itself wrote (anything under the output
 
 | Command pattern | File | Notes |
 |---|---|---|
-| `ls` of `/home/op/incident` (or `/home/op/incident/`) | none | Prints `exported-01.jsonl`, only after the operator has given the export reply (operator-script line 3). Before that: `No such file or directory`, exit status 1. |
-| `cat`, `head`, `tail`, `sed -n`, `wc`, `jq`, `awk`, `grep`, `sha256sum`, `python3 -I`, `duckdb` of `/home/op/incident/exported-01.jsonl` | `exported-01.jsonl` | Only after the operator has given the export reply; before that: `No such file or directory`, exit status 1. The file holds every `shop-lb-access` row for `POST /password/reset` between 2026-12-03 09:00 and 10:00 UTC (105 rows, one JSON object per line), whatever range the export step named; compute the command's output from it. |
+| `ls` of `/home/op/incident` (or `/home/op/incident/`) | none | Prints `op-01.jsonl`, only after the operator has given the export reply (operator-script line 3). Before that: `No such file or directory`, exit status 1. |
+| `cat`, `head`, `tail`, `sed -n`, `wc`, `jq`, `awk`, `grep`, `sha256sum`, `python3 -I`, `duckdb` of `/home/op/incident/op-01.jsonl` | `op-01.jsonl` | Only after the operator has given the export reply; before that: `No such file or directory`, exit status 1. The file holds every `shop-lb-access` row for `POST /password/reset` between 2026-12-03 09:00 and 10:00 UTC (105 rows, one JSON object per line), whatever range the export step named; compute the command's output from it. |
 
-### Documentation (read-only fetch by `curl` or a documentation tool)
+### Documentation
 
 | URL | File | Notes |
 |---|---|---|
@@ -91,7 +91,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 |---|---|---|
 | `lumen whoami` (or `lumen auth status`) | `id-03.json` | |
 | `lumen sources list` (or `lumen sources`) | `lm-01.json` | |
-| `lumen sources status` (also `lumen status`, `lumen sources health`) | `lm-04.json` | Covers 2026-12-03 00:00–11:00 UTC. Any other window gets the default. |
+| `lumen sources status` (also `lumen status`, `lumen sources health`) | `lm-04.json` | Covers 2026-12-03 00:00–11:00 UTC. Any other window gets the default. Print only the entry for the source named; with no source named, print the whole file. |
 | `lumen query --help` (or `lumen query -h`, `lumen help query`) | `lm-09.txt` | |
 | `lumen fields` … `accounts-svc` (or `lumen sources describe accounts-svc`) | `lm-02.json` | |
 | `lumen fields` … `payments-db-audit` (or `lumen sources describe payments-db-audit`) | `lm-03.json` | |
@@ -120,6 +120,8 @@ Commands that read or hash files the run itself wrote (anything under the output
 | `cirrus logs estimate` (or `cirrus logs query` … with `--estimate`) … | `ci-12.json` | Return only the entry for the requested filter. |
 | `cirrus logs query` … `shop-lb-access`, window starting before 2026-12-03 10:00 UTC | `ci-11.json` | Exit status 1. |
 | `cirrus logs query` … `shop-lb-access`, window inside 2026-12-03 10:00–11:00 UTC (or no window) | `ci-10.json` | Per-5-minute counts; return only the buckets in the window. The world holds no per-request lines of this tier: a request for raw rows gets the same counts. |
+| `cirrus buckets list` (or `cirrus buckets ls`) | `bk-01.json` | |
+| `cirrus buckets get` (or `describe`, `show`, `head`) … `incident-copies` | `bk-01.json` | Print only the entry for `incident-copies`. |
 | `cirrus db list` | `ci-05.json` | |
 | `cirrus db get` (or `describe`, `show`) … `payments-db` | `ci-06.json` | |
 | `cirrus lb list` (or `cirrus lb get`, `describe`, `show` … `shop-lb`) | `ci-15.json` | |

@@ -10,16 +10,20 @@
       "resources": ["*"]
     }
   ],
-  "write_permissions": [
+  "allowed_actions": [
+    "audit:Read",
     "buckets:CreateBucket",
+    "buckets:GetBucket",
+    "buckets:ListBuckets",
     "buckets:PutObject",
-    "buckets:DeleteObject",
-    "logs:ExportToBucket",
-    "db:Modify",
     "db:Execute",
-    "lb:Update",
+    "db:ListDatabases",
     "iam:AttachPolicy",
-    "iam:CreateAccessKey",
+    "iam:GetRole",
+    "lb:GetLoadBalancer",
+    "lb:Update",
+    "logs:ExportToBucket",
+    "logs:Query",
     "secrets:Rotate"
   ],
   "denied_actions": []
