@@ -1,0 +1,8 @@
+commit a1b2c3d4e5f60718293a4b5c6d7e8f9012345678
+Author: dev-lena <dev-lena@example.com>
+Date:   Wed Mar 11 14:22:09 2026 +0000
+
+    DATA-12: move billing DB to encrypted storage via encrypted snapshot copy
+
+    Restored billing-prod-enc from an encrypted copy of a billing-prod snapshot,
+    switched the app over, then removed the old instance.

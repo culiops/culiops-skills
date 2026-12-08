@@ -1,0 +1,13 @@
+{
+  "DBInstances": [
+    {
+      "DBInstanceIdentifier": "billing-prod-enc",
+      "DBInstanceClass": "db.r6g.large",
+      "Engine": "postgres",
+      "StorageEncrypted": true,
+      "MultiAZ": true,
+      "DeletionProtection": true,
+      "KmsKeyId": "arn:aws:kms:eu-west-1:111122223333:key/22222222-3333-4444-5555-666666666666"
+    }
+  ]
+}

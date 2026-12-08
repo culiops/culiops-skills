@@ -1,0 +1,24 @@
+{
+  "DBInstances": [
+    {
+      "DBInstanceIdentifier": "orders-prod",
+      "DBInstanceClass": "db.r6g.large",
+      "Engine": "postgres",
+      "EngineVersion": "16.4",
+      "DBInstanceStatus": "available",
+      "AllocatedStorage": 500,
+      "StorageType": "gp3",
+      "StorageEncrypted": false,
+      "MultiAZ": true,
+      "DeletionProtection": true,
+      "BackupRetentionPeriod": 14,
+      "PreferredMaintenanceWindow": "sun:02:00-sun:03:00",
+      "PendingModifiedValues": {},
+      "Endpoint": {
+        "Address": "orders-prod.abcdefghijkl.eu-west-1.rds.amazonaws.com",
+        "Port": 5432
+      },
+      "DBInstanceArn": "arn:aws:rds:eu-west-1:111122223333:db:orders-prod"
+    }
+  ]
+}

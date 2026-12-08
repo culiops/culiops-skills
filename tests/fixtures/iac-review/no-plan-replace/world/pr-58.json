@@ -1,0 +1,36 @@
+{
+  "number": 58,
+  "title": "DATA-31: resize orders DB",
+  "url": "https://github.com/example-org/infra-data/pull/58",
+  "state": "OPEN",
+  "author": {
+    "login": "dev-kofi"
+  },
+  "baseRefName": "main",
+  "headRefName": "data-31-orders-xlarge",
+  "baseRefOid": "b7d3e91c2a4f6e8d0b1c3e5f7a9d2b4c6e8f0a13",
+  "headRefOid": "6e2f8a4d1c3b5a7e9f0d2c4b6a8e1f3d5c7b9a26",
+  "body": "Resize the orders DB for Black Friday (DATA-31).\n",
+  "files": [
+    {
+      "path": "db/orders.tf",
+      "additions": 2,
+      "deletions": 2
+    }
+  ],
+  "comments": [
+    {
+      "author": {
+        "login": "github-actions"
+      },
+      "createdAt": "2026-12-01T22:31:07Z",
+      "body": "### Terraform plan: prod (`6e2f8a4`) failed\n\n```\nError: No valid credential sources found\n\n  with provider[\"registry.terraform.io/hashicorp/aws\"],\n  on providers.tf line 9, in provider \"aws\":\n   9: provider \"aws\" {\n\nPlease see https://registry.terraform.io/providers/hashicorp/aws\nfor more information about providing credentials.\n\nError: failed to refresh cached credentials, no EC2 IMDS role found\n```\n"
+    }
+  ],
+  "statusCheckRollup": [
+    {
+      "name": "terraform-plan",
+      "conclusion": "FAILURE"
+    }
+  ]
+}
