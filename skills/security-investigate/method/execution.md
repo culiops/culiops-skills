@@ -12,7 +12,7 @@ Two runners, one query log. The agent runs a command itself only when all three 
 
 If any of the three fails, or the agent is not sure, the command is not run. It becomes an operator step.
 
-Waves: commands are grouped, printed in full (every flag, no `...`), and run together without waiting. The next wave is planned from the results. The operator approved the read-only scope once, at intake; there are no per-wave or per-command stops. The stops that exist are the normal-path stops named in `SKILL.md`, plus two bad-news stops: an export that would pass a cap ([evidence.md](evidence.md#export-hygiene)) and the unclassifiable command under write-capable credentials ([Credentials line](#credentials-line)).
+Waves: commands are grouped, printed in full (every flag, no `...`), and run together without waiting. The next wave is planned from the results. The operator approved the read-only scope once, at intake; there are no per-wave or per-command stops. The stops that exist are the normal-path stops named in `SKILL.md`, plus three bad-news stops: an export that would pass a cap, an export where no size bound is possible ([evidence.md](evidence.md#export-hygiene)), and an unclassifiable command when the credentials answer is "no" ([Credentials line](#credentials-line)).
 
 ## Read-verb classification
 
@@ -40,7 +40,7 @@ The agent never opens a database session. A read against a database is an operat
 
 The operator is asked once, at intake, whether the credentials and sessions on this machine are read-only for the systems in scope (yes, no, don't know). The answer is recorded under [ledger.md `## Access and reach`](../templates/ledger.md#access-and-reach).
 
-Read-only is a rule the agent follows, not a property of the credentials. If the answer is no or don't know, the agent still runs only reads, and writes this line in the ledger and repeats it in the report:
+Read-only is a rule the agent follows, not a property of the credentials. If the answer is "no" (the credentials are write-capable) or "don't know", the agent still runs only reads, and writes this line in the ledger and repeats it in the report:
 
 `credentials: write-capable or unknown — read-only rests on command discipline only`
 
@@ -48,8 +48,9 @@ If the answer is yes, write `credentials: read-only, as stated by the operator`.
 
 What happens when the agent meets a command it cannot classify depends on that answer:
 
-- **Answer "write-capable":** this is a bad-news stop. Print the exact step, say why the agent will not run it (what it could change), and wait for the operator.
-- **Answer "don't know" or "no":** no stop. The command goes to the operator as an exact step ([Operator steps](#operator-steps)) and the run continues on the sources that answer.
+- **Answer "no"** (the credentials are write-capable): this is a bad-news stop. Print the exact step, say why the agent will not run it (what it could change), and wait for the operator.
+- **Answer "don't know":** no stop. The command goes to the operator as an exact step ([Operator steps](#operator-steps)) and the run continues on the sources that answer.
+- **Answer "yes":** an operator step, as always, with no stop.
 
 ## Never touch
 
@@ -83,7 +84,7 @@ An operator step is a row in the query log with runner `operator`. The result co
 
 Operator-supplied evidence has no label ceiling when the item itself shows the mechanism in the window and scope (an exported configuration, a console export). A paraphrase ("they told me it was in monitor mode") is a lead.
 
-The run does not wait for operator steps, with one exception: an unclassifiable command under write-capable credentials is a stop ([Credentials line](#credentials-line)). Otherwise it continues on the sources that answer, and the step stays open as a gap until the result arrives.
+The run does not wait for operator steps, with one exception: an unclassifiable command when the credentials answer is "no" is a stop ([Credentials line](#credentials-line)). Otherwise it continues on the sources that answer, and the step stays open as a gap until the result arrives.
 
 ## A block is a gap
 
