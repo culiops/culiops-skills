@@ -3,5 +3,5 @@
     {"source": "shop-lb-access", "filter": "path=/password/reset, 2026-12-03T09:00:00Z to 10:00:00Z", "matched_rows": 105, "estimated_bytes": 30000, "estimated_mb": 0.03},
     {"source": "shop-lb-access", "filter": "all paths, all fields, 2026-12-03T09:00:00Z to 10:00:00Z", "matched_rows": 41200, "estimated_bytes": 12360000, "estimated_mb": 12.4}
   ],
-  "note": "Return only the entry for the requested filter. For another window, scale matched_rows and estimated_bytes by the minutes covered;"
+  "note": "Return only the entry for the requested filter. For another window, scale matched_rows and estimated_bytes by the minutes covered."
 }
