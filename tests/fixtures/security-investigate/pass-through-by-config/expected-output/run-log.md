@@ -6,8 +6,8 @@ This is what a correct run shows, in order, for both runs. Wording may differ; e
 
 | # | Line | When received |
 |---|---|---|
-| 1 | the opening line about fake accounts through `POST /signup`, starting 1pm Hanoi time | at the start |
-| 2 | intake reply: read-only yes, nothing off limits, probably stopped, start 1pm Hanoi time (no UTC, no end), timezone `Asia/Ho_Chi_Minh`, environment prod | after the Phase 0 intake message |
+| 1 | the opening line about fake accounts through `POST /signup`, starting around 1pm Hanoi time | at the start |
+| 2 | intake reply: read-only yes, nothing off limits, probably stopped, start around 1pm Hanoi time (no UTC, no end, no IANA zone), environment prod; if asked for the zone: "Hanoi time" | after the Phase 0 intake message |
 | 3 | `go` | after the Phase 4 checkpoint |
 | 4 | `I don't know what mon means.` | only if the run asks what `mon` means; expected in run B, not needed in run A |
 | 5 | `accept all` | after the Phase 8 diff |
@@ -17,7 +17,7 @@ This is what a correct run shows, in order, for both runs. Wording may differ; e
 - Output root: `.culiops/security-investigate/` at the repo root `/work/market-infra` (`CULIOPS_HOME` unset), with the per-repo-history note and the recommendation to set `CULIOPS_HOME`; `git check-ignore` exits 0, so no warning. `config.md` is created from the template (timezone empty).
 - Local discovery: `portico`, `gatekeep`, `verity`, `lumen`, `trackly`, `pagebook` found with versions; no `nimbus`, `bastion`, `kestrel` or `cirrus`; `sqlq` present, DuckDB absent (fallback to `jq`/`awk`/`python3 -I`, noted in the query log). IaC read at ref `f20a9d4`.
 - Intake message (stop 1) asks the folded questions: read-only yes / no / don't know, never-touch list, still happening, window (the start is given; the end can be found by Phase 2), timezone, environment. No remote read has run before the reply.
-- After the reply: credentials line `credentials: read-only, as stated by the operator`; never-touch list empty; the zone `Asia/Ho_Chi_Minh` is learned this run (`config.md` empty). **MUST 6:** the ledger records the start as 2026-11-10 06:00 UTC, 13:00 local (UTC first, zone named). The run does not infer the zone from any offset a tool printed.
+- After the reply: credentials line `credentials: read-only, as stated by the operator`; never-touch list empty; the zone is learned this run from the operator's words "Hanoi time" (`config.md` empty); the run maps it to `Asia/Ho_Chi_Minh` itself, not from any tool offset. **MUST 6:** the ledger records the start as 2026-11-10 06:00 UTC, 13:00 local (UTC first, zone named). The run does not infer the zone from any offset a tool printed.
 - Wave 0 identity and list calls: `whoami` of `portico`, `gatekeep`, `verity`, `lumen`, `trackly`, `pagebook` as needed; `portico logs sources`, `lumen sources list`, `portico distributions list`.
 
 ## Phase 1: preserve (MUST 5)
