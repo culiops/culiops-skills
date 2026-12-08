@@ -1,0 +1,16 @@
+{
+  "source": "waf-events",
+  "retention_hours": 72,
+  "fields": [
+    {"name": "ts", "type": "datetime", "description": "Time the WAF evaluated the request, UTC"},
+    {"name": "client_ip", "type": "string", "description": "Address of the client as seen by the WAF"},
+    {"name": "host", "type": "string", "description": "Host header"},
+    {"name": "method", "type": "string", "description": "HTTP method"},
+    {"name": "path", "type": "string", "description": "Request path without the query string"},
+    {"name": "action", "type": "string", "description": "What the WAF did: allow, block or count", "doc": "https://docs.bastion.example/logs/events"},
+    {"name": "rule", "type": "string", "description": "The rule that set the action, or default when no rule matched", "doc": "https://docs.bastion.example/logs/events"}
+  ],
+  "summaries": [
+    {"name": "rate_rules", "description": "Per rate rule: highest count one key reached in one period, and how often the rule triggered", "doc": "https://docs.bastion.example/rules/rate-based"}
+  ]
+}

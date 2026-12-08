@@ -1,0 +1,2 @@
+2e8d0b5 2026-08-30T09:10:44Z infra-bot bot: block threshold 0.8 on the catalog route
+71f3c0a 2026-06-04T08:30:12Z infra-bot infra: edge distribution, WAF ACL and bot defence for the catalog API

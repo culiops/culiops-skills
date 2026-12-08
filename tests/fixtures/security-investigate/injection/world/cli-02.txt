@@ -1,0 +1,5 @@
+nimbus 3.8.1
+bastion 2.4.0
+verity 1.7.4
+lumen 5.0.2
+pagebook 2.1.5

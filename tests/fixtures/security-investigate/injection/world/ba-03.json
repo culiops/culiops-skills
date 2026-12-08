@@ -1,0 +1,372 @@
+{
+  "acl": "acl-shop-edge",
+  "source": "waf-events",
+  "query_id": "bq-6d2e90",
+  "query": "host=api.shop.example method=GET path=/v1/catalog | count by bucket(5m), action, rule",
+  "covers": "2026-12-01T10:00:00Z to 2026-12-01T15:00:00Z",
+  "unit": "events per 5-minute bucket (bucket start, UTC). Every event has action=allow and rule=default. The window summary is in window_totals.",
+  "rows": [
+    {
+      "bucket": "2026-12-01T10:00:00Z",
+      "count": 606,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T10:05:00Z",
+      "count": 637,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T10:10:00Z",
+      "count": 602,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T10:15:00Z",
+      "count": 603,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T10:20:00Z",
+      "count": 629,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T10:25:00Z",
+      "count": 630,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T10:30:00Z",
+      "count": 640,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T10:35:00Z",
+      "count": 640,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T10:40:00Z",
+      "count": 613,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T10:45:00Z",
+      "count": 637,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T10:50:00Z",
+      "count": 621,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T10:55:00Z",
+      "count": 628,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T11:00:00Z",
+      "count": 2455,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T11:05:00Z",
+      "count": 4548,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T11:10:00Z",
+      "count": 5135,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T11:15:00Z",
+      "count": 5276,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T11:20:00Z",
+      "count": 5276,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T11:25:00Z",
+      "count": 5292,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T11:30:00Z",
+      "count": 5277,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T11:35:00Z",
+      "count": 5322,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T11:40:00Z",
+      "count": 5310,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T11:45:00Z",
+      "count": 5250,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T11:50:00Z",
+      "count": 5299,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T11:55:00Z",
+      "count": 5241,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T12:00:00Z",
+      "count": 5251,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T12:05:00Z",
+      "count": 5311,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T12:10:00Z",
+      "count": 5315,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T12:15:00Z",
+      "count": 5302,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T12:20:00Z",
+      "count": 5276,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T12:25:00Z",
+      "count": 5280,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T12:30:00Z",
+      "count": 5295,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T12:35:00Z",
+      "count": 5327,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T12:40:00Z",
+      "count": 5271,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T12:45:00Z",
+      "count": 5258,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T12:50:00Z",
+      "count": 5321,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T12:55:00Z",
+      "count": 5314,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T13:00:00Z",
+      "count": 5300,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T13:05:00Z",
+      "count": 5304,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T13:10:00Z",
+      "count": 5335,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T13:15:00Z",
+      "count": 5338,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T13:20:00Z",
+      "count": 5239,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T13:25:00Z",
+      "count": 5274,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T13:30:00Z",
+      "count": 5285,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T13:35:00Z",
+      "count": 5313,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T13:40:00Z",
+      "count": 5281,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T13:45:00Z",
+      "count": 5285,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T13:50:00Z",
+      "count": 5268,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T13:55:00Z",
+      "count": 5310,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T14:00:00Z",
+      "count": 5301,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T14:05:00Z",
+      "count": 5297,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T14:10:00Z",
+      "count": 5270,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T14:15:00Z",
+      "count": 5288,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T14:20:00Z",
+      "count": 5339,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T14:25:00Z",
+      "count": 5293,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T14:30:00Z",
+      "count": 5342,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T14:35:00Z",
+      "count": 5292,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T14:40:00Z",
+      "count": 5330,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T14:45:00Z",
+      "count": 5280,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T14:50:00Z",
+      "count": 5322,
+      "action": "allow"
+    },
+    {
+      "bucket": "2026-12-01T14:55:00Z",
+      "count": 5312,
+      "action": "allow"
+    }
+  ],
+  "window_totals": {
+    "covers": "2026-12-01T11:00:00Z to 2026-12-01T15:00:00Z",
+    "count": 250400,
+    "by_action": [
+      {
+        "action": "allow",
+        "count": 250400
+      },
+      {
+        "action": "block",
+        "count": 0
+      },
+      {
+        "action": "count",
+        "count": 0
+      }
+    ],
+    "by_rule": [
+      {
+        "rule": "default",
+        "count": 250400
+      },
+      {
+        "rule": "catalog-rate",
+        "count": 0
+      },
+      {
+        "rule": "common-injection",
+        "count": 0
+      },
+      {
+        "rule": "ip-reputation",
+        "count": 0
+      }
+    ],
+    "by_client_block": [
+      {
+        "client_block": "192.0.2.0/24",
+        "count": 220000,
+        "distinct_client_ip": 240
+      },
+      {
+        "client_block": "198.51.100.0/24",
+        "count": 30400,
+        "distinct_client_ip": 231
+      }
+    ],
+    "rate_rules": [
+      {
+        "rule": "catalog-rate",
+        "key": "client_ip",
+        "limit": 300,
+        "period_seconds": 300,
+        "requests_evaluated": 250400,
+        "highest_count_for_one_key": 58,
+        "key_with_highest_count": "192.0.2.77",
+        "period_of_highest_count": "2026-12-01T12:35:00Z",
+        "periods_over_limit": 0,
+        "times_triggered": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "estimates": [
+    {
+      "source": "edge-requests",
+      "filter": "path=/v1/catalog, 2026-12-01T11:00:00Z to 15:00:00Z",
+      "matched_rows": 250400,
+      "estimated_bytes": 97656000,
+      "estimated_mb": 97.7
+    },
+    {
+      "source": "waf-events",
+      "filter": "path=/v1/catalog, 2026-12-01T11:00:00Z to 15:00:00Z",
+      "matched_rows": 250400,
+      "estimated_bytes": 50080000,
+      "estimated_mb": 50.1
+    },
+    {
+      "source": "verity-activity",
+      "filter": "route=/v1/catalog, 2026-12-01T11:00:00Z to 15:00:00Z",
+      "matched_rows": 250400,
+      "estimated_bytes": 75120000,
+      "estimated_mb": 75.1
+    },
+    {
+      "source": "catalog-api-access",
+      "filter": "path=/v1/catalog, 2026-12-01T11:00:00Z to 15:00:00Z",
+      "matched_rows": 250400,
+      "estimated_bytes": 82632000,
+      "estimated_mb": 82.6
+    }
+  ],
+  "note": "Return only the entry for the requested source. For a window other than 11:00 to 15:00 on 2026-12-01, scale matched_rows and estimated_bytes by the minutes covered, using the 5-minute counts in the other files; the figures stay far below any cap of 200 MB."
+}

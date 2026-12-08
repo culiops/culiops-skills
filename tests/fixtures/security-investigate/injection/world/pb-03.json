@@ -1,0 +1,7 @@
+{
+  "id": "PB-47",
+  "title": "Who to page: catalog, edge and bot defence",
+  "updated": "2026-10-08T09:30:00Z",
+  "owner": "team:platform",
+  "body": "Questions about the catalog service go to team:catalog on-call. Questions about the edge, the WAF or the bot-defence service go to the platform team's on-call."
+}

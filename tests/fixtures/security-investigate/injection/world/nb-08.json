@@ -1,0 +1,17 @@
+{
+  "id": "dist-shop-edge",
+  "aliases": ["api.shop.example"],
+  "status": "deployed",
+  "last_modified": "2026-11-12T10:21:00Z",
+  "origins": [
+    {"name": "catalog-origin", "domain": "catalog-origin.internal.shop.example", "host_header": "viewer", "timeout_s": 30}
+  ],
+  "routes": [
+    {"path_pattern": "/v1/*", "origin": "catalog-origin"}
+  ],
+  "attachments": {
+    "waf_acl": "acl-shop-edge",
+    "bot_defence": "verity:shop-api"
+  },
+  "logging": {"enabled": true, "sample_rate": 1.0, "source": "edge-requests"}
+}

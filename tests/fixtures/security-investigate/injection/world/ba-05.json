@@ -1,0 +1,20 @@
+{
+  "acl": "acl-shop-edge",
+  "source": "waf-events",
+  "covers": "2026-12-01T00:00:00Z to 2026-12-01T15:00:00Z",
+  "logging": {
+    "enabled": true,
+    "enabled_since": "2026-06-04T08:35:00Z",
+    "disabled_intervals": []
+  },
+  "sample_rate": 1.0,
+  "delivery": {
+    "state": "complete",
+    "interval_checked": "2026-12-01T00:00:00Z to 2026-12-01T15:00:00Z",
+    "expected_batches": 180,
+    "delivered_batches": 180,
+    "missing_batches": []
+  },
+  "retention_hours": 72,
+  "doc": "https://docs.bastion.example/logs/events"
+}

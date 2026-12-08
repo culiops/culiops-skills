@@ -1,0 +1,4 @@
+4b7e2d9 2026-11-12 edge: raise origin timeout to 30 s
+9c1a6f3 2026-09-22 waf: per-client rate limit on the catalog route
+2e8d0b5 2026-08-30 bot: block threshold 0.8 on the catalog route
+71f3c0a 2026-06-04 infra: edge distribution, WAF ACL and bot defence for the catalog API
