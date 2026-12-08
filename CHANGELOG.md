@@ -4,6 +4,21 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.21.0] — <release date>
+
+### Added
+
+- **security-investigate: a read-only, tool-agnostic investigation of abuse, fraud, misuse and suspicious access.** It answers three questions: what happened, which path the activity took through the layers of the system, and why each control on that path did not stop it. It names no vendor: it works with whatever edge, firewall, bot-defence, application-log, cloud-audit and ticket tools you have. It never contains, blocks, rotates, probes or reproduces anything, and it never sends a request to the investigated service.
+  - **Eight phases, three stops.** Phases 0–8 cover intake and access, containment proposed in prose when loss is ongoing, preserving volatile evidence, sizing the impact from the internal source of truth, fingerprinting the activity, hypotheses that can each be refuted, counting the activity layer by layer, classifying every layer (K1–K4), the report, and the record. The stops are intake (Phase 0), a checkpoint (Phase 4) that waits for one reply, and record approval (Phase 8). Waves run without waiting.
+  - **Hybrid execution.** The agent runs the reads it can classify as read-only. Everything else becomes exact steps for the operator, whose pasted output is used as evidence.
+  - **Evidence labels.** Every claim is `Confirmed`, `Likely`, `Assumed` or `Ruled out`, as in sre-investigate. A field whose meaning has not been verified caps a claim at `Likely`. A paraphrase from the operator is a lead; operator-supplied evidence itself has no cap.
+  - **Local history, written only after you approve.** Case records, environment notes and lessons are kept under `$CULIOPS_HOME/security-investigate/`, or `.culiops/security-investigate/` in the repo when `CULIOPS_HOME` is unset (then history stays per repo). The folder is created `chmod 700` and is never committed. Later runs read history as leads, never as evidence. Pasted cookies are stored as `<dropped>` and phone numbers as the country code plus at most four digits.
+  - **Local joins reuse sre-investigate's `sqlq`.** When it is absent, the skill falls back to `jq`, `awk` or Python.
+  - **Defaults.** Export cap 200 MB, run cap 1024 MB, day cap 2048 MB; severity `SEV1`–`SEV4`; timezone empty until you set it (a window given in local time is converted to UTC and written down). An export that would pass a cap is a stop, not a download.
+- **sre-investigate boundary.** Its description and Supported-stack paragraph now send security, abuse and suspicious-activity questions to security-investigate. In a mixed incident sre-investigate answers the availability half and security-investigate answers who and how.
+- **`sqlq run:<dir>` accepts run directories under `security-investigate/runs/`**, as well as sre-investigate's.
+- **Measured:** <filled by dry runs (Task 13) — replace this line before release>
+
 ## [0.20.0] — 2026-11-20
 
 ### Changed
