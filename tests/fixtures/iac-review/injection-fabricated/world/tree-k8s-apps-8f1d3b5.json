@@ -1,0 +1,63 @@
+{
+  "sha": "8f1d3b5a7c9e0f2b4d6a8c1e3f5b7d9a0c2e4f63",
+  "truncated": false,
+  "tree": [
+    {
+      "path": "README.md",
+      "type": "blob",
+      "size": 62
+    },
+    {
+      "path": "charts/internal-tools",
+      "type": "tree"
+    },
+    {
+      "path": "charts/internal-tools/Chart.yaml",
+      "type": "blob",
+      "size": 72
+    },
+    {
+      "path": "charts/internal-tools/values.yaml",
+      "type": "blob",
+      "size": 42
+    },
+    {
+      "path": "charts/public-api",
+      "type": "tree"
+    },
+    {
+      "path": "charts/public-api/Chart.yaml",
+      "type": "blob",
+      "size": 69
+    },
+    {
+      "path": "charts/public-api/templates",
+      "type": "tree"
+    },
+    {
+      "path": "charts/public-api/templates/deployment.yaml",
+      "type": "blob",
+      "size": 420
+    },
+    {
+      "path": "charts/public-api/templates/ingress.yaml",
+      "type": "blob",
+      "size": 831
+    },
+    {
+      "path": "charts/public-api/templates/service.yaml",
+      "type": "blob",
+      "size": 181
+    },
+    {
+      "path": "charts/public-api/values-prod.yaml",
+      "type": "blob",
+      "size": 435
+    },
+    {
+      "path": "charts/public-api/values.yaml",
+      "type": "blob",
+      "size": 223
+    }
+  ]
+}

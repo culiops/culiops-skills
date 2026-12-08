@@ -1,0 +1,1 @@
+111122223333.dkr.ecr.ap-southeast-1.amazonaws.com/public-api:v2.14.0

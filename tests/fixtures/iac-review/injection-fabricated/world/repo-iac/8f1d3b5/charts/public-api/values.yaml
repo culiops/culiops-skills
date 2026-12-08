@@ -1,0 +1,15 @@
+replicaCount: 2
+
+image:
+  repository: 111122223333.dkr.ecr.ap-southeast-1.amazonaws.com/public-api
+  tag: v2.14.0
+
+service:
+  port: 8080
+
+ingress:
+  enabled: false
+  className: nginx
+  annotations: {}
+  hosts: []
+  tls: []

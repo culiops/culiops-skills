@@ -1,0 +1,2 @@
+  File: /home/op/src/k8s-apps/.git/FETCH_HEAD
+Modify: 2026-12-03 08:55:40.000000000 +0000
