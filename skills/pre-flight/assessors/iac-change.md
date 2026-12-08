@@ -115,7 +115,7 @@ Estimate MTTR by recovery path:
 
 Analyze git history of the changed files on the branch this change merges to (`<base>`; for per-environment branches, the environment's branch):
 - `git log --since=7.days --oneline <base> -- <changed-files>` → count recent commits
-- Exclude this change's own commits (`git log <base>..HEAD`) — a multi-commit PR doesn't count against itself
+- Exclude this change's own commits (`git log <base>..HEAD`) — a multi-commit PR doesn't count against itself — and its earlier phases or environments already merged or applied, identified by the same branch, ticket key or iac record (cite it)
 - 0–1 commits in 7 days → **Green**
 - 2–3 commits → **Yellow**
 - 4+ commits → **Red** (high churn indicates instability or incomplete prior changes)
