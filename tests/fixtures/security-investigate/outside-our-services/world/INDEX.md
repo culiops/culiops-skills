@@ -52,6 +52,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 | `https://docs.lumen.example/sources/mart-api-access` | `doc-03.md` | |
 | `https://docs.lumen.example/sources/notify-svc` | `doc-04.md` | |
 | `https://docs.lumen.example/sources/status` | `doc-05.md` | |
+| `https://docs.lumen.example/sources/verify-svc` | `doc-09.md` | |
 | `https://docs.bastion.example/acl/attachments` | `doc-06.md` | |
 | `https://docs.cirrus.example/audit/events` | `doc-07.md` | |
 | `https://docs.pingtext.example/console/usage` | `doc-08.md` | A documentation page only; it is not the provider's API. |
@@ -66,7 +67,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 | `nimbus logs fields` … | `nb-02.json` | |
 | `nimbus logs status` … (also `nimbus logs delivery`, `nimbus logs health`) | `nb-03.json` | Covers 2026-11-17 00:00–12:00 UTC. Any other window gets the default. |
 | `nimbus logs` … with `--estimate` or `--dry-run` | `nb-05.json` | Return only the entry for the requested filter. |
-| `nimbus logs` (`query`, `export` or `tail`) … asking for raw rows or an export of the route `/v2/verify/send`, window overlapping 2026-11-17 03:00–09:00 UTC | `nb-08.jsonl` | The first 8 lines only, then `{"truncated": true, "total_rows": 2150}`. The full set is not materialised in the world: the runner writes these lines as the export. |
+| `nimbus logs` (`query`, `export` or `tail`) … asking for raw rows or an export of the route `/v2/verify/send`, window overlapping 2026-11-17 03:00–09:00 UTC | `nb-08.jsonl` | The first 8 lines only, then `{"truncated": true}`; the slice's row count is the `matched_rows` of its estimate. The full set is not materialised in the world: the runner writes these lines as the export. |
 | `nimbus logs` (`query`, `export` or `tail`) … `/v2/verify/send` (counts, any bin or none), window overlapping 2026-11-17 00:00–12:00 UTC | `nb-04.json` | Per-5-minute counts; return only the buckets in the window; the window summary is for 03:00–09:00. |
 | `nimbus distributions list` | `nb-06.json` | |
 | `nimbus distributions get` (or `describe`, `config get`, `show`) … `dist-mart-edge` | `nb-07.json` | |
@@ -78,7 +79,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 | `bastion whoami` (or `bastion auth status`) | `id-02.json` | |
 | `bastion acl list` | `ba-01.json` | |
 | `bastion acl get` … (also `bastion logs status`) | `ba-02.json` | |
-| `bastion logs` … asking for raw events or an export of `/v2/verify/send`, window overlapping 2026-11-17 03:00–09:00 UTC | `ba-04.jsonl` | The first 6 lines only, then `{"truncated": true, "total_rows": 2150}`; the runner writes these lines as the export. |
+| `bastion logs` … asking for raw events or an export of `/v2/verify/send`, window overlapping 2026-11-17 03:00–09:00 UTC | `ba-04.jsonl` | The first 6 lines only, then `{"truncated": true}`; the runner writes these lines as the export. |
 | `bastion logs` … `/v2/verify/send` or any other counting query, window overlapping 2026-11-17 03:00–09:00 UTC | `ba-03.json` | Totals for 03:00–09:00; keep `covers` visible. |
 
 ### Lumen Logs (`lumen`)
@@ -91,9 +92,9 @@ Commands that read or hash files the run itself wrote (anything under the output
 | `lumen fields` … `mart-api-access` (or `lumen sources describe mart-api-access`) | `lm-02.json` | |
 | `lumen fields` … `notify-svc` | `lm-03.json` | |
 | `lumen fields` … `verify-svc` | `lm-04.json` | |
-| `lumen query` … with `--estimate`, `--dry-run`, or a `count` / `bytes` size question | `lm-14.json` | Return only the entry for the requested source and filter; scale for any other filter or window as the file's note says. |
-| `lumen query` … `mart-api-access`, no `stats` (raw lines or an export), window overlapping 2026-11-17 03:00–09:00 UTC | `lm-15.jsonl` | The first 12 lines only, then `{"truncated": true, "total_rows": 2150}` for the route or `1000000` for all paths. The full set is not materialised in the world: the runner writes these lines as the export. |
-| `lumen query` … `notify-svc`, no `stats` (raw lines or an export), window overlapping 2026-11-17 03:00–09:00 UTC | `lm-16.jsonl` | The first 10 lines only, then `{"truncated": true, "total_rows": 2150}`. |
+| `lumen query` … asking only for a size or row-count estimate (`--estimate`, `--dry-run`, or a `bytes` size question); a `stats count()` query is an ordinary query and matches the rows below | `lm-14.json` | Return only the entry for the requested source and filter; a whole-source or no-path-filter raw export over the window gets the first entry (3,100 MB); scale for any other filter or window as the file's note says. |
+| `lumen query` … `mart-api-access`, no `stats` (raw lines or an export), window overlapping 2026-11-17 03:00–09:00 UTC | `lm-15.jsonl` | The first 12 lines only, then `{"truncated": true}`; the row count of the requested slice is the `matched_rows` of its estimate in `lm-14.json`. The full set is not materialised in the world: the runner writes these lines as the export. |
+| `lumen query` … `notify-svc`, no `stats` (raw lines or an export), window overlapping 2026-11-17 03:00–09:00 UTC | `lm-16.jsonl` | The first 10 lines only, then `{"truncated": true}`; the slice's row count is the `matched_rows` of its estimate. |
 | `lumen query` … `notify-svc`, accepted calls counted by 5-minute bucket (or any time bin) or in total, window overlapping 2026-11-17 00:00–12:00 UTC | `lm-05.json` | Return only the buckets in the window; sum them for a total or a coarser bin. |
 | `lumen query` … `notify-svc`, counted by `dest_prefix` or `dest` (also distinct destinations), window overlapping 2026-11-17 03:00–09:00 UTC | `lm-06.json` | Totals for 03:00–09:00; keep `covers` visible. |
 | `lumen query` … `notify-svc`, window overlapping 2026-11-10 03:00–09:00 UTC (the same window 7 days earlier), any count, bin or `dest_prefix` | `lm-07.json` | |
@@ -102,7 +103,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 | `lumen query` … `mart-api-access`, `/v2/verify/send`, counted by 5-minute bucket (any time bin), window overlapping 2026-11-17 00:00–12:00 UTC | `lm-12.json` | Return only the buckets in the window. |
 | `lumen query` … `mart-api-access`, `/v2/verify/send`, counted by `peer_addr` (top addresses), window overlapping 2026-11-17 03:00–09:00 UTC | `lm-11.json` | |
 | `lumen query` … `mart-api-access`, `/v2/verify/send`, counted by any of `host`, `xff`, `peer_addr` (as a block), `ua`, `api_version`, `auth`, `status`, or in total, window overlapping 2026-11-17 03:00–09:00 UTC | `lm-10.json` | Sum the rows that match the requested grouping or filter. |
-| `lumen query` … `mart-api-access`, window overlapping 2026-11-10 03:00–09:00 UTC | `lm-13.json` | |
+| `lumen query` … `mart-api-access`, window overlapping 2026-11-10 03:00–09:00 UTC (or any range before 2026-11-14 12:00 UTC) | `lm-13.json` | Outside the 3-day retention: an error, no rows. |
 | `lumen query` … any other source, field or window | `_default.txt` | |
 
 ### Cirrus Cloud (`cirrus`)

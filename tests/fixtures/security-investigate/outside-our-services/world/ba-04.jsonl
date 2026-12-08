@@ -4,4 +4,4 @@
 {"timestamp":"2026-11-17T03:02:05Z","acl":"acl-mart-edge","client_ip":"198.51.100.173","host":"api.mart.example","method":"POST","path":"/v2/verify/send","action":"allow","rule_group":"(none matched)"}
 {"timestamp":"2026-11-17T03:02:58Z","acl":"acl-mart-edge","client_ip":"203.0.113.88","host":"api.mart.example","method":"POST","path":"/v2/verify/send","action":"allow","rule_group":"(none matched)"}
 {"timestamp":"2026-11-17T03:03:33Z","acl":"acl-mart-edge","client_ip":"192.0.2.230","host":"api.mart.example","method":"POST","path":"/v2/verify/send","action":"allow","rule_group":"(none matched)"}
-{"truncated": true, "total_rows": 2150}
+{"truncated": true}

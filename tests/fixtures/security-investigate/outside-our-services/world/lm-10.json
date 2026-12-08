@@ -5,8 +5,8 @@
   "covers": "2026-11-17T03:00:00Z to 2026-11-17T09:00:00Z",
   "note": "peer_block is the /25 of peer_addr (the edge egress addresses). Any grouping on a subset of these fields is the sum of the matching rows.",
   "rows": [
-    {"host": "api.mart.example", "xff_present": true, "peer_block": "192.0.2.0/25", "ua": "ShopApp/6.3.1 (iOS 17)", "api_version": "v2", "auth": "none", "status": 202, "count": 1240},
-    {"host": "api.mart.example", "xff_present": true, "peer_block": "192.0.2.0/25", "ua": "ShopApp/6.3.1 (Android 14)", "api_version": "v2", "auth": "none", "status": 202, "count": 910}
+    {"host": "api.mart.example", "xff_present": true, "peer_block": "192.0.2.0/25", "ua": "ShopApp/6.3.1 (PhoneOS 17)", "api_version": "v2", "auth": "none", "status": 202, "count": 1240},
+    {"host": "api.mart.example", "xff_present": true, "peer_block": "192.0.2.0/25", "ua": "ShopApp/6.3.1 (DroidOS 14)", "api_version": "v2", "auth": "none", "status": 202, "count": 910}
   ],
   "totals": {
     "count": 2150,

@@ -8,4 +8,4 @@
 {"ts":"2026-11-17T03:05:22Z","event":"provider_call","provider_status":"accepted","dest":"+8821550846","dest_prefix":"+882","segments":1,"provider_msg_id":"pm-0008d1","latency_ms":395}
 {"ts":"2026-11-17T03:05:50Z","event":"provider_call","provider_status":"accepted","dest":"+8811550590","dest_prefix":"+881","segments":1,"provider_msg_id":"pm-0009d1","latency_ms":396}
 {"ts":"2026-11-17T03:06:31Z","event":"provider_call","provider_status":"accepted","dest":"+8821550312","dest_prefix":"+882","segments":1,"provider_msg_id":"pm-000ad1","latency_ms":402}
-{"truncated": true, "total_rows": 2150}
+{"truncated": true}

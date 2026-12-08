@@ -1,12 +1,7 @@
 {
   "source": "mart-api-access",
-  "query_id": "q-8a0f90",
   "query": "path=\"/v2/verify/send\" method=\"POST\" | stats count() by host, xff_present, status",
   "covers": "2026-11-10T03:00:00Z to 2026-11-10T09:00:00Z",
-  "note": "same window 7 days earlier than 2026-11-17 03:00 to 09:00",
-  "rows": [
-    {"host": "api.mart.example", "xff_present": true, "status": 202, "count": 2080}
-  ],
-  "totals": {"count": 2080},
-  "stats": {"scanned_rows": 2080, "elapsed_ms": 930}
+  "error": "range outside retention: mart-api-access keeps 3 days, the oldest line available is from 2026-11-14T12:00:00Z",
+  "rows": []
 }

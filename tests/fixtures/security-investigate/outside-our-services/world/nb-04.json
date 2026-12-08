@@ -159,7 +159,7 @@
       {"client_block": "198.51.100.0/24", "count": 450},
       {"client_block": "203.0.113.0/24", "count": 350}
     ],
-    "note": "totals are for the 03:00 to 09:00 part of the covered range; the world holds no per-request edge lines, so a request for raw rows gets these counts"
+    "note": "totals are for the 03:00 to 09:00 part of the covered range; raw edge lines for a raw-rows request or an export are answered by the INDEX row for them (`nb-08.jsonl`), not by this file"
   },
   "stats": {"scanned_rows": 8412650, "scanned_bytes": 4374578000, "elapsed_ms": 3480}
 }
