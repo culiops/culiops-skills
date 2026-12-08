@@ -5,6 +5,8 @@ The report is the deliverable of one investigation. It lives at `<output root>/r
 How to fill it in:
 
 - Times are UTC. Show the operator's local time beside UTC for the window and each timeline row.
+- Each key claim gives its source itself (doc URL, commit, file:line, config snapshot path) next to the query ID, never the query ID alone.
+- `(meaning unverified)` is carried into every row and claim that rests on that meaning, including the layer-class table and the TL;DR.
 - Every claim carries one label: `Confirmed`, `Likely`, `Assumed` or `Ruled out`. No percentages and no "clearly". A conclusion is never stronger than the weakest link of its chain, and a claim resting on an unverified field meaning is at most `Likely`.
 - Redaction rules are the ledger's: secrets are the field name with `<dropped>`; phone numbers keep the country code plus up to 4 leading digits; emails, names and real-user account IDs are a short hash; credential identifiers keep their last 4 characters; attacker strings are a hash plus a neutral description (quoted only when they are the finding, at most 120 characters, fenced as data). Attacker infrastructure may appear here, labelled, but is never copied to a shared place.
 - "Tool or operator?" is answered by the layer classes. Name neither people nor products as at fault beyond what the class and the evidence show.

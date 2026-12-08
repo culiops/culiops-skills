@@ -80,7 +80,7 @@ For any system the agent cannot reach (a ticket system or wiki with no CLI or MC
 - **what to redact before pasting:** secrets, cookies, tokens, authorization values, full phone numbers, emails, names;
 - **why:** one line, so the operator can refuse it knowingly.
 
-An operator step is a row in the query log with runner `operator`. The result comes back as `operator-supplied` with the time it was received (UTC), and the pasted item gets a row in [ledger.md `## Chain of custody`](../templates/ledger.md#chain-of-custody). The paste is redacted again by the agent before anything goes into the ledger ([evidence.md `## Redaction`](evidence.md#redaction)).
+An operator step is a row in the query log with runner `operator`. The result comes back as `operator-supplied` with the time it was received (UTC), and the pasted item gets a row in [ledger.md `## Chain of custody`](../templates/ledger.md#chain-of-custody). The paste is redacted again by the agent before anything goes into the ledger ([evidence.md `## Redaction`](evidence.md#redaction)). An operator paste not tied to a step (an alert line, console output) is redacted the same way and recorded in the ledger `## Intake`, or in `## Chain of custody` if it is stored as a file, with its receipt time.
 
 Operator-supplied evidence has no label ceiling when the item itself shows the mechanism in the window and scope (an exported configuration, a console export). A paraphrase ("they told me it was in monitor mode") is a lead.
 

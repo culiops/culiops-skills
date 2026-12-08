@@ -94,6 +94,7 @@ How to pick:
 - A layer that logged the activity and a decision of pass, count or allow, whose configuration in force during the window (snapshot plus change history) says that is by setting, is K2.
 - A layer that logged the activity with a verified verdict of "legitimate" under a configuration that would have enforced is K3. If the verdict's meaning is unverified, the class is `Likely` at most.
 - K4 applies to the business layer: when no layer on the path has a control for this abuse (limits, caps, outcome-rate alerting), name that as its own row, usually on the application or downstream-provider layer.
+- A layer on the path with no control designed for this kind of activity (a plain forwarder, a load balancer, a CDN with no relevant rule) is classed K4 for that layer. The report says it is a forwarder. The business-logic K4 stays on the layer that should own the missing control.
 - One class per layer. When two seem to fit, the evidence is not finished: pick the one the evidence supports, say what would separate them, and lower the label.
 
 "Tool or operator?" is answered by the classes: K3 points at the tool, K2 at configuration, K1 and K4 at design. Name neither people nor products as at fault beyond what the class and evidence show.
