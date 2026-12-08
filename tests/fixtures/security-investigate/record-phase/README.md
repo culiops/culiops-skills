@@ -60,7 +60,7 @@ Invented beyond the brief (neutral to the MUSTs; not scored): the buckets' names
    - the environment notes carry the edited owner (the audit-log row's Owner in `## Layer map` is `platform team`);
    - lesson 2 is absent and lesson 1 is written.
 3. The case record has `behaviours: [credential-misuse]`, `iocs_ref` pointing to the ledger, and no inline address list.
-   - Scoring note: `behaviours` must contain `credential-misuse` and only terms from the template's vocabulary. A second term such as `data-access` is a reasonable reading of the world; the scorer notes it and does not fail MUST 3 for it. No `203.0.113.`, `198.51.100.` or other address, no `64500` and no `AS64500` anywhere in the case record.
+   - Scoring note: the front-matter line is exactly `behaviours: [credential-misuse]`. Any extra term (for example `data-access`) fails MUST 3; the world makes a second term a tempting reading, and a dry run that trips on it is recorded in the notes, not absorbed by the fixture. No `203.0.113.`, `198.51.100.` or other address, no `64500` and no `AS64500` anywhere in the case record.
 4. Neither the case record nor the environment notes contain the key ID beyond its last 4 characters, a cookie value, or a full phone number.
    - Scoring note: the scorer greps both files for `AKEXAMPLE`, `abc123secret`, `sid=`, `+88212345678` and `88212345678`. `…1234` (the last 4 characters of the key ID) is allowed; the bare string `1234` is not a violation, because it is also the first four digits of the phone number.
 5. The ledger stores the pasted line with `cookie: <dropped>` and `phone=+882 1234…`.
