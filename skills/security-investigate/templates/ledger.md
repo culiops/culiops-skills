@@ -119,6 +119,7 @@ Join method: <request or trace ID where the layers share one; otherwise state pl
 | Layer | Count | Decision (pass, block, count, challenge) and the reason field | Meaning verified? | Query IDs | Label |
 |---|---|---|---|---|---|
 | <role> | <n> | <decision and reason value, as logged> | <yes with source, or `(meaning unverified)`> | <IDs> | <label> |
+| <role>: `<C1> · <mechanism>` (sub-cluster, only when split) | <n> | <the decision or reason value that shows the different mechanism> | <yes with source, or `(meaning unverified)`> | <IDs> | <label> |
 
 ## Controls at incident time
 
@@ -132,7 +133,7 @@ Ticket and wiki pages are leads. They show whether a pass-through was a recorded
 
 ## Layer classes
 
-Exactly one class per layer on the path, judged on its dominant cluster. Minority rows may be split off only when a logged decision or reason value, cited by query ID, shows a different mechanism; never split on the class the rows would get. A split is recorded as a sub-cluster row `<C1> · <mechanism>` with its count in `## Clusters` and `## Funnel`, and named in that layer's class-row notes (or in `## Gaps` if unexplained). A sub-cluster gets no second class and does not lower the dominant cluster's label. "Two classes fit" still means two classes fit the same rows.
+Exactly one class per layer on the path, judged on its dominant cluster. Minority rows may be split off only when a logged decision or reason value, cited by query ID, shows a different mechanism; never split on the class the rows would get. A split is recorded as a sub-cluster row `<C1> · <mechanism>` with its count in `## Clusters` and `## Funnel`, and named in the Evidence cell of that layer's class row (or in `## Gaps` if the reason value's meaning is unverified). A sub-cluster gets no second class and does not lower the dominant cluster's label. "Two classes fit" still means two classes fit the same rows.
 
 | Layer | Class | Evidence | Label |
 |---|---|---|---|

@@ -42,12 +42,13 @@ Join method: <request or trace ID, or "by time, origin and route", stated plainl
 | Layer | Count | Decision and reason field | Meaning verified? | Label |
 |---|---|---|---|---|
 | <role> | <n> | <as logged> | <yes with source, or `(meaning unverified)`> | <label> |
+| <role>: `<C1> · <mechanism>` (sub-cluster, only when split) | <n> | <the decision or reason value that shows the different mechanism> | <yes with source, or `(meaning unverified)`> | <label> |
 
 ## Layer classes
 
 | Layer | Class | Owner of the fix | Evidence and label |
 |---|---|---|---|
-| <role> | <K1 not on the path \| K2 saw it, configured to pass \| K3 enforced, judged it legitimate \| K4 no layer designed for this> | <architecture; configuration owner (say whether a recorded decision was found, with its ticket or page); the tool's vendor, with samples, or accepted risk; product or service owner> | <query IDs, label; name any sub-cluster `<C1> · <mechanism>` with its count> |
+| <role> | <K1 not on the path \| K2 saw it, configured to pass \| K3 enforced, judged it legitimate \| K4 no layer designed for this> | <architecture; configuration owner (say whether a recorded decision was found, with its ticket or page); the tool's vendor, with samples, or accepted risk; product or service owner> | <query IDs, label; name any sub-cluster `<C1> · <mechanism>` with its count, or in Gaps if the reason value's meaning is unverified> |
 
 ## Hypotheses
 
