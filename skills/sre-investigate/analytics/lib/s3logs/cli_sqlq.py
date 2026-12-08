@@ -304,10 +304,10 @@ def _resolve_run_dir(arg: str) -> Path:
     if not os.path.isdir(real):
         raise Refused("run directory %r does not exist" % _printable(arg))
     parts = Path(real).parts
-    if not any(parts[i] == "sre-investigate" and parts[i + 1] == "runs" and i + 2 < len(parts)
-               for i in range(len(parts) - 2)):
+    if not any(parts[i] in ("sre-investigate", "security-investigate") and parts[i + 1] == "runs"
+               and i + 2 < len(parts) for i in range(len(parts) - 2)):
         raise Refused("run:<dir> must be a directory under .../sre-investigate/runs/ "
-                      "(the resolved path is %s)" % _printable(real))
+                      "or .../security-investigate/runs/ (the resolved path is %s)" % _printable(real))
     return Path(real)
 
 

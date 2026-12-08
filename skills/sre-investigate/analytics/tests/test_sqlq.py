@@ -775,6 +775,24 @@ def test_run_dir_outside_runs_refused(home, tmp_path, run_dir):
         assert sqlq(home, arg, "--list").returncode == 2
 
 
+def test_run_dir_security_investigate_root(home, tmp_path):
+    d = tmp_path / "out" / "security-investigate" / "runs" / "verify-abuse-20261103-0610" / "raw"
+    d.mkdir(parents=True)
+    (d / "app.jsonl").write_text('{"route": "/v2/verify/send"}\n{"route": "/v2/verify/send"}\n')
+    cp = sqlq(home, "run:%s" % d, "--sql", "SELECT count(*) AS n FROM json_app")
+    assert cp.returncode == 0, cp.stderr
+    assert rows(cp) == [["n"], ["2"]]
+
+
+def test_run_dir_other_skill_root_refused(home, tmp_path):
+    d = tmp_path / "out" / "cost-investigate" / "runs" / "x"
+    d.mkdir(parents=True)
+    (d / "a.csv").write_text("a\n1\n")
+    cp = sqlq(home, "run:%s" % d, "--sql", "SELECT 1 AS x")
+    assert cp.returncode == 2
+    assert "security-investigate/runs/" in cp.stderr
+
+
 def test_run_dir_symlink_to_outside_run_dir_that_lands_inside_is_fine(home, run_dir, tmp_path):
     link = tmp_path / "shortcut"
     link.symlink_to(run_dir)
