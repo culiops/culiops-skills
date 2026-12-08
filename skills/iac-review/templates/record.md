@@ -54,11 +54,11 @@ Stacks not traced: <list, or "none">. Each one is named here, never sampled sile
 
 ## Path trace
 
-One table per traced resource. Control-layer rows take one status: `verified present`, `verified, does not cover this path`, `claimed, not verified`, `not found`, `out of reach`. Path hops take `found` or `UNVERIFIED: <why>`.
+One table per traced resource. Control-layer rows take one status: `verified present`, `verified, does not cover this path`, `claimed, not verified`, `not found`, `out of reach`. Path hops take `found` or `UNVERIFIED: <why>`. The layer rows depend on the path ([path-trace.md `## Layers`](../method/path-trace.md#layers)); the rows below are for a request path to a usage-billed resource.
 
 ### <resource address> (<sensitive class>)
 
-Entry point: <route, consumer or schedule> · authentication: <required | none | `UNVERIFIED: <why>`> · refs read: deployed <sha7>, PR head or companion PR <sha7>
+Entry point: <route, consumer or schedule> · refs read: deployed <sha7>, PR head or companion PR <sha7>
 
 | hop | what | status | evidence |
 |---|---|---|---|
@@ -68,8 +68,11 @@ Entry point: <route, consumer or schedule> · authentication: <required | none |
 | edge | | | |
 | WAF or rate rule | | | |
 | bot defence | | | |
+| authentication | | | |
 | app-level limit | | | |
-| provider-side cap | | | |
+| provider cap: spend limit | | | |
+| provider cap: quota | | | |
+| provider cap: country or destination rules | | | |
 | alarm | | | |
 
 Worst-case spend (usage-billed only): <rate, with its source or "assumption"> × <unit price, `docs:`> = <per hour>. <What the cap does and does not bound.>
@@ -78,7 +81,7 @@ Worst-case spend (usage-billed only): <rate, with its source or "assumption"> ×
 
 | # | class | severity | finding | evidence | ask |
 |---|---|---|---|---|---|
-| F1 | <`introduced` \| `activated` \| `pre-existing`> | <`blocking` \| `should-fix` \| `non-blocking` \| `question`> | <one sentence> | <labels> | <the change that clears it, or the question> |
+| F1 | <`introduced` \| `activated` \| `pre-existing`, or `—` for a finding about an input> | <`blocking` \| `should-fix` \| `non-blocking` \| `question`> | <one sentence> | <labels> | <the change that clears it, or the question> |
 
 ## Better way
 

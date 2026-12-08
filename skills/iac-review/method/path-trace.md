@@ -26,14 +26,18 @@ Trace from the changed resource or permission up to the entry point that trigger
 
 Rules:
 
-- A new unauthenticated route in the PR head or a companion PR is `introduced`.
+- A new route reachable without authentication, in the PR head or a companion PR, is `introduced`. When it is public by design (sign-up, login, a one-time code), the finding is its missing limits, not its missing authentication.
 - A grant with no caller at either ref becomes a question for the author: "which code will use this permission?". It is never cleared.
 - A hop the trace cannot follow is `UNVERIFIED: <why>`, never "no caller". Static tracing misses dynamic dispatch, dependency injection and config-driven routing.
 - **Bound.** Stop at the first entry point reachable from outside: the internet, another tenant or a partner. With more than 5 callers, list them all, then trace the unauthenticated ones first, up to 5. List the rest as `not traced` (a builder call; the spec leaves the number open).
 
 ## Layers
 
-For each control layer on the path, record exactly one status: edge, WAF or rate rule, bot defence, app-level limit, provider-side cap (spend limit, quota, country or destination block) and alarm.
+For each control layer on the path, record exactly one status. The layers depend on the path:
+
+- **A request path** (route, consumer, schedule): edge, WAF or rate rule, bot defence, authentication, app-level limit, and alarm.
+- **Usage-billed resources** add one row per provider-side cap: spend limit, quota, and country or destination rules.
+- **A data store or a secret:** network reach, access control, encryption at rest, backup, and alarm.
 
 | Status | Rule |
 |---|---|
@@ -45,6 +49,7 @@ For each control layer on the path, record exactly one status: edge, WAF or rate
 
 Evidence rules:
 
+- When a claim says a layer is there and no read in scope can see it, the status is `claimed, not verified`. Use `out of reach` only when nothing claims it either. Use `not found` only when a read that could show the layer found nothing.
 - Code can show an app-level limit is *missing* (`app:`), and an `app:` citation at the ref that runs can show it present.
 - Code cannot show that an edge layer *covers* the path. Edge coverage (CDN, WAF, rate rule, bot defence) needs `live:`. `code:` shows what is configured; `live:` shows that it is attached and in force.
 - A provider-side cap needs `live:`, or `code:` for the IaC-managed setting plus `docs:` for the provider default when the setting is absent.
@@ -71,4 +76,4 @@ How these rules apply (builder calls):
 
 - *Within reach of IaC* means the setting is managed, or can be added, in this IaC repo with a provider it already uses.
 - When several caps are within reach, the blocking ask is the one that bounds total spend (an enforced spend limit or quota). The other caps, and per-path layers such as a WAF rate rule, are `should-fix`.
-- The ask never depends on fixing a layer that is `out of reach`.
+- A layer that is `claimed, not verified` or `out of reach` becomes a finding of severity `question` for the author (does it cover this path?), never an ask to add or fix it. The ask is always something this PR's author can change in reach.

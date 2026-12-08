@@ -1,5 +1,5 @@
 Source: https://docs.aws.amazon.com/end-user-messaging/latest/userguide/features-sms-protect.html
-Verified against the AWS documentation MCP on 2026-12-08. Excerpt (SMS Protect):
+Builder note (not page text): checked against the AWS documentation MCP on 2026-12-08. Excerpt (SMS Protect):
 
 Protect is a set of capabilities that help you to manage SMS message deliveries to all countries where your customers are located, helping you to combat Artificially Inflated Traffic (AIT). SMS AIT (or SMS Pumping) occurs when bots target web and mobile applications, especially workflows that trigger immediate SMS sends like login or sign-up processes.
 

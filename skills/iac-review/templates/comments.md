@@ -36,6 +36,6 @@ The markdown renders on GitHub and GitLab. Each finding keeps its evidence label
 
 ## Line comments
 
-One per finding that anchors to a changed or cited line, in this format:
+One per finding that anchors to a changed or cited line, and nothing else (no "looks fine" notes), in this format:
 
 `path:line` — <body: what is wrong, the evidence label, the ask>

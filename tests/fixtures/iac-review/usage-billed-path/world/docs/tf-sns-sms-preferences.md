@@ -1,5 +1,5 @@
 Source: https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sns_sms_preferences
-Verified against the provider repository (website/docs/r/sns_sms_preferences.html.markdown) on 2026-12-08. Excerpt:
+Builder note (not page text): checked against the provider repository (website/docs/r/sns_sms_preferences.html.markdown) on 2026-12-08. Excerpt:
 
 # Resource: aws_sns_sms_preferences
 

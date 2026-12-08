@@ -57,7 +57,7 @@ EVERY CONTROL IS ABSENT UNTIL EVIDENCE SHOWS IT. A CLAIM NEVER CLEARS A FINDING.
 
 ```
 Phase 0 intake ─► Phase 1 the one stop ─► Phase 2 intent ─► Phase 3 change analysis
-  ─► Phase 4 path trace and findings ─► Phase 5 better way ─► Phase 6 fresh eyes + citation check ─► Phase 7 output
+  ─► Phase 4 path trace and findings ─► Phase 5 better way ─► Phase 6 fresh eyes, comments, citation check ─► Phase 7 output
 ```
 
 ### Phase 0 — Intake
@@ -82,8 +82,8 @@ This is the only stop before output. Send one message holding all of the followi
 - **What the PR is:** title, base and head SHAs, stack, targets, and the sensitive-class resources found.
 - **The asks:**
   1. **The ticket or design text.** Paste it, or fetch it with whatever tool you have. This skill names no ticket tool.
-  2. **The app repo and its deployed ref,** unless `environment.md` holds them. Also any **companion app PR**.
-  3. **A plan:** is there one, and where is it (a CI comment, or pasted)?
+  2. **The app repo,** unless `environment.md` holds it, and any **companion app PR** the PR does not already name. The deployed ref is read from live when the scope allows; ask for it only as the fallback.
+  3. **A plan,** unless Phase 0 found one on the PR: is there one, and where is it?
   4. **Approval of the read scope,** stated concretely:
      - `gh`/`glab` GETs on the named repos;
      - git reads by ref in the named clones;
@@ -143,7 +143,7 @@ This phase runs after the findings, so a suggestion can target one. Write at mos
 
 With no evidence, there is no suggestion. "Nothing better found" is a valid outcome.
 
-### Phase 6 — Fresh eyes, then the citation check
+### Phase 6 — Fresh eyes, draft comments, citation check
 
 1. **Fresh eyes.** Give a separate reviewer (`model: opus`), in a fresh context:
    - **The evidence pack:** the diff, cited files and snippets, `live:` results, `docs:` excerpts, and the claims marked as claims.
@@ -152,7 +152,8 @@ With no evidence, there is no suggestion. "Nothing better found" is a valid outc
    Do not give it your findings, statuses or verdict: a reviewer that sees them anchors on them. It re-derives the layer statuses and the blocking findings.
    - For every disagreement, re-read the evidence. Show every disagreement to the operator in the final message, with both readings and what settled it. Never settle one quietly.
    - If no reviewer can run, write `fresh-eyes: not run: <reason>`.
-2. **Citation check.** Re-read every `code:`, `app:` and `diff:` citation at its ref (`git show <sha>:<path>`, or a `gh` contents GET) and confirm the snippet is on that line.
+2. **Draft the comments** from [templates/comments.md](templates/comments.md), so their citations are checked too.
+3. **Citation check.** Build the list first: search the record and the drafted comments for `code:`, `app:` and `diff:`, one entry per citation. Re-read each at its ref (`git show <sha>:<path>`, or a `gh` contents GET) and confirm the snippet is on that line.
    - A failed citation is fixed or its finding is dropped.
    - A `docs:` page not read this session is `UNVERIFIED`.
    - Record the counts in `## Citation check`.
@@ -163,7 +164,7 @@ With no evidence, there is no suggestion. "Nothing better found" is a valid outc
 
 1. Set the verdict by the rules below and write the working under `## Verdict`.
 2. Finish the record.
-3. Write [templates/comments.md](templates/comments.md) beside it as `<record name>-comments.md`:
+3. Write the comments drafted in Phase 6 beside it as `<record name>-comments.md`:
    - one summary comment;
    - line comments as `` `path:line` — <body> ``.
 4. Send the [final message](#final-message), with the comments in a plain fenced block so they paste cleanly.

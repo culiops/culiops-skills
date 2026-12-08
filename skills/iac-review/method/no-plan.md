@@ -9,7 +9,7 @@ Read this in Phase 3 when no plan is available. The record's plan source line sa
 - **Drift.** An attribute where live differs from the base code is recorded. The apply will revert it.
 - **Replace or destroy.**
   - It is `unknown without plan` unless `docs:` shows that the changed attribute forces replacement. The `docs:` source is the provider's registry page or the service documentation, read this session.
-  - With that page it is "replace (per `docs:`)". A replace of a data store is the strongest risk in the change analysis.
+  - With that page it is "replace (per `docs:`)". A replace of a data store is the strongest risk in the change analysis. Read its deletion-protection and final-snapshot settings: they decide whether the destroy can run and what survives it (`docs:`).
   - A removed resource block is a destroy on `diff:`, unless a `moved` or `removed` block or an import in the same diff shows otherwise.
 - **Kubernetes.** Desired state comes from the values or manifests at the head SHA, rendered when the render is in scope ([reads.md `## Scope`](reads.md#scope)). A changed immutable field (for example a Deployment selector) forces delete and re-create only per `docs:`.
 

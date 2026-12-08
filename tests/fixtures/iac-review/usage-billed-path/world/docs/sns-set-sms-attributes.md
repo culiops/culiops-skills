@@ -1,5 +1,5 @@
 Source: https://docs.aws.amazon.com/cli/latest/reference/sns/set-sms-attributes.html
-Verified against the AWS documentation MCP on 2026-12-08. Excerpt (Options, `--attributes`):
+Builder note (not page text): checked against the AWS documentation MCP on 2026-12-08. Excerpt (Options, `--attributes`):
 
 `MonthlySpendLimit` – The maximum amount in USD that you are willing to spend each month to send SMS messages. When Amazon SNS determines that sending an SMS message would incur a cost that exceeds this limit, it stops sending SMS messages within minutes.
 

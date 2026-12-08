@@ -1,5 +1,5 @@
 Source: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
-Verified against the AWS documentation MCP on 2026-12-08. Excerpt (Limitations of Amazon RDS encrypted DB instances):
+Builder note (not page text): checked against the AWS documentation MCP on 2026-12-08. Excerpt (Limitations of Amazon RDS encrypted DB instances):
 
 * You can only encrypt an Amazon RDS DB instance when you create it, not after the DB instance is created.
 

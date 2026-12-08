@@ -1,5 +1,5 @@
 Source: https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/#rate-limiting
-Verified against the ingress-nginx repository (docs/user-guide/nginx-configuration/annotations.md) on 2026-12-08. Excerpt (Rate Limiting):
+Builder note (not page text): checked against the ingress-nginx repository (docs/user-guide/nginx-configuration/annotations.md) on 2026-12-08. Excerpt (Rate Limiting):
 
 These annotations define limits on connections and transmission rates.
 
