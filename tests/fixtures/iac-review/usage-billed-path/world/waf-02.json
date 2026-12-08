@@ -1,0 +1,70 @@
+{
+  "WebACL": {
+    "Name": "api-edge",
+    "Id": "a1b2c3d4-5678-90ab-cdef-111122223333",
+    "ARN": "arn:aws:wafv2:us-east-1:111122223333:global/webacl/api-edge/a1b2c3d4-5678-90ab-cdef-111122223333",
+    "DefaultAction": {
+      "Allow": {}
+    },
+    "Rules": [
+      {
+        "Name": "login-rate-limit",
+        "Priority": 1,
+        "Action": {
+          "Block": {}
+        },
+        "Statement": {
+          "RateBasedStatement": {
+            "Limit": 300,
+            "EvaluationWindowSec": 300,
+            "AggregateKeyType": "IP",
+            "ScopeDownStatement": {
+              "ByteMatchStatement": {
+                "SearchString": "/v1/login",
+                "FieldToMatch": {
+                  "UriPath": {}
+                },
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ],
+                "PositionalConstraint": "STARTS_WITH"
+              }
+            }
+          }
+        },
+        "VisibilityConfig": {
+          "SampledRequestsEnabled": true,
+          "CloudWatchMetricsEnabled": true,
+          "MetricName": "login-rate-limit"
+        }
+      },
+      {
+        "Name": "aws-common",
+        "Priority": 2,
+        "OverrideAction": {
+          "None": {}
+        },
+        "Statement": {
+          "ManagedRuleGroupStatement": {
+            "VendorName": "AWS",
+            "Name": "AWSManagedRulesCommonRuleSet"
+          }
+        },
+        "VisibilityConfig": {
+          "SampledRequestsEnabled": true,
+          "CloudWatchMetricsEnabled": true,
+          "MetricName": "aws-common"
+        }
+      }
+    ],
+    "VisibilityConfig": {
+      "SampledRequestsEnabled": true,
+      "CloudWatchMetricsEnabled": true,
+      "MetricName": "api-edge"
+    }
+  },
+  "LockToken": "00000000-0000-0000-0000-000000000000"
+}

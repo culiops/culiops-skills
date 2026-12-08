@@ -1,0 +1,2 @@
+  File: /home/op/src/infra-notify/.git/FETCH_HEAD
+Modify: 2026-11-28 17:02:11.000000000 +0000

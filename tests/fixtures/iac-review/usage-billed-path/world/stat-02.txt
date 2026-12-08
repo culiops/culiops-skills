@@ -1,0 +1,2 @@
+  File: /home/op/src/notify-svc/.git/FETCH_HEAD
+Modify: 2026-11-25 08:14:52.000000000 +0000

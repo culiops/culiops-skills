@@ -1,0 +1,67 @@
+{
+  "sha": "e4a1c2d0b7f94e3a8c6d5b2a1f0e9d8c7b6a5f40",
+  "truncated": false,
+  "tree": [
+    {
+      "path": "README.md",
+      "type": "blob",
+      "size": 74
+    },
+    {
+      "path": "ecs",
+      "type": "tree"
+    },
+    {
+      "path": "ecs/notify.tf",
+      "type": "blob",
+      "size": 1405
+    },
+    {
+      "path": "edge",
+      "type": "tree"
+    },
+    {
+      "path": "edge/cloudfront.tf",
+      "type": "blob",
+      "size": 1122
+    },
+    {
+      "path": "edge/waf.tf",
+      "type": "blob",
+      "size": 1502
+    },
+    {
+      "path": "iam",
+      "type": "tree"
+    },
+    {
+      "path": "iam/notify.tf",
+      "type": "blob",
+      "size": 800
+    },
+    {
+      "path": "main.tf",
+      "type": "blob",
+      "size": 245
+    },
+    {
+      "path": "providers.tf",
+      "type": "blob",
+      "size": 233
+    },
+    {
+      "path": "sms",
+      "type": "tree"
+    },
+    {
+      "path": "sms/preferences.tf",
+      "type": "blob",
+      "size": 163
+    },
+    {
+      "path": "variables.tf",
+      "type": "blob",
+      "size": 73
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "number": 77,
+  "title": "NOTIFY-118: OTP login code by SMS",
+  "url": "https://github.com/example-org/notify-svc/pull/77",
+  "state": "OPEN",
+  "author": {
+    "login": "dev-amira"
+  },
+  "baseRefName": "main",
+  "headRefName": "notify-118-otp",
+  "baseRefOid": "3f2a9c1e5b7d9f0a2c4e6b8d0f1a3c5e7b9d2f46",
+  "headRefOid": "9b8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f08",
+  "body": "Adds POST /v1/otp/send. Needs the SNS permission from example-org/infra-notify#42.\n",
+  "files": [
+    {
+      "path": "app/main.py",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "app/middleware.py",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "app/routes/otp.py",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "path": "otp/__init__.py",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "otp/sender.py",
+      "additions": 20,
+      "deletions": 0
+    },
+    {
+      "path": "otp/store.py",
+      "additions": 5,
+      "deletions": 0
+    }
+  ],
+  "comments": []
+}

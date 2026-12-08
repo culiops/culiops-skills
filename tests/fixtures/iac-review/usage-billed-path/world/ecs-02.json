@@ -1,0 +1,23 @@
+{
+  "taskDefinition": {
+    "family": "notify-svc",
+    "revision": 41,
+    "taskRoleArn": "arn:aws:iam::111122223333:role/notify-svc-task",
+    "containerDefinitions": [
+      {
+        "name": "app",
+        "image": "111122223333.dkr.ecr.us-east-1.amazonaws.com/notify-svc:3f2a9c1",
+        "environment": [
+          {
+            "name": "LOG_LEVEL",
+            "value": "info"
+          },
+          {
+            "name": "JOBS_QUEUE_URL",
+            "value": "https://sqs.us-east-1.amazonaws.com/111122223333/notify-jobs"
+          }
+        ]
+      }
+    ]
+  }
+}

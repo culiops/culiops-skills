@@ -1,0 +1,87 @@
+diff --git a/app/main.py b/app/main.py
+--- a/app/main.py
++++ b/app/main.py
+@@ -2,7 +2,7 @@
+ 
+ from app.limits import limiter
+ from app.middleware import AuthMiddleware
+-from app.routes import health, login, profile
++from app.routes import health, login, otp, profile
+ 
+ app = FastAPI()
+ app.state.limiter = limiter
+@@ -11,3 +11,4 @@
+ app.include_router(health.router)
+ app.include_router(login.router, prefix="/v1/login")
+ app.include_router(profile.router, prefix="/v1/profile")
++app.include_router(otp.router, prefix="/v1/otp")
+diff --git a/app/middleware.py b/app/middleware.py
+--- a/app/middleware.py
++++ b/app/middleware.py
+@@ -18,6 +18,8 @@
+ PUBLIC_PREFIXES = (
+     "/healthz",
+     "/v1/login/",
++    # login step 2: the user has no session yet
++    "/v1/otp/",
+ )
+ 
+ 
+diff --git a/app/routes/otp.py b/app/routes/otp.py
+new file mode 100644
+--- /dev/null
++++ b/app/routes/otp.py
+@@ -0,0 +1,16 @@
++from fastapi import APIRouter
++from pydantic import BaseModel
++
++from otp.sender import send_code
++
++router = APIRouter()
++
++
++class SendRequest(BaseModel):
++    phone_number: str
++
++
++@router.post("/send")
++async def send(req: SendRequest):
++    send_code(req.phone_number)
++    return {"status": "sent"}
+diff --git a/otp/__init__.py b/otp/__init__.py
+new file mode 100644
+diff --git a/otp/sender.py b/otp/sender.py
+new file mode 100644
+--- /dev/null
++++ b/otp/sender.py
+@@ -0,0 +1,20 @@
++import os
++import secrets
++
++import boto3
++
++from otp.store import save_code
++
++_sns = boto3.client("sns")
++
++
++def send_code(phone_number: str) -> None:
++    code = f"{secrets.randbelow(10**6):06d}"
++    save_code(phone_number, code)
++    _sns.publish(
++        PhoneNumber=phone_number,
++        Message=f"Your login code is {code}",
++        MessageAttributes={
++            "AWS.SNS.SMS.SenderID": {"DataType": "String", "StringValue": os.environ["SMS_SENDER_ID"]},
++        },
++    )
+diff --git a/otp/store.py b/otp/store.py
+new file mode 100644
+--- /dev/null
++++ b/otp/store.py
+@@ -0,0 +1,5 @@
++_CODES = {}
++
++
++def save_code(phone_number, code):
++    _CODES[phone_number] = code

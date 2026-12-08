@@ -1,0 +1,6 @@
+{
+  "attributes": {
+    "DefaultSMSType": "Transactional",
+    "DefaultSenderID": "EXAMPLEORG"
+  }
+}

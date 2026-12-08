@@ -1,0 +1,13 @@
+{
+  "MetricAlarms": [
+    {
+      "AlarmName": "notify-svc-5xx",
+      "StateValue": "OK",
+      "Namespace": "AWS/ApplicationELB",
+      "MetricName": "HTTPCode_Target_5XX_Count",
+      "Threshold": 20.0,
+      "ComparisonOperator": "GreaterThanThreshold"
+    }
+  ],
+  "CompositeAlarms": []
+}

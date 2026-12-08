@@ -1,0 +1,40 @@
+{
+  "number": 42,
+  "title": "NOTIFY-118: allow notify-svc to send OTP SMS",
+  "url": "https://github.com/example-org/infra-notify/pull/42",
+  "state": "OPEN",
+  "author": {
+    "login": "dev-amira"
+  },
+  "baseRefName": "main",
+  "headRefName": "notify-118-otp-sms",
+  "baseRefOid": "e4a1c2d0b7f94e3a8c6d5b2a1f0e9d8c7b6a5f40",
+  "headRefOid": "7c9e2b1a4d3f5e6c8b9a0d1e2f3a4b5c6d7e8f90",
+  "body": "Grants the notify-svc task role permission to publish SMS through SNS and sets the sender ID.\n\nTicket: NOTIFY-118. App side: example-org/notify-svc#77.\n",
+  "files": [
+    {
+      "path": "ecs/notify.tf",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "iam/notify.tf",
+      "additions": 14,
+      "deletions": 0
+    }
+  ],
+  "comments": [
+    {
+      "author": {
+        "login": "github-actions"
+      },
+      "createdAt": "2026-11-30T16:12:40Z",
+      "body": "### Terraform plan: prod (`7c9e2b1`)\n\nWorkflow `terraform-plan` run 8812. Exit code 2 (changes present).\n\n```\nTerraform will perform the following actions:\n\n  # module.ecs.aws_ecs_service.notify will be updated in-place\n  ~ resource \"aws_ecs_service\" \"notify\" {\n        id              = \"arn:aws:ecs:us-east-1:111122223333:service/prod/notify-svc\"\n        name            = \"notify-svc\"\n      ~ task_definition = \"arn:aws:ecs:us-east-1:111122223333:task-definition/notify-svc:41\" -> (known after apply)\n        # (14 unchanged attributes hidden)\n    }\n\n  # module.ecs.aws_ecs_task_definition.notify must be replaced\n-/+ resource \"aws_ecs_task_definition\" \"notify\" {\n      ~ arn                   = \"arn:aws:ecs:us-east-1:111122223333:task-definition/notify-svc:41\" -> (known after apply)\n      ~ container_definitions = jsonencode(\n          ~ [\n              ~ {\n                  ~ environment = [\n                        # (2 unchanged elements hidden)\n                      + {\n                          + name  = \"SMS_SENDER_ID\"\n                          + value = \"EXAMPLEORG\"\n                        },\n                    ]\n                    # (4 unchanged attributes hidden)\n                },\n            ]\n        ) # forces replacement\n      ~ revision              = 41 -> (known after apply)\n        # (8 unchanged attributes hidden)\n    }\n\n  # module.iam.aws_iam_role_policy.notify_sns_publish will be created\n  + resource \"aws_iam_role_policy\" \"notify_sns_publish\" {\n      + id     = (known after apply)\n      + name   = \"notify-sns-publish\"\n      + policy = jsonencode(\n            {\n              + Statement = [\n                  + {\n                      + Action   = \"sns:Publish\"\n                      + Effect   = \"Allow\"\n                      + Resource = \"*\"\n                    },\n                ]\n              + Version   = \"2012-10-17\"\n            }\n        )\n      + role   = \"notify-svc-task\"\n    }\n\nPlan: 2 to add, 1 to change, 1 to destroy.\n```\n"
+    }
+  ],
+  "reviewRequests": [
+    {
+      "login": "op-reviewer"
+    }
+  ]
+}
