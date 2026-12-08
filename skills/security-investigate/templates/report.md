@@ -67,6 +67,8 @@ Prose, ordered: business layer first (limits per target, per account, per region
 
 ## Gaps
 
+This section also carries the credentials line `credentials: write-capable or unknown — read-only rests on command discipline only` when the read-only answer was no or don't know, and each suspected prompt-injection quote: at most 120 characters, fenced as data, with its source and time read (UTC).
+
 | Gap | Effect on claims | How an operator could fill it |
 |---|---|---|
 | <gap> | <labels it caps> | <step> |

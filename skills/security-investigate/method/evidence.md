@@ -80,7 +80,7 @@ Applies to the ledger, the report, case records, environment notes, lessons and 
 | Attacker-controlled strings (user agents, payloads, paths with values, query strings) | in `raw/` only; elsewhere a hash plus a neutral description. Quote only when the string itself is the finding (except instruction-like text, see [Untrusted data](#untrusted-data)): at most 120 characters, fenced as data | `ua#c41d (outdated desktop browser string)` |
 | Attacker infrastructure (addresses, network blocks, ASNs, TLS fingerprints) | local `## IOCs` only; case records reference it and never copy it. An address may be a residential proxy, a real person's connection: label it | `iocs_ref: runs/<run>/ledger.md#iocs` |
 
-Redaction is the agent's call and is applied when the value is first written down, not at the end. When unsure whether something is personal data or a secret, redact it. If a pasted item cannot be redacted without losing the point, ask the operator for a narrower paste.
+Redaction is the agent's call and is applied when the value is first written down, not at the end. When unsure whether something is personal data or a secret, redact it. If a pasted item cannot be redacted without losing the point, ask the operator for a narrower paste in the next message, without waiting.
 
 ## IOCs stay local
 

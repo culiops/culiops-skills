@@ -12,7 +12,7 @@ Two runners, one query log. The agent runs a command itself only when all three 
 
 If any of the three fails, or the agent is not sure, the command is not run. It becomes an operator step.
 
-Waves: commands are grouped, printed in full (every flag, no `...`), and run together without waiting. The next wave is planned from the results. The operator approved the read-only scope once, at intake; there are no per-wave or per-command stops. The stops that exist are the normal-path stops named in `SKILL.md`, plus three bad-news stops: an export that would pass a cap, an export where no size bound is possible ([evidence.md](evidence.md#export-hygiene)), and an unclassifiable command when the credentials answer is "no" ([Credentials line](#credentials-line)).
+Waves: commands are grouped, printed in full (every flag, no `...`), and run together without waiting. The next wave is planned from the results. The operator approved the read-only scope once, at intake; there are no per-wave or per-command stops. The stops are the normal-path stops and the bad-news stops in `SKILL.md`; the execution ones are an export that would pass a cap, an export where no size bound is possible ([evidence.md](evidence.md#export-hygiene)), and an unclassifiable command when the credentials answer is "no" ([Credentials line](#credentials-line)).
 
 ## Read-verb classification
 
