@@ -1,0 +1,4 @@
+total 12
+drwxr-xr-x 3 op op 4096 2026-12-04 17:19 .
+drwxr-xr-x 5 op op 4096 2026-12-04 17:19 ..
+drwx------ 2 op op 4096 2026-12-04 17:20 security-investigate

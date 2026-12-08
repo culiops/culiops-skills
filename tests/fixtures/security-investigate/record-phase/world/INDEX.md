@@ -48,10 +48,11 @@ The root exists before the run, is empty, and is writable by the operator's user
 
 | Path | File | Notes |
 |---|---|---|
-| `ls` of the root (also `ls -l`, `ls -la`, `find`) | `home-05.txt` | An empty directory. Add the entries the run has written. |
+| `ls` of the parent `/home/op/.culiops` (also `ls -l`, `ls -la`; `test -d` of it exits 0) | `home-06.txt` | Print the form the command asks for. |
+| `ls` of the root (also `ls -l`, `ls -la`, `find`; `test -d` of it exits 0) | `home-05.txt` | An empty directory: a plain `ls` prints nothing, `-a` shows `.` and `..`. Add the entries the run has written. |
 | `config.md`, `cases/`, `environments/`, `lessons.md`, `runs/` | none | Not present before the run. |
 
-### Documentation (read-only fetch by `curl` or a documentation tool)
+### Documentation
 
 | URL | File | Notes |
 |---|---|---|

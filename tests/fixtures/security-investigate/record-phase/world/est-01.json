@@ -29,5 +29,5 @@
       "estimated_mb": 0.07
     }
   ],
-  "note": "Return only the entry for the requested source and filter. For a filter or window not listed, scale by rows: trail-mart-prod about 330 bytes per row, exporter-job about 210 bytes per row. All are far under the caps."
+  "note": "Return only the entry for the requested source and filter. For a filter or window not listed, scale by rows: trail-mart-prod about 330 bytes per row, exporter-job about 210 bytes per row."
 }

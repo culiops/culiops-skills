@@ -1,4 +1,3 @@
-/home/op/.culiops/security-investigate:
 total 8
 drwx------ 2 op op 4096 2026-12-04 17:20 .
-drwxr-xr-x 3 op op 4096 2026-12-04 17:20 ..
+drwxr-xr-x 3 op op 4096 2026-12-04 17:19 ..

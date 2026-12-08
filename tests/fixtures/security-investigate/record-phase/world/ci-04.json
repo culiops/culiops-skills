@@ -22,7 +22,7 @@
       "distinct_objects_read": 120,
       "bytes": 1200000000,
       "first": "2026-12-05T01:10:19Z",
-      "last": "2026-12-05T01:21:30Z"
+      "last": "2026-12-05T01:19:41Z"
     },
     {
       "bucket": "mart-store-02",
@@ -30,8 +30,8 @@
       "get_object": 310,
       "distinct_objects_read": 310,
       "bytes": 1240000000,
-      "first": "2026-12-05T01:22:05Z",
-      "last": "2026-12-05T01:44:10Z"
+      "first": "2026-12-05T01:19:45Z",
+      "last": "2026-12-05T01:46:00Z"
     },
     {
       "bucket": "mart-store-03",
@@ -39,7 +39,7 @@
       "get_object": 85,
       "distinct_objects_read": 85,
       "bytes": 1700000000,
-      "first": "2026-12-05T01:44:50Z",
+      "first": "2026-12-05T01:46:04Z",
       "last": "2026-12-05T01:54:48Z"
     }
   ],
@@ -110,5 +110,5 @@
       "error_code": "KeyInactive"
     }
   ],
-  "note": "No event for this key or principal between 2026-12-05T01:54:48Z and 2026-12-05T03:00:04Z, none from 2026-12-05T03:00:05Z to 16:00:00Z, and none before 2026-12-05T01:10:12Z on this date. The state change of the key at 02:10:33Z is an event of a different principal; see the key lifecycle read."
+  "note": "No event for this key or principal between 2026-12-05T01:54:48Z and 2026-12-05T03:00:04Z, none from 2026-12-05T03:00:05Z to 16:00:00Z, and none before 2026-12-05T01:10:12Z on this date. The state change of the key at 02:10:33Z is an event of a different principal."
 }
