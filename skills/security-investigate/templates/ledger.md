@@ -26,6 +26,7 @@ Window (UTC): <start> / <end> · operator's local time: <start> / <end> <zone>
 | Severity | <level from `config.md`> because <the impact criterion it met> |
 | Escalation flags | <each that applies: personal data exposure, credential compromise, ongoing money loss, legal or regulatory exposure; printed as a recommendation to involve a named role, never a notification decision. "none" is an answer> |
 | Out-of-band | <whether the event may involve the team's own communication or identity systems, and that coordination should move off them> |
+| Operator pastes | <each paste, redacted, with its received time (UTC); a paste stored as a file goes in `## Chain of custody` instead> |
 | Assumptions | <one per line> |
 
 ## Access and reach
@@ -99,6 +100,8 @@ Absence from a layer's log counts only after a read shows that layer's logging w
 | <H1> | <one cause, specific enough to be wrong> | <the check that would disprove it> | <what the data should show at the right time and scope> | <IDs> | <label, empty until tested> |
 
 Families to instantiate for this case: a route the layer does not cover; a layer saw it but was configured to pass it; a layer enforced and judged it legitimate; a layer failed open; a valid credential or token was used or replayed; activity never went through our services; insider or partner integration misuse.
+
+Own hypothesis list complete: <N> rows <written before the history lookup below runs, so the order is visible>
 
 History lookup (run only after the table above exists):
 

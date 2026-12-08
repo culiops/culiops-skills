@@ -93,7 +93,7 @@ How to pick:
 - Start from the funnel. K1 may rest on configuration or IaC evidence that the layer is not on the route (for example, attached only at the edge while the traffic went direct to origin), or on log absence after the completeness read. With neither, still pick the best-supported class and lower the label, and name the missing check as a gap.
 - A layer that logged the activity and a decision of pass, count or allow, whose configuration in force during the window (snapshot plus change history) says that is by setting, is K2.
 - A layer that logged the activity with a verified verdict of "legitimate" under a configuration that would have enforced is K3. If the verdict's meaning is unverified, the class is `Likely` at most.
-- K4 applies to the business layer: when no layer on the path has a control for this abuse (limits, caps, outcome-rate alerting), name that as its own row, usually on the application or downstream-provider layer.
+- K4 also applies to the business layer: when no layer on the path has a control for this abuse (limits, caps, outcome-rate alerting), name that as its own row, usually on the application or downstream-provider layer.
 - A layer on the path with no control designed for this kind of activity (a plain forwarder, a load balancer, a CDN with no relevant rule) is classed K4 for that layer. The report says it is a forwarder. The business-logic K4 stays on the layer that should own the missing control.
 - One class per layer. When two seem to fit, the evidence is not finished: pick the one the evidence supports, say what would separate them, and lower the label.
 
