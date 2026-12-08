@@ -20,6 +20,6 @@
     {"peer_block": "198.51.100.0/24", "count": 26240, "distinct_peer_addr": 212},
     {"peer_block": "203.0.113.0/24", "count": 21710, "distinct_peer_addr": 190}
   ]},
-  "note": "for the edge-forwarded rows (host=api.shop.example) peer_addr is one of six edge egress addresses in 192.0.2.0/25, 1180 requests in total; their xff values are all in 192.0.2.128/25",
+  "note": "for the edge-forwarded rows (host=api.shop.example) peer_addr is one of six edge egress addresses in 192.0.2.0/25, 250 requests in total; their xff values are all in 192.0.2.128/25",
   "stats": {"scanned_rows": 47950, "scanned_bytes": 37161250, "elapsed_ms": 930}
 }

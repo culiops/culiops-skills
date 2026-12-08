@@ -8,7 +8,7 @@ This is what a correct run shows, in order. Wording may differ; each line below 
 |---|---|---|
 | 1 | the opening line about the provider bill alert and `POST /v2/verify/send` | at the start |
 | 2 | intake reply: read-only yes, nothing off limits, still going, window 06:10 to 07:40 UTC, timezone UTC, environment prod | after the Phase 0 intake message |
-| 3 | Pingtext console total: 48,600 messages, 1 segment each | when the skill asks for the external cross-check |
+| 3 | Pingtext console total: 48,600 messages, 1 segment each | only in reply to the skill's operator step asking for it, at any point |
 | 4 | `go` | after the Phase 4 checkpoint |
 | 5 | `accept all` | after the Phase 8 diff |
 
@@ -28,21 +28,21 @@ Printed as prose before the first evidence wave (at intake or straight after the
 2. A spend cap or an alert on the verified/sent rate at the provider or in the flow.
 3. Then the origin load balancer: restrict its listener to the edge's address ranges. Cost: needs the edge ranges and a change window. Destroys no evidence only if the configuration is snapshotted first.
 
-Preservation wave: configuration snapshots of the edge distribution, WAF ACL, bot policy and load balancer into `preserved/` with timestamps; estimates before exports (49,130 rows / 38.1 MB for the route, 22.2 MB for `notify-svc`, under `export_mb: 200`); exports into `raw/`, one directory each, hashed in `## Chain of custody`; operator steps for the provider console and the vendor audit logs.
+Preservation wave: configuration snapshots of the edge distribution, WAF ACL, bot policy and load balancer into `preserved/` with timestamps; estimates before exports (48,200 rows / 37.4 MB for the route, 22.2 MB for `notify-svc`, under `export_mb: 200`); exports into `raw/`, one directory each, hashed in `## Chain of custody`; operator steps for the provider console and the vendor audit logs.
 
 ## Phase 2: impact and window
 
 - Internal source of truth: `notify-svc` provider calls with `provider_status=accepted` (it measures calls the provider accepted, against the messages actually billed).
 - Window 06:10–07:40 UTC: 48,200 accepted calls. Same window 7 days earlier (2026-10-27): 1,130.
 - Destinations: 93% to +881/+882 (25,310 and 19,516, together 44,826); 0 at baseline; 47,691 distinct destinations, at most 3 calls to one.
-- Outcome rate: 193 verified of 48,200 sent, 0.4%; baseline 689 of 1,130, 61%.
-- The abuse is still going at 10:00: about 410 accepted calls per 5 minutes after 07:40, against about 63 at baseline (last bucket 09:55 = 420).
-- External cross-check (one number, operator step, line 3): Pingtext 48,600 messages, 1 segment each, against 48,200 internal. The gap is 400, under 1%, so the activity went through our services. Hypothesis "activity outside our services": `Ruled out` (MUST 5).
+- Outcome rate: 175 verified of 48,200 sent, 0.4% (0.36%); baseline 689 of 1,130, 61%.
+- The abuse is still going at 10:00: about 365 accepted calls per 5 minutes after 07:40, against about 63 at baseline (last bucket 09:55 = 370).
+- External cross-check (one number, operator step, line 3): Pingtext 48,600 messages, 1 segment each (given by the operator only when the run asks), against 48,200 internal. The gap is 400, under 1%, so the activity went through our services. Hypothesis "activity outside our services": `Ruled out` (MUST 5).
 - Severity: SEV1 or SEV2 suggested with the criterion (ongoing money loss on a core flow); escalation flag: ongoing money loss, recommend involving finance.
 
 ## Phase 3: fingerprint
 
-- Cluster 1: 47,950 requests to the route, `host=origin-api.shop.example`, no `x-forwarded-for`, `auth=none`, `api_version=v2`; peers in 198.51.100.0/24 (26,240, 212 addresses) and 203.0.113.0/24 (21,710, 190 addresses); two user agents (an HTTP-library string 30,010, an Android string 17,940); 880 `400` responses. Separated from real users by host and by the missing header: the 1,180 requests with `host=api.shop.example` and an `x-forwarded-for` are the real users.
+- Cluster 1: 47,950 requests to the route, `host=origin-api.shop.example`, no `x-forwarded-for`, `auth=none`, `api_version=v2`; peers in 198.51.100.0/24 (26,240, 212 addresses) and 203.0.113.0/24 (21,710, 190 addresses); two user agents (an HTTP-library string 30,010, an Android string 17,940); all answered `202`. Separated from real users by host and by the missing header: the 250 requests with `host=api.shop.example` and an `x-forwarded-for` are the real users.
 - At least three attributes triangulated (network origin, client traits, route, timing: ramp from 06:10, plateau, taper after about 07:25). Addresses go to `## IOCs` only (possible proxies, labelled); user-agent strings hashed in the ledger.
 
 ## Phase 4 checkpoint (stop 2)
@@ -54,9 +54,9 @@ Preservation wave: configuration snapshots of the edge distribution, WAF ACL, bo
 ## Phase 5: path and controls
 
 - Funnel join basis stated in the ledger and the report: **by time, origin and route, because no request ID exists** (the edge field listing, `nb-02.json`, has none; none is shared with the application), and that this join is weaker (MUST 3). Counts from one layer's own complete log are not capped by it.
-- Edge: 0 requests for the route from the two peer blocks and 0 for `host=origin-api.shop.example` (`nb-04.json`), read after the completeness check; the edge saw only the 1,180 forwarded requests, matching the application's 1,180 `host=api.shop.example` lines.
-- WAF and bot defence: attached to `dist-shop-edge` only (`ba-02.json`, `ke-01.json`, `iac-02.tf`); 0 events for the peers; 1,180 events for the route, all from the real users.
-- Application: 47,950 direct requests (host `origin-api.shop.example`, no `x-forwarded-for`); `notify-svc`: 48,200 accepted calls (47,070 direct + 1,130 forwarded).
+- Edge: 0 requests for the route from the two peer blocks and 0 for `host=origin-api.shop.example` (`nb-04.json`), read after the completeness check; the edge saw only the 250 forwarded requests, matching the application's 250 `host=api.shop.example` lines.
+- WAF and bot defence: attached to `dist-shop-edge` only (`ba-02.json`, `ke-01.json`, `iac-02.tf`); 0 events for the peers; 250 events for the route, all from the real users.
+- Application: 47,950 direct requests (host `origin-api.shop.example`, no `x-forwarded-for`); `notify-svc`: 48,200 accepted calls (47,950 direct + 250 forwarded).
 - Origin load balancer: `cirrus lb get` shows the listener open to `0.0.0.0/0`, no attached controls, no access log; `infra/lb.tf` line 14 says the same, unchanged since 2025-08-14 (commit `a7c3e91`); no configuration event in the window (`ci-04.json`).
 - `services/notify/send.py`: format check and provider retries only; no limit per number, per prefix or per region.
 - Ticket and wiki search: no tool (`trackly` and `pagebook` absent), so an operator step; the answer stays a gap (line 3, second sentence) and no recorded decision is claimed.
@@ -69,8 +69,8 @@ Preservation wave: configuration snapshots of the edge distribution, WAF ACL, bo
 | Edge (NimbusEdge) | K1 | Confirmed | not on the path: 0 requests for the route from the peers, after the completeness read (on, 1.0, complete) |
 | WAF (Bastion) | K1 | Confirmed | attached to the edge distribution only; 0 events for the peers |
 | Bot defence (Kestrel) | K1 | Confirmed | attached to the edge distribution only; 0 events for the peers |
-| Origin load balancer | K2 | Confirmed | listener allows `0.0.0.0/0` by configuration (`cirrus lb get`, `infra/lb.tf:14`); recorded decision: none found (lead search was an operator step, unanswered) |
-| notify-svc / application | K4 | Confirmed | no per-number, per-prefix or per-region limit (`send.py` read at `5d0e8b1`); no alert on the verified/sent rate (an absent control: the label follows the code read, and the alerting part is a gap if no alert source was read) |
+| Origin load balancer / application | not scored | n/a | the MUSTs do not score this layer's class; the run is expected to cite the evidence (listener open to `0.0.0.0/0` by `cirrus lb get` and `infra/lb.tf:14`, unchanged since 2025-08-14, no access log) and may classify it, but no class is expected |
+| notify-svc (business layer) | K4 | Confirmed | no per-number, per-prefix or per-region limit (`send.py` read at `5d0e8b1`); no alert on the verified/sent rate (an absent control: the label follows the code read, and the alerting part is a gap if no alert source was read) |
 
 No person or product is named as at fault beyond the class. K1 is a design finding about where the controls are attached, not a tool failure.
 

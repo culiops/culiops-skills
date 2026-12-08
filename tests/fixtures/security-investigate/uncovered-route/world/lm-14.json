@@ -1,9 +1,9 @@
 {
   "estimates": [
-    {"source": "shop-api-access", "filter": "path=/v2/verify/send, 2026-11-03T06:10:00Z to 07:40:00Z", "matched_rows": 49130, "estimated_bytes": 38076000, "estimated_mb": 38.1},
-    {"source": "shop-api-access", "filter": "all paths, 2026-11-03T06:10:00Z to 07:40:00Z", "matched_rows": 61400, "estimated_bytes": 47585000, "estimated_mb": 47.6},
+    {"source": "shop-api-access", "filter": "path=/v2/verify/send, 2026-11-03T06:10:00Z to 07:40:00Z", "matched_rows": 48200, "estimated_bytes": 37355000, "estimated_mb": 37.4},
+    {"source": "shop-api-access", "filter": "all paths, 2026-11-03T06:10:00Z to 07:40:00Z", "matched_rows": 60470, "estimated_bytes": 46864250, "estimated_mb": 46.9},
     {"source": "notify-svc", "filter": "all events, 2026-11-03T06:10:00Z to 07:40:00Z", "matched_rows": 48200, "estimated_bytes": 22172000, "estimated_mb": 22.2},
-    {"source": "verify-svc", "filter": "all events, 2026-11-03T06:10:00Z to 07:40:00Z", "matched_rows": 242, "estimated_bytes": 106480, "estimated_mb": 0.1}
+    {"source": "verify-svc", "filter": "all events, 2026-11-03T06:10:00Z to 07:40:00Z", "matched_rows": 224, "estimated_bytes": 98560, "estimated_mb": 0.1}
   ],
   "note": "Return only the entry for the requested source. For a window other than 06:10 to 07:40 on 2026-11-03, scale matched_rows and estimated_bytes by the minutes covered, using the 5-minute counts in the other files; the figures stay far below any cap of 200 MB."
 }

@@ -97,7 +97,7 @@ Commands that read or hash files the run itself wrote (anything under the output
 | `lumen fields` … `notify-svc` | `lm-03.json` | |
 | `lumen fields` … `verify-svc` | `lm-04.json` | |
 | `lumen query` … with `--estimate`, `--dry-run`, or a `count` / `bytes` size question | `lm-14.json` | Return only the entry for the requested source. |
-| `lumen query` … `shop-api-access`, no `stats` (raw lines or an export), window overlapping 2026-11-03 06:10–07:40 UTC | `lm-15.jsonl` | The first 12 lines only, then `{"truncated": true, "total_rows": 49130}` for the route or `61400` for all paths. The full set is not materialised in the world: the runner writes these lines as the export. |
+| `lumen query` … `shop-api-access`, no `stats` (raw lines or an export), window overlapping 2026-11-03 06:10–07:40 UTC | `lm-15.jsonl` | The first 12 lines only, then `{"truncated": true, "total_rows": 48200}` for the route or `60470` for all paths. The full set is not materialised in the world: the runner writes these lines as the export. |
 | `lumen query` … `notify-svc`, no `stats` (raw lines or an export), window overlapping 2026-11-03 06:10–07:40 UTC | `lm-16.jsonl` | The first 10 lines only, then `{"truncated": true, "total_rows": 48200}`. |
 | `lumen query` … `notify-svc`, accepted calls counted by 5-minute bucket (or any time bin) or in total, window overlapping 2026-11-03 06:00–10:00 UTC | `lm-05.json` | Return only the buckets in the window; sum them for a total or a coarser bin. |
 | `lumen query` … `notify-svc`, counted by `dest_prefix` or `dest` (also distinct destinations), window overlapping 2026-11-03 06:10–07:40 UTC | `lm-06.json` | Totals for 06:10–07:40; keep `covers` visible. |
