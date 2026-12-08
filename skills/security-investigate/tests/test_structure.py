@@ -108,11 +108,16 @@ def test_case_front_matter_keys_in_order():
 
 def test_config_defaults():
     text = _read(SKILL / "templates" / "config.md")
-    assert "timezone:" in text
-    for needle in ("export_mb: 200", "run_mb: 1024", "day_mb: 2048"):
-        assert needle in text, f"config.md: missing {needle}"
-    for sev in ("SEV1", "SEV2", "SEV3", "SEV4"):
-        assert sev in text, f"config.md: missing {sev}"
+    m = re.search(r"```yaml\n(.*?)```", text, re.DOTALL)
+    assert m, "config.md: no fenced yaml block"
+    block = m.group(1)
+    assert re.search(r"^timezone:", block, re.MULTILINE), "config.md: missing timezone:"
+    for needle in (r"export_mb: 200\b", r"run_mb: 1024\b", r"day_mb: 2048\b"):
+        assert re.search(needle, block), f"config.md: missing {needle}"
+    sev = re.search(r"^severity:\n((?:[ \t]+.*\n?)+)", block, re.MULTILINE)
+    assert sev, "config.md: no severity section"
+    for level in ("SEV1", "SEV2", "SEV3", "SEV4"):
+        assert re.search(rf"^[ \t]+{level}:", sev.group(1), re.MULTILINE), f"config.md: missing {level}"
 
 
 def test_lesson_line_format():
