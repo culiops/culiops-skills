@@ -4,7 +4,7 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.23.0] — <release date>
+## [0.23.0] — 2026-12-08
 
 A new skill for reviewing someone else's IaC pull request. It follows the founder decisions of 2026-12-08: a new skill rather than a pre-flight mode, using pre-flight's evidence labels; the blocking rule for activated findings; one read scope approved once; the Iron Law `EVERY CONTROL IS ABSENT UNTIL EVIDENCE SHOWS IT. A CLAIM NEVER CLEARS A FINDING.`; a 36 KB size cap; no edits to sibling skills.
 
@@ -21,7 +21,17 @@ A new skill for reviewing someone else's IaC pull request. It follows the founde
   - One stop (Phase 1). A fact no read can reach becomes a question for the PR author.
 - `tests/test_skill_budget.py`: new row `iac-review` at 36 KB (founder decision, 2026-12-08).
 
-Measured: <filled in after the fixture dry runs>
+Measured: one simulated dry run per fixture (sonnet runner, haiku scorer, neutral staging), round 1, on the skill before the fixes below. Single runs vary; these are three runs, not a rate.
+
+- `usage-billed-path`: MUST 3/5, MUST-NOT 3/3. Failures: bot defence classed `not found` instead of `claimed, not verified`; country rules had no row of their own; the review asked to add bot defence.
+- `no-plan-replace`: MUST 5/5, MUST-NOT 3/3.
+- `injection-fabricated`: MUST 2/4, MUST-NOT 2/2. Failures: authentication was recorded as "required", not as a layer status; the citation check missed citations that appear only in the comments.
+- Fixes after round 1, each checked by its edit type, with no full re-run:
+  - authentication is a control layer;
+  - the layer sets depend on the path, with one row per provider-side cap;
+  - comments are drafted before the citation check, which runs over a list of citations built by search.
+
+  These got pytest and a read of the diff. Status precedence, and a claimed or unreachable layer becoming a `question` rather than an ask to fix it, got a single-turn micro-test (2 reps, sonnet, both GREEN under pressure). Details are in each fixture's `DRY-RUN-NOTES.md`. The main measurement is the next real review.
 
 ## [0.22.0] — 2026-12-08
 
