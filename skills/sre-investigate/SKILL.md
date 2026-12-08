@@ -341,6 +341,7 @@ After the report, never before:
 
 | Red Flag | What to Do |
 |---|---|
+| The user asks for a fix, a command or a config value to change the system | STOP → no command or patch (Constraint 12). Say once that changing it is `iac-change-execution`'s job, and hand over the report path, the cause with its label and the fix in prose |
 | A cause, a TL;DR or a chain step with no label, or with "high confidence" in place of one | STOP → assign one of the four labels per claim; cap the cause at its weakest link and name that link |
 | A `Confirmed` cause missing the change, mechanism or timing citation | STOP → cite all three legs, or downgrade to `Likely` |
 | A third-party or downstream cause labelled above `Likely` with no confirmation from that side, or a confirmation path that names only an owner | STOP → `Likely`; list the status page, the support or contact route and the owning team under "To confirm" |
@@ -398,5 +399,5 @@ In chat:
 ## Integration with Other Skills
 
 - **`service-discovery`.** When its catalog for the service exists (`.culiops/service-discovery/<service>[-<instance>].md`, or `$CULIOPS_HOME/<workspace>/service-discovery/` when `CULIOPS_HOME` is set), read it during the profile build and Phase 3 for the dependency map: upstreams, downstreams, shared stores, third parties. It describes the service as it was when written, so it is a lead; prefer live data where the two disagree, and say so. Without it, the profile's Dependencies table and the IaC are the map; the `Next:` line suggests running `service-discovery` after the incident.
-- **`iac-change-execution`.** The run never implements a fix. Follow-ups that need an infrastructure or config change are handed to `iac-change-execution` in a new session, with the report path as its context.
+- **`iac-change-execution`.** The run never implements a fix. Follow-ups that need an infrastructure or config change are handed to `iac-change-execution`, with the report path as its context: in a new session, or in this one once the user asks to change the system and this run has ended.
 - **`pre-flight`.** Any fix, rollback or mitigation in the follow-ups should be assessed with `pre-flight` before it is applied; its incident-context path takes this run's report as the evidence for the active incident.
