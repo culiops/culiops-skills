@@ -71,7 +71,7 @@ Every query, in the order it ran. Workers read this table before they query and 
 | Affected targets | <accounts, resources, destinations, flows; hashes for real users> |
 | Business outcome rate | <outcome completed versus requested, incident versus baseline; "none exists" is an answer> |
 | Baseline | <the same window 7 days earlier> · <query IDs> |
-| External cross-check | <the one number from outside, with its source and provenance tag, and the internal-versus-external gap> |
+| External cross-check | <the one number from outside, with its source and provenance tag, and the internal-versus-external gap; `n/a` when no external party bills or counts the effect> |
 | Label | <Confirmed, Likely or Assumed> |
 
 ## Clusters

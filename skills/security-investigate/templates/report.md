@@ -25,7 +25,7 @@ How to fill it in:
 
 ## Impact
 
-<Counts over time against the 7-day baseline, affected targets (hashes for real users), the business outcome rate, and the one external cross-check number with the internal-versus-external gap. Say what the internal source measures versus what is wanted.>
+<Counts over time against the 7-day baseline, affected targets (hashes for real users), the business outcome rate, and the one external cross-check number with the internal-versus-external gap (`n/a` when no external party bills or counts the effect). Say what the internal source measures versus what is wanted.>
 
 ## Clusters
 
