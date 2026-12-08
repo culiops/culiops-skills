@@ -4,6 +4,25 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.23.0] — <release date>
+
+A new skill for reviewing someone else's IaC pull request. It follows the founder decisions of 2026-12-08: a new skill rather than a pre-flight mode, using pre-flight's evidence labels; the blocking rule for activated findings; one read scope approved once; the Iron Law `EVERY CONTROL IS ABSENT UNTIL EVIDENCE SHOWS IT. A CLAIM NEVER CLEARS A FINDING.`; a 36 KB size cap; no edits to sibling skills.
+
+### Added
+
+- **iac-review** (new skill). Read-only, drafts only: it never posts, approves or merges.
+  - Context is gathered with trust classes. The diff, a plan, IaC and app code at a ref, live reads and official docs are evidence. Tickets, wiki pages, the PR description, operator statements and AI-generated text are claims: they can raise a question, never clear a finding.
+  - Every claim of intent is checked against the diff: `matches diff`, `not in diff`, `diff does more` or `unverifiable`.
+  - It works without a plan: current state from read-only live reads, desired state from the diff, and a replace only on `docs:` evidence. It never runs `terraform plan`.
+  - Sensitive changes (usage-billed, network exposure, access control, edge and WAF, data stores, secrets and encryption) are traced up to their public entry point, at the deployed ref and at the PR head or companion app PR. Every control on the path gets a status on evidence, and usage-billed resources get a worst-case spend estimate.
+  - Findings are split into introduced, activated and pre-existing. An activated gap blocks only when a cap is within IaC reach and the PR adds none; the ask is that cap.
+  - At most 3 better-way suggestions, each with `code:` or `docs:` evidence and a trade-off.
+  - Fresh eyes (`opus`) and a citation check run before output. The output is a local review record and paste-ready summary and line comments for GitHub or GitLab.
+  - One stop (Phase 1). A fact no read can reach becomes a question for the PR author.
+- `tests/test_skill_budget.py`: new row `iac-review` at 36 KB (founder decision, 2026-12-08).
+
+Measured: <filled in after the fixture dry runs>
+
 ## [0.22.0] — 2026-12-08
 
 Fixes from a review of 14 real v0.20.0 sessions, where about 28% of operator follow-ups were reminders or corrections. That figure comes from the review and was not re-measured here. Only the P0 items are in this release. Each was checked against the v0.21.0 text before it was edited. Items already covered, superseded, or in conflict with an Iron Law, a hard block or staging-first were not changed. The abuse, bot and fraud triggers proposed for sre-investigate are not added: security-investigate (0.21.0) already owns them.
