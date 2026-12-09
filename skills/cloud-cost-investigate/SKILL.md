@@ -210,7 +210,7 @@ digraph cost_investigate {
    - Waste: current resource state + last 30d utilization metrics for resize candidates (Principle 3); delete / decommission candidates require a 60–180d confirmation window, fetched at the Step 3 drill-down.
    - Attribution: previous complete billing month.
    Operator can override at GATE 1a.
-6. **Look up catalog.** Check `.culiops/service-discovery/<service>.md`. Required for attribution mode unless the operator confirms a tag convention (the tag key is the team's own — list the active keys with `ce list-cost-allocation-tags --status Active`; Kubernetes: the label key the catalog names). The key comes from the catalog or the first message; otherwise the GATE 1a message asks for it (attribution: the service's key; waste: the key for the untagged-spend query). In attribution mode without a catalog, the active-keys call is part of the scoping probe, and GATE 2 shows the keys beside the plan so a wrong key is caught before the batch runs. A key must be activated as a cost-allocation tag to appear in CE, activation takes up to 48 h (`docs: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html`), and earlier periods cannot be assumed to carry it (a backfill API exists). Check the key's `LastUpdatedDate`: a tag-filtered figure, or a trend, that spans activation is `UNVERIFIED`. Optional for the other modes.
+6. **Look up catalog.** Check `.culiops/service-discovery/<service>[-<instance>].md`. Required for attribution mode unless the operator confirms a tag convention (the tag key is the team's own — list the active keys with `ce list-cost-allocation-tags --status Active`; Kubernetes: the label key the catalog names). The key comes from the catalog or the first message; otherwise the GATE 1a message asks for it (attribution: the service's key; waste: the key for the untagged-spend query). In attribution mode without a catalog, the active-keys call is part of the scoping probe, and GATE 2 shows the keys beside the plan so a wrong key is caught before the batch runs. A key must be activated as a cost-allocation tag to appear in CE, activation takes up to 48 h (`docs: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html`), and earlier periods cannot be assumed to carry it (a backfill API exists). Check the key's `LastUpdatedDate`: a tag-filtered figure, or a trend, that spans activation is `UNVERIFIED`. Optional for the other modes.
 7. **Get the IaC / manifest repo** (optional) from the first message; if it gives none, ask for it in the GATE 1a message, not as a separate question — a local checkout, or a GitHub repo read through `gh`. With one, remediation rows can cite `code:<path:line>` for the resource definition, and anomaly drivers can cite the commit or merge that introduced the change; without one, ownership comes from tags and labels only. Full ownership probing is `cost-optimize-plan`'s job — this skill does not duplicate it.
 8. **Present the GATE 1a message** — everything known before the probe, then the probe itself. The probe's results (account, payer status, regions) are confirmed at the top of the GATE 2 message (Step 2).
 
@@ -328,6 +328,10 @@ Run the approved batch. Raw output stays in the session for analysis; it is **ne
 - Flag cost line items that didn't match any catalog resource (potentially shared infra cost, or mis-tagged) — these become "context" not "service cost".
 - Output: per-service breakdown with usage-type drill-downs, trend, and untraced/context flags.
 
+#### Findings in chat
+
+As soon as analysis has them, and before any drill-down proposal or file write, print the findings: one sentence answering the operator's question, then at most five lines, largest first. Anomaly: driver, delta, verdict. Waste: action, saving per month with its Law 3 labels and `realizable`. Attribution: line item and amount, then the context cost (no catalog match). Every line cites its evidence, as Law 3 requires. A GATE 3 proposal goes in the same message, after the findings.
+
 #### Drill-down decision
 
 After analysis, the skill checks: did any finding need a query we didn't run (e.g., anomaly identified a service but no resource detail; waste flagged an instance but no utilization data fetched)? If yes, propose a follow-up batch.
@@ -348,6 +352,9 @@ Write to `.culiops/cloud-cost-investigate/<scope-slug>-<mode>-<YYYYMMDD-HHmm>.md
 **Catalog used:** <path or 'none'>
 **IaC repo(s):** <path(s) or 'none'>
 **Date:** <YYYY-MM-DD HH:mm>
+
+## TL;DR
+<the answer to the question in one sentence; the same lines as the findings printed in chat, updated after any drill-down; the largest gap>
 
 ## Question
 <operator's question, verbatim>
@@ -387,7 +394,7 @@ Write to `.culiops/cloud-cost-investigate/<scope-slug>-<mode>-<YYYYMMDD-HHmm>.md
 
 **Before writing**, re-check the draft for Constraint 10 (no env values, secrets, tokens, kubeconfig data). The skill writes the report file and does not commit it: cost data and account IDs are business-sensitive, so committing is the operator's step. If the operator later asks for changes, revise the file in place and repeat the Constraint 10 check.
 
-**Final message.** Report the path written and the savings totals. Make no other offer. The last line is one `Next:` line, its parts joined by ` · ` in this order: `run cost-optimize-plan on <path>` when the remediation table has rows; `review Informational / excluded in <path>` when that section is not empty; when the output root is the repo's `.culiops/`, `commit <path> on a non-default branch if the team keeps these`, or `keep <path> out of the repo — the remote is public` when it is. Without either of the first two parts, it starts with `nothing to act on — see Gaps in <path>`.
+**Final message.** Print the report's TL;DR, then the path written and the savings totals. Make no other offer. The last line is one `Next:` line, its parts joined by ` · ` in this order: `run cost-optimize-plan on <path>` when the remediation table has rows; `review Informational / excluded in <path>` when that section is not empty; when the output root is the repo's `.culiops/`, `commit <path> on a non-default branch if the team keeps these`, or `keep <path> out of the repo — the remote is public` when it is. Without either of the first two parts, it starts with `nothing to act on — see Gaps in <path>`.
 
 ## Model Routing
 

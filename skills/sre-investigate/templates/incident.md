@@ -19,7 +19,10 @@ cause_category: <one term from the cause list>
 cause: <one line>
 deps: [<services or third parties on the failing path>]
 label: <Confirmed|Likely|Assumed>                # unknown cause_category always takes Assumed
+outcome: <unknown|confirmed|refuted|partly>     # unknown when written
+outcome_basis: <one line once known: what showed it, with a run and query ID, a change reference or "operator <YYYY-MM-DD>">
 mode: <fast|deep>
+time_to_first_finding_min: <minutes, or null>
 time_to_cause_min: <minutes, or null>
 run: runs/<run directory name>
 ---
@@ -34,6 +37,19 @@ Keep every value on one line so that a `grep` over the front matter finds it.
 - What found it: the query or signal that decided the case.
 - What did not help: dead ends worth skipping next time.
 - Follow-ups raised.
+
+## Outcome
+
+Whether the named cause proved right, set after the fact. It is the only measure of this skill's accuracy on real incidents.
+
+- `unknown`: nobody has checked yet. Every new summary starts here. A summary with no `outcome` line counts as `unknown`.
+- `confirmed`: the fix or mitigation for the named cause removed the symptom, or a later run saw the same mechanism again.
+- `refuted`: the fix was applied and the symptom stayed, or a later investigation of the same incident found a different cause.
+- `partly`: the cause was one of several, or right about the component and wrong about the mechanism.
+
+A later run on the same service and environment proposes the update in its record phase, one item per summary still at `unknown`, newest three at most. The basis is a query of that run, or the user's word, recorded as `operator <date>`. The user accepts, edits or skips it like any other item.
+
+To read the record: `grep -h "^outcome:" <output root>/incidents/*.md | sort | uniq -c`.
 
 ## Symptom vocabulary
 
@@ -77,3 +93,4 @@ Choose exactly one.
 - Search only after the run's own ranked hypotheses exist, so history cannot set the agenda. `grep` the front matter of `incidents/` for the service, each entry of `deps`, and the symptom words.
 - A match becomes its own hypothesis with ID `from-history:<file>.md` (the file name exactly, extension included), even when it overlaps another one. It is a lead, never evidence, and a query of the current run has to support it.
 - Past incidents are never passed to evidence workers.
+- A summary with `outcome: refuted` is skipped: its cause was wrong, so it is not a lead.

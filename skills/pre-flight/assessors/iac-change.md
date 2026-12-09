@@ -137,7 +137,7 @@ From the plan output, identify resources that other services consume:
 - Database instances, message queues, caches used by multiple services → shared dependency
 - Kubernetes: Services and Ingress hosts that others dial, CRDs, `ClusterRole` / `ClusterRoleBinding`s, shared ConfigMaps / Secrets / PVCs, a namespace's ResourceQuota
 
-Cross-reference with service-discovery catalog if available (`.culiops/service-discovery/<service>.md`):
+Cross-reference with service-discovery catalog if available (`.culiops/service-discovery/<service>[-<instance>].md`):
 - Check `## Dependency Graph` section for downstream consumers
 - Check whether changed resources are marked as critical-path
 - If catalog shows 3+ downstream consumers → **Red**

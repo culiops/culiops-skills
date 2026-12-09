@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""check-run: mechanical check of a finished sre-investigate run directory.
+
+Usage: check-run <run-dir>
+
+Reads <run-dir>/report.md and <run-dir>/ledger.md and checks that every query
+ID the report cites is in the ledger's Query log, that each causal-chain step
+and each ruled-out row carries a citation, that the TL;DR label is not above
+the weakest chain step, that the report has its mode's headings in order, and
+that Query log rows are complete and unique.
+
+Output: one line per problem, `FAIL <rule> <file>:<line>: <message>`, then
+`check-run: OK — <n> citations, <m> query rows` (exit 0) or
+`check-run: FAIL — <k> problems` (exit 1). A missing directory or file prints
+`check-run: cannot read <path>` (exit 2). Stdlib only; reads nothing else.
+"""
+
+import re
+import sys
+from pathlib import Path
+
+FAST = ["TL;DR", "Impact", "Causal chain", "Gaps", "To confirm, a human would…", "Follow-ups", "Cost"]
+DEEP = ["TL;DR", "Impact", "Recurrence", "Timeline", "Causal chain", "Evidence", "Ruled out",
+        "Open hypotheses", "Gaps", "To confirm, a human would…", "Follow-ups", "Cost"]
+RANK = {"Assumed": 0, "Likely": 1, "Confirmed": 2}
+
+QID = re.compile(r"(?<![A-Za-z0-9])W\d+-Q\d+(?!\d)")
+QID_AT_END = re.compile(r"W\d+-Q\d+$")
+PATH_LINE = re.compile(r"[\w./-]*\w\.[A-Za-z][A-Za-z0-9]*:\d+")
+LABEL_WORD = re.compile(r"\b(Confirmed|Likely|Assumed)\b")
+CAUSE_LABEL = re.compile(r"label[*_`]*:[*_`]*\s*[*_`]*\s*(confirmed|likely|assumed)\b", re.IGNORECASE)
+MODE = re.compile(r"Mode:\s*([^·\n]*)")
+NUMBERED = re.compile(r"^ {0,3}(\d+)\.\s")
+FENCE = re.compile(r"^\s*(```|~~~)")
+WORKER_ID = re.compile(r"(?<![A-Za-z0-9])H\d+-Q\d+")
+SEPARATOR = re.compile(r"^\|?[\s:|-]*-[\s:|-]*$")
+
+
+def cells(line):
+    s = line.strip()
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|") and not s.endswith("\\|"):
+        s = s[:-1]
+    return [c.strip() for c in re.split(r"(?<!\\)\|", s)]
+
+
+def sections(lines):
+    """{heading: (heading line number, [(line number, text), ...])} for `## ` headings."""
+    out, order, current, fenced = {}, [], None, False
+    for n, text in lines:
+        if FENCE.match(text):
+            fenced = not fenced
+        if text.startswith("## ") and not fenced:
+            current = text[3:].strip()
+            order.append((current, n))
+            out.setdefault(current, (n, []))
+        elif current is not None:
+            out[current][1].append((n, text))
+    return out, order
+
+
+def is_none(body):
+    """The section says "none" (also "None found.", "none: ...") and holds no step or table row."""
+    filled = [t.strip() for _, t in body if t.strip()]
+    if not filled or any(NUMBERED.match(t) or t.startswith("|") for t in filled):
+        return False
+    return re.split(r"[^a-z]", filled[0].lower().strip("*_`"), maxsplit=1)[0] == "none"
+
+
+def table_rows(body):
+    """Data rows of the tables in a section: pipe lines minus header, separator and repeated header."""
+    header, rows = None, []
+    for n, text in body:
+        if not text.lstrip().startswith("|"):
+            continue
+        if header is None:
+            header = cells(text)
+        elif SEPARATOR.match(text.strip()) or cells(text) == header:
+            continue
+        else:
+            rows.append((n, cells(text)))
+    return rows
+
+
+def chain_steps(body):
+    """[(line number, [numbered line, indented continuation lines...])]: a step ends at an unindented line."""
+    steps, open_step = [], False
+    for n, text in body:
+        if NUMBERED.match(text):
+            steps.append((n, [text]))
+            open_step = True
+        elif not text.strip():
+            continue
+        elif open_step and text[:1].isspace():
+            steps[-1][1].append(text)
+        else:
+            open_step = False
+    return steps
+
+
+def step_labels(step_lines):
+    """Labels written as their own `·` segment anywhere in the step; bare words only if there is none."""
+    exact = [seg.strip(" *_`") for t in step_lines for seg in t.split("·") if seg.strip(" *_`") in RANK]
+    return exact or [w for t in step_lines for w in LABEL_WORD.findall(t)]
+
+
+def is_reused(text, start):
+    """A `reused <run>/<id>` citation: directly after `/`, and not a list like `W1-Q1/W1-Q2`."""
+    if start == 0 or text[start - 1] != "/":
+        return False
+    before = text[:start - 1].split()
+    return not (before and QID_AT_END.search(before[-1]))
+
+
+def check(report_lines, ledger_lines):
+    problems = []
+
+    def fail(rule, file, line, message):
+        problems.append((file, line, rule, message))
+
+    # Ledger: Query log rows.
+    led, _ = sections(ledger_lines)
+    log_ids = {}
+    rows = 0
+    if "Query log" not in led:
+        fail("query-log-missing", "ledger.md", 1, "no `## Query log` section")
+    else:
+        for n, row in table_rows(led["Query log"][1]):
+            rows += 1
+            named = {"ID": row[0], "Start": row[1] if len(row) > 1 else "",
+                     "Source": row[2] if len(row) > 2 else "", "Result": row[-1] if len(row) > 3 else ""}
+            empty = [k for k, v in named.items() if not v]
+            if empty:
+                fail("query-row-incomplete", "ledger.md", n, "empty " + ", ".join(empty))
+            m = QID.search(row[0])
+            if not m:
+                w = WORKER_ID.search(row[0])
+                if w:
+                    fail("query-row-incomplete", "ledger.md", n,
+                         f"worker ID `{w.group(0)}` not merged: write `W<n>-Q<n> (was {w.group(0)})`")
+                continue
+            qid = m.group(0)
+            if qid in log_ids:
+                fail("query-id-duplicate", "ledger.md", n, f"`{qid}` is also the ID at line {log_ids[qid]}")
+            else:
+                log_ids[qid] = n
+
+    # Report: mode and headings.
+    rep, order = sections(report_lines)
+    last_line = report_lines[-1][0] if report_lines else 1
+    mode = None
+    for _, t in report_lines:
+        m = MODE.search(t)
+        if m and ("Deep" in m.group(1) or "Fast" in m.group(1)):
+            mode = "Deep" if "Deep" in m.group(1) else "Fast"
+            break
+    if mode is None:
+        fail("no-mode", "report.md", 1, "no line with `Mode: Fast` or `Mode: Deep`")
+    else:
+        expected = FAST if mode == "Fast" else DEEP
+        seen = {}
+        for h, n in order:
+            if h not in expected:
+                fail("heading-extra", "report.md", n, f"`## {h}` is not a {mode}-mode heading")
+            elif h in seen:
+                fail("heading-extra", "report.md", n, f"`## {h}` appears twice (first at line {seen[h]})")
+            else:
+                seen[h] = n
+        for i, h in enumerate(expected):
+            if h not in seen:
+                at = next((seen[e] for e in expected[i + 1:] if e in seen), last_line)
+                fail("heading-missing", "report.md", at,
+                     f"`## {h}` is missing ({mode} mode; a section with nothing to say reads \"none\")")
+        found = [h for h in seen]
+        wanted = [h for h in expected if h in seen]
+        for got, want in zip(found, wanted):
+            if got != want:
+                fail("heading-order", "report.md", seen[got], f"`## {got}` is where `## {want}` belongs")
+                break
+
+    # Report: citations.
+    citations = 0
+    for n, text in report_lines:
+        for m in QID.finditer(text):
+            if is_reused(text, m.start()):
+                continue
+            citations += 1
+            if m.group(0) not in log_ids:
+                fail("cited-id-missing", "report.md", n, f"`{m.group(0)}` is not in the ledger's Query log")
+
+    # Report: causal chain and the TL;DR label.
+    weakest = None
+    if "Causal chain" in rep and not is_none(rep["Causal chain"][1]):
+        head, body = rep["Causal chain"]
+        steps = chain_steps(body)
+        if not steps:
+            fail("chain-step-uncited", "report.md", head, "no numbered steps; one numbered line per step, or \"none\"")
+        chain = 0
+        for i, (n, step_lines) in enumerate(steps):
+            if i and NUMBERED.match(step_lines[0]).group(1) == "1":
+                chain += 1  # a further standing explanation; only the first one caps the TL;DR
+            text = "\n".join(step_lines)
+            found_labels = step_labels(step_lines)
+            # An Assumed step needs no citation: evidence was not available (Constraint 2).
+            only_assumed = bool(found_labels) and all(lab == "Assumed" for lab in found_labels)
+            cited = QID.search(text) or PATH_LINE.search(text) or only_assumed
+            missing = ([] if found_labels else ["label (Confirmed, Likely or Assumed)"]) + \
+                      ([] if cited else ["query ID or path:line"])
+            if missing:
+                fail("chain-step-uncited", "report.md", n, "step has no " + " and no ".join(missing))
+            if found_labels and chain == 0:
+                label = min(found_labels, key=RANK.get)
+                if weakest is None or RANK[label] < RANK[weakest[0]]:
+                    weakest = (label, n)
+        if "TL;DR" in rep:
+            tl_head, tl_body = rep["TL;DR"]
+            cause = next(((n, row) for n, row in table_rows(tl_body) if row[0].strip("* ").lower() == "cause"), None)
+            m = CAUSE_LABEL.search(" | ".join(cause[1])) if cause else None
+            if not m:
+                fail("label-above-weakest", "report.md", cause[0] if cause else tl_head,
+                     "TL;DR Cause row has no `label: <Confirmed|Likely|Assumed>`")
+            elif weakest and RANK[m.group(1).capitalize()] > RANK[weakest[0]]:
+                fail("label-above-weakest", "report.md", cause[0],
+                     f"TL;DR says {m.group(1).capitalize()}; the weakest chain step (line {weakest[1]}) is {weakest[0]}")
+
+    # Report: ruled out.
+    if "Ruled out" in rep and not is_none(rep["Ruled out"][1]):
+        head, body = rep["Ruled out"]
+        ruled = table_rows(body)
+        if not ruled:
+            fail("ruled-out-uncited", "report.md", head, "no table rows; use the template's table, or \"none\"")
+        for n, row in ruled:
+            if not QID.search(row[-1]):
+                fail("ruled-out-uncited", "report.md", n, "last cell holds no query ID")
+
+    return problems, citations, rows
+
+
+def read(path):
+    try:
+        return list(enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1))
+    except OSError:
+        print(f"check-run: cannot read {path}")
+        sys.exit(2)
+
+
+def main(argv):
+    sys.stdout.reconfigure(errors="replace")
+    if len(argv) != 2:
+        print("usage: check-run <run-dir>")
+        return 2
+    run = Path(argv[1])
+    for path in (run, run / "report.md", run / "ledger.md"):
+        if not path.exists():
+            print(f"check-run: cannot read {path}")
+            return 2
+    problems, citations, rows = check(read(run / "report.md"), read(run / "ledger.md"))
+    for file, line, rule, message in sorted(problems, key=lambda p: (p[0] != "report.md", p[1])):
+        print(f"FAIL {rule} {file}:{line}: {message}")
+    if problems:
+        print(f"check-run: FAIL — {len(problems)} problems")
+        return 1
+    print(f"check-run: OK — {citations} citations, {rows} query rows")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

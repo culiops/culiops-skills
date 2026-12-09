@@ -4,7 +4,7 @@ The report is the reader-facing result of one run. It lives at `<output root>/ru
 
 How to fill it in:
 
-- Local time appears beside UTC (UTC first) for the incident window, the onset and every Timeline row, in the zone from `environment.md` or the one the user gave; everywhere else UTC alone is fine. If no zone is known, ask; do not guess. Use two columns, or `HH:MM UTC (HH:MM local)`.
+- Local time appears beside UTC (UTC first) for the incident window, the onset and every Timeline row, in the zone from `environment.md`, else security-investigate's `config.md`, else the one the user gave (SKILL.md Constraint 13); everywhere else UTC alone is fine. If no zone is known, ask; do not guess. Use two columns, or `HH:MM UTC (HH:MM local)`.
 - Labels are `Confirmed`, `Likely`, `Assumed` and `Ruled out`. A cause is never labelled more strongly than its weakest causal link, and the TL;DR names that link.
 - Fast mode writes the TL;DR first (also printed inline), then Impact, Causal chain, Gaps, To confirm, Follow-ups and Cost. Deep mode fills every section.
 - The run changed nothing it investigated. Wherever a mutation would be needed, describe it in prose. Never paste a runnable command that changes state into `## To confirm, a human would…` or `## Follow-ups`. Only `## Gaps` may carry a command, and only a read-only one or a re-auth step the user runs themselves (see there). `## To confirm, a human would…` and `## Follow-ups` are prose only.
@@ -23,7 +23,7 @@ Access: <profile or context>: <write-check result in the check's own words, copi
 | Severity | <suggested level> because <criterion met>. The incident owner decides. |
 | Pattern | <scheduled, chronic, recurring, sudden or unclassified> · <basis> · <label> |
 | Recommended action | <what a human should do first, in prose> |
-| Time to cause | <minutes from start to the first Likely, and to Confirmed if reached> |
+| Time to finding and cause | <minutes from start to the first finding in chat (ledger `First finding`), to the first Likely, and to Confirmed if reached> |
 | Similar past incidents | <files from `incidents/` that matched, or "none", or "no history yet"> |
 
 If a similar incident has happened before, say which occurrence this is and over what period, and make a permanent fix the first follow-up.

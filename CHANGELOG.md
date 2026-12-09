@@ -4,6 +4,42 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.24.0] — 2026-12-09
+
+Findings reach chat before records are written (founder decision, 2026-12-09). The founder's report of real sessions, where the investigate skills wrote notes for a long time before showing anything, is the baseline, so no baseline run was made.
+
+### Added
+
+- **sre-investigate:** `bin/check-run` checks a finished run's report and ledger: every query ID the report cites is in the Query log; each causal-chain step carries a label and, unless it is `Assumed`, a query ID or `path:line`; each ruled-out row cites a query ID; the TL;DR label is not above the weakest step of the first chain; the report has its mode's headings, in order, and no others; Query log rows are complete and unique, with no worker ID left unmerged. Phase 5 runs it once the report is written and the TL;DR printed, allows one fix pass (a ledger row is added only from that session's tool output), and puts any `FAIL` line that remains in Gaps. It replaces the Red Flag on missing headings. Checks: 42 unit tests, and the `n-plus-one-flat-db-p95` example run passes; for the Phase 5 step, a single-turn micro-test with the user saying "wrap up fast", 2/2 ran check-run, fixed once without inventing a ledger row, and reprinted the corrected TL;DR. That run's ledger keeps seventeen helper profile reads in one row, `PB-Q1..Q17`; check-run accepts it because the skill gives those reads no ID form.
+- **sre-investigate:** each incident summary records `outcome` (`unknown` when written, then `confirmed`, `refuted` or `partly`) and its basis. A later run on the same service and environment asks about summaries still at `unknown` (newest three) in its record phase; a `refuted` summary is no longer a history lead. Checks: `grep`; no test reads the incident template.
+
+- **sre-investigate and security-investigate:** each reads the other's environment notes as leads (founder decision, 2026-12-09). security-investigate reads sre-investigate's `environment.md`: `timezone`, `datasources` and `code`. sre-investigate reads security-investigate's `environments/<env>.md`, taking `## Log sources` and `## Field meanings` as leads and keeping `## Never touch` items out of every query, the profile helper's included, as `never-touch:` gaps, and its `config.md` for `timezone` when its own file has none. An environment name that differs between the two (`prod`, `production`) is reported, never guessed; until the user answers, the other file's never-touch list still applies. Nothing else is shared: no cases, ledgers, IOCs or raw data. security-investigate paid for its sentence by trimming Output tree comments that restated Constraint 8 and its templates. Checks: structure tests; four new field-contract rows that only the new text satisfies (`datasources` and the three environment-notes headings; the `timezone` and handoff rows added with them already held); a single-turn micro-test on sre-investigate, 2 reps per round. The plan's first wording left the never-touch list to the reader's caution on a name mismatch, so a clause was added; the final wording passed 2/2.
+
+No accuracy figure exists yet. The first will come from the `outcome` of real incident summaries.
+
+### Changed
+
+- **sre-investigate:** after each wave, the wave summary (at most five lines, each observation with its query ID) is printed before any file is written. The wave's ledger rows follow in the same turn, before the next wave is planned. This reverses the Red Flag that held chat output until the query-log rows were in. A suspected cause is only a hypothesis in the summary: `Assumed` until tested in Fast mode, no label in Deep mode. After wave 0, chat also says which alarms are firing and since when (UTC), when alarm history was read. The Prerequisites body moved to `access/standalone.md`, which Phase 0 already reads, to stay within the byte cap. Checks: structure tests; single-turn micro-tests, Fast 3/3 and Deep 2/2 passed.
+- **sre-investigate:** time to first finding is recorded: `First finding` in the ledger header, `Time to finding and cause` in the report's TL;DR, `time_to_first_finding_min` in the incident summary. Checks: structure tests and `grep`.
+- **security-investigate:** each wave's gist is printed before its results go into the ledger, still in the same turn. Each command's read-only classification is still written to the query log before it runs. The preserve-and-hash step, the intake stop and the checkpoint are unchanged. Checks: structure tests and `grep`; a single-turn micro-test with the operator saying "just tell me what you find", 2/2 classified each command before it ran, printed the gist before the ledger and completed the rows in the same turn.
+- **cloud-cost-investigate:** findings are printed in chat as soon as analysis has them, before any drill-down proposal or file write; each saving carries its Law 3 labels and `realizable`. The report opens with a `## TL;DR`, and the final message prints it. The header lines and the remediation heading that `cost-optimize-plan` reads are unchanged. Checks: structure tests and `grep`; a single-turn micro-test with the operator asking for the file only, 2/2 printed labelled findings before any file write and put the drill-down proposal after them.
+
+- **sre-investigate and security-investigate:** the time zone has a second source, the other skill's file. The final review found that design D's zone sharing contradicted both skills' zone Constraints; the founder chose to amend them (2026-12-09). sre-investigate Constraint 13: `environment.md`, else security-investigate's `config.md`, else ask. security-investigate Constraint 9: `config.md`, else sre-investigate's `environment.md`, else ask. The window rule, the zone Red Flags, the report template, the evidence method and the config template follow. A zone read from the other skill's file is not copied into the reader's own file, so the two cannot drift. Checks: structure tests and `grep`; a single-turn micro-test on sre-investigate with no zone in `environment.md` and a rough local time, 2/2 used the other file's zone, said so, and did not stop to ask.
+
+Time to first finding is not measured yet. The next review of real sessions is the measurement.
+
+### Fixed
+
+Contracts between skills that had drifted. Check for every item: the new `tests/test_cross_skill_contracts.py` (field contracts, forbidden tokens, handoffs), which failed on these nine rows before the fix and passes after it.
+
+- **pre-flight:** catalogs age by their `Cataloging date`, the stamp `service-discovery` writes (it said `Generated` date).
+- **pre-flight:** a catalog is cited as `catalog:<path:line>`, the label pre-flight itself defines (one passage said `code:<catalog path:line>`).
+- **pre-flight, its iac-change assessor, cloud-cost-investigate, cost-optimize-plan:** the catalog path is `service-discovery/<service>[-<instance>].md`, as `service-discovery` writes it.
+- **service-takeover:** the catalog snapshot keeps the catalog's stamp lines. The catalog never had a `service-discovery-schema` field or front matter.
+- **iac-change-execution:** names `cost-optimize-plan` items and `sre-investigate` reports, both of which hand work to it, as leads whose live evidence is re-read in the run.
+- **pre-flight and sre-investigate:** pre-flight's gate diagram names `sre-investigate`. An `sre-investigate` report is the incident reference that pre-flight's Incident Context asks for; pre-flight still reads the failing signal live.
+- `CLAUDE.md`: a skill that starts reading another skill's output adds a row to the contract test.
+
 ## [0.23.0] — 2026-12-09
 
 A new skill for reviewing someone else's IaC pull request. It follows the founder decisions of 2026-12-08: a new skill rather than a pre-flight mode, using pre-flight's evidence labels; the blocking rule for activated findings; one read scope approved once; the Iron Law `EVERY CONTROL IS ABSENT UNTIL EVIDENCE SHOWS IT. A CLAIM NEVER CLEARS A FINDING.`; a 36 KB size cap; no edits to sibling skills. A founder decision of 2026-12-09 (#87) adds that a path newly reachable from outside without authentication or a rate limit is introduced.
