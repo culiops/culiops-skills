@@ -57,7 +57,7 @@ Phase 0 intake (stop 1) ─► Phase 1 contain (proposals) and preserve ─► P
 Fills ledger `## Intake` and `## Access and reach`.
 
 1. **Root and run.** Resolve the output root (constraint 8). Create `config.md` from its template if missing. Create the run directory and copy the ledger template into it.
-2. **Local discovery, before the message.** Only local, harmless checks: which CLIs exist and their versions (`command -v`, `--version`), which MCP servers and tools are available, which local exports the operator mentioned, git reads of IaC and application code at a ref. Load `<root>/environments/<env>.md` when the environment is known: its layer map, log sources, field meanings, never-touch list and pitfalls are leads, and identifiers in it are re-verified on first use. Remote identity and list calls wait for the operator's reply, so the never-touch list is known before any remote read.
+2. **Local discovery, before the message.** Only local, harmless checks: which CLIs exist and their versions (`command -v`, `--version`), which MCP servers and tools are available, which local exports the operator mentioned, git reads of IaC and application code at a ref. Load `<root>/environments/<env>.md` when the environment is known: its layer map, log sources, field meanings, never-touch list and pitfalls are leads, and identifiers in it are re-verified on first use. Also read sre-investigate's `environment.md` when it exists (under `$CULIOPS_HOME/<workspace>/sre-investigate/`, `<workspace>` being the origin path without host and `.git`, or `.culiops/sre-investigate/`): its `timezone`, `datasources` and `code` blocks are leads, and a zone found there is not asked for. Remote identity and list calls wait for the operator's reply, so the never-touch list is known before any remote read.
 3. **Record from the operator's words:** the trigger, its source and time (UTC); what the operator suspects (a lead); the environment name; whether it is still happening, if stated; the window, if given (converted per constraint 9).
 4. **Severity and escalation flags.** Suggest a level from the `config.md` scale, with the criterion it met; the incident owner decides. Check the named triggers: personal data exposure, credential compromise, ongoing money loss, legal or regulatory exposure. Each that applies is printed as a recommendation to involve the named role (for example the data-protection lead, security lead, finance, legal). The skill never decides on notification. Revisit both after Phase 2.
 5. **Out-of-band.** If the event may involve the team's own communication or identity systems, say to coordinate out of band. Evidence of an *active* compromise of those systems is a bad-news stop (see Stops).
@@ -152,19 +152,17 @@ Before the run can start, an output root that cannot be written also stops it (c
 ## Output
 
 ```text
-<root>/                            $CULIOPS_HOME/security-investigate/ or <repo-root>/.culiops/security-investigate/
-  config.md                        operator settings: timezone (IANA), export caps, severity scale (templates/config.md)
+<root>/
+  config.md                        operator settings (templates/config.md)
   lessons.md                       method lessons, each backed by a run/query ID (templates/lesson.md)
   cases/<YYYY-MM-DD>-<slug>.md     one short case record per finished run, greppable front matter (templates/case.md)
   environments/<env>.md            data-source notes for one environment (templates/environment-notes.md)
   runs/<slug>-<YYYYMMDD-HHMM>/     one investigation (UTC start)
-    ledger.md                      intake, waves and query log, chain of custody, hypotheses, gaps, lesson candidates
+    ledger.md                      working record (templates/ledger.md)
     report.md                      reader-facing result (templates/report.md)
     preserved/                     configuration snapshots (read-only copies), hashed
     raw/                           exported logs as JSONL/CSV, hashed; attacker strings live only here
 ```
-
-Directories `chmod 700`, files `chmod 600`; local, never committed.
 
 In chat:
 
