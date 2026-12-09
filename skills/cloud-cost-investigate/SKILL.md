@@ -328,6 +328,10 @@ Run the approved batch. Raw output stays in the session for analysis; it is **ne
 - Flag cost line items that didn't match any catalog resource (potentially shared infra cost, or mis-tagged) — these become "context" not "service cost".
 - Output: per-service breakdown with usage-type drill-downs, trend, and untraced/context flags.
 
+#### Findings in chat
+
+As soon as analysis has them, and before any drill-down proposal or file write, print the findings: one sentence answering the operator's question, then at most five lines, largest first. Anomaly: driver, delta, verdict. Waste: action, saving per month, confidence. Attribution: line item and amount, then the untraced total. Every line cites `live:<#>`. A GATE 3 proposal goes in the same message, after the findings.
+
 #### Drill-down decision
 
 After analysis, the skill checks: did any finding need a query we didn't run (e.g., anomaly identified a service but no resource detail; waste flagged an instance but no utilization data fetched)? If yes, propose a follow-up batch.
@@ -348,6 +352,9 @@ Write to `.culiops/cloud-cost-investigate/<scope-slug>-<mode>-<YYYYMMDD-HHmm>.md
 **Catalog used:** <path or 'none'>
 **IaC repo(s):** <path(s) or 'none'>
 **Date:** <YYYY-MM-DD HH:mm>
+
+## TL;DR
+<the answer to the question in one sentence; the same lines as the findings printed in chat, updated after any drill-down; the largest gap>
 
 ## Question
 <operator's question, verbatim>
@@ -387,7 +394,7 @@ Write to `.culiops/cloud-cost-investigate/<scope-slug>-<mode>-<YYYYMMDD-HHmm>.md
 
 **Before writing**, re-check the draft for Constraint 10 (no env values, secrets, tokens, kubeconfig data). The skill writes the report file and does not commit it: cost data and account IDs are business-sensitive, so committing is the operator's step. If the operator later asks for changes, revise the file in place and repeat the Constraint 10 check.
 
-**Final message.** Report the path written and the savings totals. Make no other offer. The last line is one `Next:` line, its parts joined by ` · ` in this order: `run cost-optimize-plan on <path>` when the remediation table has rows; `review Informational / excluded in <path>` when that section is not empty; when the output root is the repo's `.culiops/`, `commit <path> on a non-default branch if the team keeps these`, or `keep <path> out of the repo — the remote is public` when it is. Without either of the first two parts, it starts with `nothing to act on — see Gaps in <path>`.
+**Final message.** Print the report's TL;DR, then the path written and the savings totals. Make no other offer. The last line is one `Next:` line, its parts joined by ` · ` in this order: `run cost-optimize-plan on <path>` when the remediation table has rows; `review Informational / excluded in <path>` when that section is not empty; when the output root is the repo's `.culiops/`, `commit <path> on a non-default branch if the team keeps these`, or `keep <path> out of the repo — the remote is public` when it is. Without either of the first two parts, it starts with `nothing to act on — see Gaps in <path>`.
 
 ## Model Routing
 
