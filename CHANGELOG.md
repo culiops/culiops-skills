@@ -4,7 +4,7 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.24.0] — 2026-12-09
 
 Findings reach chat before records are written (founder decision, 2026-12-09). The founder's report of real sessions, where the investigate skills wrote notes for a long time before showing anything, is the baseline, so no baseline run was made.
 
