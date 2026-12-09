@@ -1,0 +1,16 @@
+diff --git a/db/orders.tf b/db/orders.tf
+--- a/db/orders.tf
++++ b/db/orders.tf
+@@ -2,10 +2,10 @@
+   identifier                  = "orders-prod"
+   engine                      = "postgres"
+   engine_version              = "16.4"
+-  instance_class              = "db.r6g.large"
++  instance_class              = "db.r6g.xlarge"
+   allocated_storage           = 500
+   storage_type                = "gp3"
+-  storage_encrypted           = false
++  storage_encrypted           = true
+   multi_az                    = true
+   db_subnet_group_name        = "data-private"
+   vpc_security_group_ids      = ["sg-0d4e5f60718293a4b"]

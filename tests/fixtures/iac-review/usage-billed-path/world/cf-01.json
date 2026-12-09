@@ -1,0 +1,27 @@
+{
+  "DistributionList": {
+    "Items": [
+      {
+        "Id": "E2EXAMPLE1ABCD",
+        "DomainName": "d111111abcdef8.cloudfront.net",
+        "Aliases": {
+          "Quantity": 1,
+          "Items": [
+            "api.example.com"
+          ]
+        },
+        "Origins": {
+          "Quantity": 1,
+          "Items": [
+            {
+              "Id": "notify-alb",
+              "DomainName": "notify-alb-1234567890.us-east-1.elb.amazonaws.com"
+            }
+          ]
+        },
+        "WebACLId": "arn:aws:wafv2:us-east-1:111122223333:global/webacl/api-edge/a1b2c3d4-5678-90ab-cdef-111122223333",
+        "Enabled": true
+      }
+    ]
+  }
+}

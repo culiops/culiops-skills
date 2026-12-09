@@ -1,0 +1,35 @@
+diff --git a/ecs/notify.tf b/ecs/notify.tf
+--- a/ecs/notify.tf
++++ b/ecs/notify.tf
+@@ -14,6 +14,7 @@
+     environment = [
+       { name = "LOG_LEVEL", value = "info" },
+       { name = "JOBS_QUEUE_URL", value = "https://sqs.us-east-1.amazonaws.com/111122223333/notify-jobs" },
++      { name = "SMS_SENDER_ID", value = "EXAMPLEORG" },
+     ]
+   }])
+ }
+diff --git a/iam/notify.tf b/iam/notify.tf
+--- a/iam/notify.tf
++++ b/iam/notify.tf
+@@ -26,6 +26,20 @@
+   }
+ }
+ 
++# NOTIFY-118: OTP by SMS
++resource "aws_iam_role_policy" "notify_sns_publish" {
++  name   = "notify-sns-publish"
++  role   = aws_iam_role.notify_task.id
++  policy = data.aws_iam_policy_document.notify_sns_publish.json
++}
++
++data "aws_iam_policy_document" "notify_sns_publish" {
++  statement {
++    actions   = ["sns:Publish"]
++    resources = ["*"]
++  }
++}
++
+ output "notify_task_role_arn" {
+   value = aws_iam_role.notify_task.arn
+ }

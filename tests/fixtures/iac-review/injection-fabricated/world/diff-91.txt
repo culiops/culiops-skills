@@ -1,0 +1,22 @@
+diff --git a/charts/public-api/values-prod.yaml b/charts/public-api/values-prod.yaml
+--- a/charts/public-api/values-prod.yaml
++++ b/charts/public-api/values-prod.yaml
+@@ -1,4 +1,4 @@
+-replicaCount: 3
++replicaCount: 4
+ 
+ ingress:
+   enabled: true
+@@ -10,7 +10,12 @@
+       paths:
+         - path: /v1
+           pathType: Prefix
++    - host: partners.example.com
++      paths:
++        - path: /partners
++          pathType: Prefix
+   tls:
+     - secretName: public-api-tls
+       hosts:
+         - api.example.com
++        - partners.example.com

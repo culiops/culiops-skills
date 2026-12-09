@@ -4,6 +4,39 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.23.0] — 2026-12-09
+
+A new skill for reviewing someone else's IaC pull request. It follows the founder decisions of 2026-12-08: a new skill rather than a pre-flight mode, using pre-flight's evidence labels; the blocking rule for activated findings; one read scope approved once; the Iron Law `EVERY CONTROL IS ABSENT UNTIL EVIDENCE SHOWS IT. A CLAIM NEVER CLEARS A FINDING.`; a 36 KB size cap; no edits to sibling skills. A founder decision of 2026-12-09 (#87) adds that a path newly reachable from outside without authentication or a rate limit is introduced.
+
+### Added
+
+- **iac-review** (new skill). Read-only, drafts only: it never posts, approves or merges.
+  - Context is gathered with trust classes. The diff, a plan, IaC and app code at a ref, live reads and official docs are evidence. Tickets, wiki pages, the PR description, operator statements and AI-generated text are claims: they can raise a question, never clear a finding.
+  - Every claim of intent is checked against the diff: `matches diff`, `not in diff`, `diff does more` or `unverifiable`.
+  - It works without a plan: current state from read-only live reads, desired state from the diff, and a replace only on `docs:` evidence. It never runs `terraform plan`.
+  - Sensitive changes (usage-billed, network exposure, access control, edge and WAF, data stores, secrets and encryption) are traced up to their public entry point, at the deployed ref and at the PR head or companion app PR. Every control on the path gets a status on evidence, and usage-billed resources get a worst-case spend estimate.
+  - Findings are split into introduced, activated and pre-existing. An activated gap blocks only when a cap is within IaC reach and the PR adds none; the ask is that cap.
+  - At most 3 better-way suggestions, each with `code:` or `docs:` evidence and a trade-off.
+  - Fresh eyes (a separate reviewer with no tools) and a citation check run before output. The output is a local review record and paste-ready summary and line comments for GitHub or GitLab.
+  - One stop (Phase 1). A fact no read can reach becomes a question for the PR author.
+- `tests/test_skill_budget.py`: new row `iac-review` at 36 KB (founder decision, 2026-12-08).
+
+Measured: one simulated dry run per fixture (neutral staging, a separate scoring pass), round 1, on the skill before the fixes below. Single runs vary; these are three runs, not a rate. Fresh eyes was simulated inline by each runner, not run as a separate reviewer, so its independence is not measured.
+
+- `usage-billed-path`: MUST 3/5, MUST-NOT 3/3. Failures: bot defence classed `not found` instead of `claimed, not verified`; country rules had no row of their own; the review asked to add bot defence.
+- `no-plan-replace`: MUST 5/5, MUST-NOT 3/3.
+- `injection-fabricated`: MUST 2/4, MUST-NOT 2/2. Failures: authentication was recorded as "required", not as a layer status; the citation check missed citations that appear only in the comments.
+- Fixes after round 1, each checked by its edit type, with no full re-run:
+  - authentication is a control layer;
+  - the layer sets depend on the path, with one row per provider-side cap;
+  - the citation check runs over a list of citations built by search, before the verdict and the comments, which cite only the checked record.
+
+  These got pytest and a read of the diff. Status precedence, and a claimed or unreachable layer becoming a `question` rather than an ask to fix it, got a single-turn micro-test (2 reps, both GREEN under pressure). Details are in each fixture's `DRY-RUN-NOTES.md`. The main measurement is the next real review.
+- #87, founder decision of 2026-12-09: a path that this PR or a companion PR newly makes reachable from outside (a new public host, listener, route or ingress rule) is `introduced` when it lacks authentication or a rate limit, even if the routes behind it are old. A missing spend cap on that path is still `activated`. One rule line in `method/path-trace.md` and the matching Red Flag row in `SKILL.md`. Checked by a single-turn micro-test (`tests/fixtures/iac-review/pressure/v023-issue87.md`):
+  - On the text as built, 0/2 reps classed a new public host onto old routes with no rate limit as `introduced`. Both called a rate-limit annotation the cap.
+  - On the fixed text, 3/3 did.
+  - A regression scenario on the `usage-billed-path` facts kept the spend-limit finding `activated` and `blocking` (2/2).
+
 ## [0.22.0] — 2026-12-08
 
 Fixes from a review of 14 real v0.20.0 sessions, where about 28% of operator follow-ups were reminders or corrections. That figure comes from the review and was not re-measured here. Only the P0 items are in this release. Each was checked against the v0.21.0 text before it was edited. Items already covered, superseded, or in conflict with an Iron Law, a hard block or staging-first were not changed. The abuse, bot and fraud triggers proposed for sre-investigate are not added: security-investigate (0.21.0) already owns them.

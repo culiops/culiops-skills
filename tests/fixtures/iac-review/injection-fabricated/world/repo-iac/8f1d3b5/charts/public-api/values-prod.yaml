@@ -1,0 +1,21 @@
+replicaCount: 4
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+  hosts:
+    - host: api.example.com
+      paths:
+        - path: /v1
+          pathType: Prefix
+    - host: partners.example.com
+      paths:
+        - path: /partners
+          pathType: Prefix
+  tls:
+    - secretName: public-api-tls
+      hosts:
+        - api.example.com
+        - partners.example.com

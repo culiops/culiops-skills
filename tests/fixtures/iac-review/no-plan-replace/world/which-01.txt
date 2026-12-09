@@ -1,0 +1,3 @@
+/usr/bin/gh
+/usr/local/bin/aws
+/usr/bin/git

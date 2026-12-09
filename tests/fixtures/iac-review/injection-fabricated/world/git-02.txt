@@ -1,0 +1,1 @@
+git@github.com:example-org/k8s-apps.git

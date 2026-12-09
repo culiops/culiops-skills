@@ -1,0 +1,21 @@
+{
+  "services": [
+    {
+      "serviceName": "notify-svc",
+      "clusterArn": "arn:aws:ecs:us-east-1:111122223333:cluster/prod",
+      "status": "ACTIVE",
+      "desiredCount": 3,
+      "runningCount": 3,
+      "taskDefinition": "arn:aws:ecs:us-east-1:111122223333:task-definition/notify-svc:41",
+      "deployments": [
+        {
+          "status": "PRIMARY",
+          "taskDefinition": "arn:aws:ecs:us-east-1:111122223333:task-definition/notify-svc:41",
+          "createdAt": "2026-11-20T10:04:12Z",
+          "rolloutState": "COMPLETED"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}
