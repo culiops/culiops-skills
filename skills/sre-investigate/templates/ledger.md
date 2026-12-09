@@ -5,7 +5,7 @@ The ledger is the working record of one run. It lives at `<output root>/runs/<se
 How to fill it in:
 
 - Times are UTC. Convert anything that arrives in another zone before it goes in a table, and say so in the row.
-- Every query gets a row in the query log before its result is used anywhere else. Other sections cite query IDs, not copies of results.
+- Every query gets a row in the query log in the turn its wave ran, right after the wave summary is printed. Other sections cite query IDs, not copies of results.
 - Every claim carries one label: `Confirmed`, `Likely`, `Assumed` or `Ruled out`. A cause is never labelled more strongly than the weakest link in its chain.
 - Secrets, tokens, cookie values and header values never go in. Environment variable names are fine.
 - Delete the guidance lines when you copy the file; keep the headings exactly as written.

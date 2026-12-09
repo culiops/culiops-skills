@@ -55,30 +55,7 @@ THE CHEAPEST QUERY THAT CAN ANSWER THE QUESTION, NARROWED FIRST. TRY TO DISPROVE
 
 ## Prerequisites
 
-| Tool | Minimum version | Used for |
-|---|---|---|
-| AWS CLI | v2 (any 2.x; checked against 2.39, October 2026) | every AWS read; v1 output and timestamps differ from the recipes |
-| kubectl | 1.28, and within one minor version of the cluster | `auth whoami` without feature gates, `auth can-i --list`, events, rollout history |
-| Helm | 3.x or 4.x | `helm history` and `helm status` only |
-| gh | 2.x | read-only `gh api`, `gh pr view`, `gh run view`, `gh run list` |
-| jq | 1.6 | turning JSON replies into tables |
-| git, curl, python3 | any current release | reading clones by ref; Prometheus, Loki, Tempo and Sentry HTTP APIs; `python3 -I -c` for local summaries |
-| logcli | optional | bulk Loki pulls |
-| psql, mysql | not used by the skill | the operator's own client, when they run the read-only database queries the run hands them |
-| Grafana MCP server | optional | the same PromQL, LogQL and TraceQL through Grafana; run it with `--disable-write` ([mcp-grafana](https://github.com/grafana/mcp-grafana)) |
-| s5cmd, duckdb, AWS CLI | optional: s5cmd 2.2.0, duckdb 1.4.0, AWS CLI 2.9 | the opt-in S3 log module only ([logs-s3.md](playbooks/logs-s3.md)); `logs-status` checks all three |
-
-**Auth.** AWS profiles (SSO or assumed roles) named in `environment.md` and passed with `--profile` on every command; kubeconfig contexts named there and passed with `--context`; one environment variable per token-based backend, named in its `datasources[]` row. Nothing is fetched on the user's behalf.
-
-**Least privilege.** Never an `*Admin` role, policy or token.
-
-- AWS: `ReadOnlyAccess` or a tighter custom read policy. Adding `iam:SimulatePrincipalPolicy` and `iam:GetRole` lets the write-check run; without them it reports a gap and uses its [fallback order](access/standalone.md#fallback-order-when-the-simulation-is-denied).
-- Kubernetes: the built-in `view` ClusterRole, bound in the namespaces under investigation (it cannot read Secrets, which is intended).
-- Grafana: a service account with the Viewer role.
-- Sentry: a token with read scopes only.
-- S3 log module (optional): `s3:ListBucket` and `s3:GetObject` on the named log buckets only (plus `kms:Decrypt` on the bucket's key when it uses SSE-KMS).
-
-**Metered APIs.** CloudWatch Logs Insights bills per GB scanned, `GetMetricData` bills per metric requested (also when Grafana makes the call), and X-Ray bills per trace retrieved and scanned. Current prices: [CloudWatch pricing](https://aws.amazon.com/cloudwatch/pricing/), [X-Ray pricing](https://aws.amazon.com/xray/pricing/). The S3 log module's downloads bill S3 GET requests and data transfer ([S3 pricing](https://aws.amazon.com/s3/pricing/)); its own caps bound them. Describe and list calls are free but share the account's API rate limits with production automation. The budgets in `environment.md` bound what one run may spend.
+Tools and versions, auth, least privilege and metered APIs: [access/standalone.md](access/standalone.md#prerequisites).
 
 ## Terms
 
@@ -86,7 +63,7 @@ THE CHEAPEST QUERY THAT CAN ANSWER THE QUESTION, NARROWED FIRST. TRY TO DISPROVE
 - **Run directory:** `<output root>/runs/<service>-<env>-<YYYYMMDD-HHMM>/`, with the start time in UTC. In the directory name only, `<service>` and `<env>` are written in lowercase letters, digits and hyphens, starting with a letter or digit (any other character becomes a hyphen), so the name is also a valid run id for the analytics tools; profile keys and `incidents/` file names keep the service's own name. It holds `ledger.md`, `profile.md`, `report.md` and `raw/`.
 - **`RUN`:** set to `<run directory>/raw` for the main session's recipes; playbook recipes write `$RUN/<file>`. An evidence worker uses `<run directory>/raw/<hypothesis ID>`, a helper `<run directory>/raw/helper`.
 - **Run profile:** `profile.md` in the run directory, the run's working copy of the service profile. It starts as a copy of `<output root>/profiles/<service>-<env>.md` when that exists, or is built fresh in Build profile. All identifier marks made during the run (verified, `(unverified)`, stale) go here; the stored profile changes only through Phase 6.
-- **Ledger:** `ledger.md` in the run directory, copied from [templates/ledger.md](templates/ledger.md) at the start of the run, with all its sections, including the per-hypothesis status lines under the [Hypotheses](templates/ledger.md#hypotheses) table. It is the working record: every query gets a [Query log](templates/ledger.md#query-log) row before its result is used anywhere. Only the main session writes it, after every wave.
+- **Ledger:** `ledger.md` in the run directory, copied from [templates/ledger.md](templates/ledger.md) at the start of the run, with all its sections, including the per-hypothesis status lines under the [Hypotheses](templates/ledger.md#hypotheses) table. It is the working record: every query gets a [Query log](templates/ledger.md#query-log) row in the turn its wave ran, right after the wave summary is printed and before the next wave is planned. Only the main session writes it.
 - **Wave:** one batch of independent read-only calls, printed together and sent together; the next wave is planned from its results. Query IDs read `W<wave>-Q<n>`. Wave 0 is access and intake; profile building does not count against a wave cap.
 - **Gap:** a source the run could not read, recorded in the ledger's [Gaps](templates/ledger.md#gaps) table with its effect and its fix.
 
@@ -117,6 +94,7 @@ Every dispatch passes `model` explicitly. When to start on the stronger tier, wh
 
 - **Size.** About ten calls per wave, where a call is one tool invocation (one shell command, possibly chained). Calls of one kind across many resources (alarm histories, schedule listings, repo reads) go in one shell call chained with `;`. Wave 1 may exceed ten when its fixed legs (see Scheduling: change events, schedule listings, golden signals, recurrence) need it; say so in the ledger.
 - **Print, then run.** Show every command of the wave in full, then run them (Constraint 6). The first shell call of each wave begins with `date -u +%H:%M:%S`; that time is the Start column of the wave's query-log rows.
+- **Summary first.** When a wave's results are back, print the wave summary (see Output) before any file is written; then write the wave's ledger rows; then plan the next wave. A background pull still running does not hold the summary.
 - **Heavy queries.** At most one heavy log query in flight, on any log backend, and at most two heavy queries per other backend in one wave. Parallelise across backends, not within one log backend.
 - **Every call is logged.** One query-log row per call: source, range, estimated cost before and actual after, a one-line result with its label, and a deeplink for a human.
 - **Budgets.** Counted against `budgets.<mode>` in `environment.md`. `queries` counts metric, log, trace and error-tracker queries; free control-plane reads (describe, list, get, lookup, `kubectl get`, git and `gh` reads) get query-log rows like every call but do not count against it. In Deep mode the remaining budget is split evenly across the evidence workers.
@@ -148,7 +126,7 @@ Read a backend's playbook before its first query in the session. Each playbook g
 1. **Output root and environment.** Resolve the root (Constraint 5) and show it. Read `<output root>/environment.md` ([where it lives](access/standalone.md#where-environmentmd-lives)). If it is missing, offer to copy [environment.template.md](environment.template.md) there, and stop until the user has filled it in.
 2. **Mode detection** as in [Mode detection](access/standalone.md#mode-detection) and Constraint 8.
 3. **Fast or Deep** (see Modes), stated to the user.
-4. **Run directory and ledger.** As soon as the service and environment are known, create the run directory, copy the ledger template into it as `ledger.md`, and set `RUN`. Nothing found from here on lives only in chat.
+4. **Run directory and ledger.** As soon as the service and environment are known, create the run directory, copy the ledger template into it as `ledger.md`, and set `RUN`. Nothing found from here on stays only in chat past the turn it was found in.
 5. **Problem statement** into the ledger's Problem table: what (the reporter's words, then a measurable restatement), where (service, environment, which siblings), when (reported time and, later, the true onset), who is affected, the trigger with its link, and the mitigations already applied with their times, so that a recovery is not read as self-healing.
 6. **Window.** Apply the first rule that matches:
    1. **A time with an explicit zone** (UTC, `Z`, an offset, a named zone) is converted to UTC and used as given.
@@ -336,6 +314,7 @@ After the report, never before:
 | "These lessons are obviously right, so I'll save them now." | STOP: show the diff and wait for the reply. |
 | "In Deep mode I'll just test all the hypotheses myself, or rule out the ones my waves already contradict." | STOP: one evidence worker per hypothesis, falsification query first, all dispatched in one message. Your wave data is a hint for the worker; the label comes from its verdict. |
 | "The run is going well; I'll skip the checkpoint." | STOP: Deep mode waits at its checkpoint after Phase 3. Questions left for the end of the report are a skipped checkpoint. |
+| "I'll bring the ledger up to date first so the summary is accurate." | STOP: the summary comes from the results on screen, with their query IDs. The ledger is written right after it, in the same turn. |
 
 ## Red Flags — STOP and Follow Process
 
@@ -368,7 +347,7 @@ After the report, never before:
 | Past incidents read before the run's own hypotheses were ranked, an incident file or its label sent to a worker, or a history match folded into an existing hypothesis instead of its own `from-history:` entry | STOP → rank first; add each match as its own `from-history:<file>.md` entry; its worker gets only the hypothesis you wrote |
 | Deep mode giving any hypothesis a label in the main session before its worker returns, including one that Phase 1–2 data already contradicts | STOP → dispatch one evidence worker per hypothesis with an explicit `model`; a worker may cite existing ledger rows (`reused <query ID>`) as its falsification |
 | Deep mode past Phase 3 without the user's reply at the checkpoint, or a worker dispatched after a correction to the window, the sibling set, an identifier a Phase 1–2 query used, the service or the environment, before the checkpoint was shown again | STOP → show the checkpoint and wait |
-| A wave's results used in chat or in the next wave before their query-log rows are in `ledger.md` | STOP → write the wave's query rows, gaps, timeline entries and assumptions to the ledger first |
+| A wave's results are back, and a file is written or the next wave planned before the wave summary is printed; or the next wave is planned, or the turn ends, with the wave's query-log rows missing from `ledger.md` | STOP → print the summary; then write the wave's query rows, gaps, timeline entries and assumptions |
 | A report missing a heading of its mode, or with headings renamed or turned into bold text | STOP → copy the template's headings for the mode exactly; a section with nothing to say reads "none" |
 | The run ends with no record-phase diff, or with lessons written before the reply | STOP → show the Phase 6 diff and wait |
 
@@ -390,8 +369,9 @@ After the report, never before:
 In chat:
 
 - **First message:** the mode and why, the output root (local, never committed), and the Culibox notice if `agentbox-env` exists.
-- **After wave 0:** the write-check warnings or notices, the S3 log module line, and the gaps found.
-- **Before Phase 2:** the impact block.
+- **After wave 0:** the write-check warnings or notices, the S3 log module line, the gaps found, and, when alarm or alert history was read, which alarms are firing and since when (UTC).
+- **After every wave from wave 1 on:** the wave summary, at most five lines, printed before the ledger is touched: what the wave showed (observations, each with its query ID), what it ruled out, and what the next wave asks. A suspected cause appears only as a hypothesis: `Assumed` until tested in Fast mode, no label in Deep mode.
+- **Before Phase 2:** the impact block, after wave 1's summary.
 - **Deep:** the checkpoint after Phase 3, waiting for a reply.
 - **End, Fast:** the TL;DR inline, then the report path. **End, Deep:** the TL;DR and the report path. Both end with the cost line.
 - **After the output:** the Phase 6 diff, ending with the run's one `Next:` line, then wait.

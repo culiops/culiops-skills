@@ -2,7 +2,7 @@
 
 verified: live (AWS CLI, 2026-10-30: sts get-caller-identity, iam get-role, iam simulate-principal-policy) · docs-only (the fallback order, the Kubernetes write-check, the token check)
 
-Phase 0 reads this file before any backend is queried. It has seven sections, in order: where `environment.md` lives, which mode the run is in, who the run is authenticated as, whether AWS credentials could change anything, the same question for Kubernetes, how each backend gets its token, and how a failing backend is recorded. The ledger and report it mentions are defined in SKILL.md (the ledger is `ledger.md` in the run directory); a person checking access by hand needs only the commands under Mode detection, Identity and the two write-check sections.
+Phase 0 reads this file before any backend is queried. It has eight sections, in order: where `environment.md` lives, which mode the run is in, who the run is authenticated as, whether AWS credentials could change anything, the same question for Kubernetes, how each backend gets its token, how a failing backend is recorded, and the tools and permissions a run needs (Prerequisites). The ledger and report it mentions are defined in SKILL.md (the ledger is `ledger.md` in the run directory); a person checking access by hand needs only the commands under Mode detection, Identity and the two write-check sections.
 
 Everything here is read-only. The only commands that touch IAM are simulations and describe/get/list calls. No write API is ever called to find out whether a write would work.
 
@@ -268,3 +268,30 @@ Behaviour that follows:
 - **Downgrade, don't fill in.** A claim that needed the missing source can be at most `Assumed` and names the gap beside it. A silent absence is never read as "nothing there".
 - **A block is a gap, not something to route around.** An `AccessDenied`, a 403 or a refused connection means the credential does not permit that read. Name the permission or token that is missing, ask for it, and do not try another route to the same data (another profile with more rights, a different tool, a copy of someone's token).
 - **Gaps lead the report.** They appear in the ledger as they happen and again in the report's gap list, each with its fix, so that a reader knows what the conclusion could not see.
+
+## Prerequisites
+
+| Tool | Minimum version | Used for |
+|---|---|---|
+| AWS CLI | v2 (any 2.x; checked against 2.39, October 2026) | every AWS read; v1 output and timestamps differ from the recipes |
+| kubectl | 1.28, and within one minor version of the cluster | `auth whoami` without feature gates, `auth can-i --list`, events, rollout history |
+| Helm | 3.x or 4.x | `helm history` and `helm status` only |
+| gh | 2.x | read-only `gh api`, `gh pr view`, `gh run view`, `gh run list` |
+| jq | 1.6 | turning JSON replies into tables |
+| git, curl, python3 | any current release | reading clones by ref; Prometheus, Loki, Tempo and Sentry HTTP APIs; `python3 -I -c` for local summaries |
+| logcli | optional | bulk Loki pulls |
+| psql, mysql | not used by the skill | the operator's own client, when they run the read-only database queries the run hands them |
+| Grafana MCP server | optional | the same PromQL, LogQL and TraceQL through Grafana; run it with `--disable-write` ([mcp-grafana](https://github.com/grafana/mcp-grafana)) |
+| s5cmd, duckdb, AWS CLI | optional: s5cmd 2.2.0, duckdb 1.4.0, AWS CLI 2.9 | the opt-in S3 log module only ([logs-s3.md](../playbooks/logs-s3.md)); `logs-status` checks all three |
+
+**Auth.** AWS profiles (SSO or assumed roles) named in `environment.md` and passed with `--profile` on every command; kubeconfig contexts named there and passed with `--context`; one environment variable per token-based backend, named in its `datasources[]` row. Nothing is fetched on the user's behalf.
+
+**Least privilege.** Never an `*Admin` role, policy or token.
+
+- AWS: `ReadOnlyAccess` or a tighter custom read policy. Adding `iam:SimulatePrincipalPolicy` and `iam:GetRole` lets the write-check run; without them it reports a gap and uses its [fallback order](#fallback-order-when-the-simulation-is-denied).
+- Kubernetes: the built-in `view` ClusterRole, bound in the namespaces under investigation (it cannot read Secrets, which is intended).
+- Grafana: a service account with the Viewer role.
+- Sentry: a token with read scopes only.
+- S3 log module (optional): `s3:ListBucket` and `s3:GetObject` on the named log buckets only (plus `kms:Decrypt` on the bucket's key when it uses SSE-KMS).
+
+**Metered APIs.** CloudWatch Logs Insights bills per GB scanned, `GetMetricData` bills per metric requested (also when Grafana makes the call), and X-Ray bills per trace retrieved and scanned. Current prices: [CloudWatch pricing](https://aws.amazon.com/cloudwatch/pricing/), [X-Ray pricing](https://aws.amazon.com/xray/pricing/). The S3 log module's downloads bill S3 GET requests and data transfer ([S3 pricing](https://aws.amazon.com/s3/pricing/)); its own caps bound them. Describe and list calls are free but share the account's API rate limits with production automation. The budgets in `environment.md` bound what one run may spend.
