@@ -23,7 +23,7 @@ Access: <profile or context>: <write-check result in the check's own words, copi
 | Severity | <suggested level> because <criterion met>. The incident owner decides. |
 | Pattern | <scheduled, chronic, recurring, sudden or unclassified> · <basis> · <label> |
 | Recommended action | <what a human should do first, in prose> |
-| Time to cause | <minutes from start to the first Likely, and to Confirmed if reached> |
+| Time to finding and cause | <minutes from start to the first finding in chat (ledger `First finding`), to the first Likely, and to Confirmed if reached> |
 | Similar past incidents | <files from `incidents/` that matched, or "none", or "no history yet"> |
 
 If a similar incident has happened before, say which occurrence this is and over what period, and make a permanent fix the first follow-up.

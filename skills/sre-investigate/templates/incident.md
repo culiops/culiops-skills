@@ -20,6 +20,7 @@ cause: <one line>
 deps: [<services or third parties on the failing path>]
 label: <Confirmed|Likely|Assumed>                # unknown cause_category always takes Assumed
 mode: <fast|deep>
+time_to_first_finding_min: <minutes, or null>
 time_to_cause_min: <minutes, or null>
 run: runs/<run directory name>
 ---
