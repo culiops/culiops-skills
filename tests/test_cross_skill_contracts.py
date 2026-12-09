@@ -38,6 +38,11 @@ FIELD_CONTRACTS = [
     ("github_repos", "sre-investigate/environment.template.md", ["iac-review/method/reads.md"]),
     ("local_clones", "sre-investigate/environment.template.md", ["iac-review/method/reads.md"]),
     ("catalog:<path:line>", "pre-flight/SKILL.md", []),
+    ("datasources", "sre-investigate/environment.template.md", ["security-investigate/SKILL.md"]),
+    ("timezone", "sre-investigate/environment.template.md", ["security-investigate/SKILL.md"]),
+    ("## Log sources", "security-investigate/templates/environment-notes.md", ["sre-investigate/SKILL.md"]),
+    ("## Field meanings", "security-investigate/templates/environment-notes.md", ["sre-investigate/SKILL.md"]),
+    ("## Never touch", "security-investigate/templates/environment-notes.md", ["sre-investigate/SKILL.md"]),
 ]
 
 # (token, why it must not appear anywhere under skills/)
@@ -58,6 +63,8 @@ HANDOFFS = [
     ("pre-flight", "change-comms"),
     ("service-discovery", "service-takeover"),
     ("runtime-trace", "service-takeover"),
+    ("sre-investigate", "security-investigate"),
+    ("security-investigate", "sre-investigate"),
 ]
 
 
