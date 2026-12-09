@@ -27,3 +27,4 @@ Every `SKILL.md` is loaded in full on every real use and every test, so each add
 
 - No organisation-specific facts (accounts, service names, channels, time zones, team rules) in skills. Those belong in each user's `environment.md`, CLAUDE.md or operator profile.
 - Iron Laws and hard blocks are changed only by an explicit founder decision.
+- A skill that starts reading another skill's output adds a row to `tests/test_cross_skill_contracts.py`.

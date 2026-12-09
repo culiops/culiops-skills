@@ -17,6 +17,18 @@ Findings reach chat before records are written (founder decision, 2026-12-09). T
 
 Time to first finding is not measured yet. The next review of real sessions is the measurement.
 
+### Fixed
+
+Contracts between skills that had drifted. Check for every item: the new `tests/test_cross_skill_contracts.py` (field contracts, forbidden tokens, handoffs), which failed on these nine rows before the fix and passes after it.
+
+- **pre-flight:** catalogs age by their `Cataloging date`, the stamp `service-discovery` writes (it said `Generated` date).
+- **pre-flight:** a catalog is cited as `catalog:<path:line>`, the label pre-flight itself defines (one passage said `code:<catalog path:line>`).
+- **pre-flight, its iac-change assessor, cloud-cost-investigate, cost-optimize-plan:** the catalog path is `service-discovery/<service>[-<instance>].md`, as `service-discovery` writes it.
+- **service-takeover:** the catalog snapshot keeps the catalog's stamp lines. The catalog never had a `service-discovery-schema` field or front matter.
+- **iac-change-execution:** names `cost-optimize-plan` items and `sre-investigate` reports, both of which hand work to it, as leads whose `live:` rows are re-read in the run.
+- **pre-flight and sre-investigate:** pre-flight's gate diagram names `sre-investigate`. An `sre-investigate` report is the incident reference that pre-flight's Incident Context asks for; pre-flight still reads the failing signal live.
+- `CLAUDE.md`: a skill that starts reading another skill's output adds a row to the contract test.
+
 ## [0.23.0] — 2026-12-09
 
 A new skill for reviewing someone else's IaC pull request. It follows the founder decisions of 2026-12-08: a new skill rather than a pre-flight mode, using pre-flight's evidence labels; the blocking rule for activated findings; one read scope approved once; the Iron Law `EVERY CONTROL IS ABSENT UNTIL EVIDENCE SHOWS IT. A CLAIM NEVER CLEARS A FINDING.`; a 36 KB size cap; no edits to sibling skills. A founder decision of 2026-12-09 (#87) adds that a path newly reachable from outside without authentication or a rate limit is introduced.
