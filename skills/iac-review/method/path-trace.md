@@ -75,6 +75,7 @@ Classify each finding, then set its severity:
 How these rules apply (builder calls):
 
 - *Within reach of IaC* means the setting is managed, or can be added, in this IaC repo with a provider it already uses.
+- A path that this PR or a companion PR newly makes reachable from outside (a new public host, listener, route or ingress rule) is `introduced` when it lacks authentication or a rate limit, even if the routes behind it are old. A missing spend cap on that path is still `activated`, under the cap rule above.
 - When several caps are within reach, the blocking ask is the one that bounds total spend (an enforced spend limit or quota). The other caps, and per-path layers such as a WAF rate rule, are `should-fix`.
 - A layer that is `claimed, not verified` or `out of reach` becomes a finding of severity `question` for the author (does it cover this path?), never an ask to add or fix it.
 - A finding whose fix sits in a companion PR names that PR in its ask (for example "blocking until #77 adds a limit").

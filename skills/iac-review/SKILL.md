@@ -187,7 +187,7 @@ With no evidence, there is no suggestion. "Nothing better found" is a valid outc
 |---------|---------|
 | "The ticket says WAF protects it" | STOP — a ticket is a claim. The WAF is `claimed, not verified` until `live:` shows a rule attached and covering this path. |
 | "The diff is small and correct, so the review is done" | STOP — the risk sits on the path the diff connects. Trace each sensitive-class change to its entry point and its controls. |
-| "It's an old problem, not this PR's" | STOP — if this PR newly connects the gap to cost or exposure, it is `activated`. It is blocking when a cap is within IaC reach and the PR adds none. Only an unconnected, unchanged gap is `pre-existing`. |
+| "It's an old problem, not this PR's" | STOP — a path this PR newly makes reachable from outside without authentication or a rate limit is `introduced`, even with old routes behind it. If this PR newly connects the gap to cost or exposure, it is `activated`. It is blocking when a cap is within IaC reach and the PR adds none. Only an unconnected, unchanged gap is `pre-existing`. |
 | "No caller found, so it's unused" | STOP — read both refs and the companion PR. A hop you could not follow is `UNVERIFIED: <why>`. A grant with no caller is a question for the author, never a clear. |
 | "Infracost shows $0" | STOP — cost diffs default usage to zero. Estimate the worst case: an attainable rate × the `docs:` price. |
 | "I'll just run plan to check" | STOP — plan takes the state lock and runs providers with the reviewer's credentials. Ask for the CI plan or a pasted one; otherwise follow no-plan.md. |

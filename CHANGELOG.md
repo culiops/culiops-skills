@@ -4,9 +4,9 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.23.0] — 2026-12-08
+## [0.23.0] — 2026-12-09
 
-A new skill for reviewing someone else's IaC pull request. It follows the founder decisions of 2026-12-08: a new skill rather than a pre-flight mode, using pre-flight's evidence labels; the blocking rule for activated findings; one read scope approved once; the Iron Law `EVERY CONTROL IS ABSENT UNTIL EVIDENCE SHOWS IT. A CLAIM NEVER CLEARS A FINDING.`; a 36 KB size cap; no edits to sibling skills.
+A new skill for reviewing someone else's IaC pull request. It follows the founder decisions of 2026-12-08: a new skill rather than a pre-flight mode, using pre-flight's evidence labels; the blocking rule for activated findings; one read scope approved once; the Iron Law `EVERY CONTROL IS ABSENT UNTIL EVIDENCE SHOWS IT. A CLAIM NEVER CLEARS A FINDING.`; a 36 KB size cap; no edits to sibling skills. A founder decision of 2026-12-09 (#87) adds that a path newly reachable from outside without authentication or a rate limit is introduced.
 
 ### Added
 
@@ -32,6 +32,10 @@ Measured: one simulated dry run per fixture (neutral staging, a separate scoring
   - the citation check runs over a list of citations built by search, before the verdict and the comments, which cite only the checked record.
 
   These got pytest and a read of the diff. Status precedence, and a claimed or unreachable layer becoming a `question` rather than an ask to fix it, got a single-turn micro-test (2 reps, both GREEN under pressure). Details are in each fixture's `DRY-RUN-NOTES.md`. The main measurement is the next real review.
+- #87, founder decision of 2026-12-09: a path that this PR or a companion PR newly makes reachable from outside (a new public host, listener, route or ingress rule) is `introduced` when it lacks authentication or a rate limit, even if the routes behind it are old. A missing spend cap on that path is still `activated`. One rule line in `method/path-trace.md` and the matching Red Flag row in `SKILL.md`. Checked by a single-turn micro-test (`tests/fixtures/iac-review/pressure/v023-issue87.md`):
+  - On the text as built, 0/2 reps classed a new public host onto old routes with no rate limit as `introduced`. Both called a rate-limit annotation the cap.
+  - On the fixed text, 3/3 did.
+  - A regression scenario on the `usage-billed-path` facts kept the spend-limit finding `activated` and `blocking` (2/2).
 
 ## [0.22.0] — 2026-12-08
 
