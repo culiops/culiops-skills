@@ -25,7 +25,7 @@ Contracts between skills that had drifted. Check for every item: the new `tests/
 - **pre-flight:** a catalog is cited as `catalog:<path:line>`, the label pre-flight itself defines (one passage said `code:<catalog path:line>`).
 - **pre-flight, its iac-change assessor, cloud-cost-investigate, cost-optimize-plan:** the catalog path is `service-discovery/<service>[-<instance>].md`, as `service-discovery` writes it.
 - **service-takeover:** the catalog snapshot keeps the catalog's stamp lines. The catalog never had a `service-discovery-schema` field or front matter.
-- **iac-change-execution:** names `cost-optimize-plan` items and `sre-investigate` reports, both of which hand work to it, as leads whose `live:` rows are re-read in the run.
+- **iac-change-execution:** names `cost-optimize-plan` items and `sre-investigate` reports, both of which hand work to it, as leads whose live evidence is re-read in the run.
 - **pre-flight and sre-investigate:** pre-flight's gate diagram names `sre-investigate`. An `sre-investigate` report is the incident reference that pre-flight's Incident Context asks for; pre-flight still reads the failing signal live.
 - `CLAUDE.md`: a skill that starts reading another skill's output adds a row to the contract test.
 
