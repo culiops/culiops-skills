@@ -44,10 +44,10 @@ Whether the named cause proved right, set after the fact. It is the only measure
 
 - `unknown`: nobody has checked yet. Every new summary starts here. A summary with no `outcome` line counts as `unknown`.
 - `confirmed`: the fix or mitigation for the named cause removed the symptom, or a later run saw the same mechanism again.
-- `refuted`: the fix was applied and the symptom stayed, or a later investigation found a different cause.
+- `refuted`: the fix was applied and the symptom stayed, or a later investigation of the same incident found a different cause.
 - `partly`: the cause was one of several, or right about the component and wrong about the mechanism.
 
-A later run on the same service and environment proposes the update in its record phase, one item per summary still at `unknown`. The basis is a query of that run, or the user's word, recorded as `operator <date>`. The user accepts, edits or skips it like any other item.
+A later run on the same service and environment proposes the update in its record phase, one item per summary still at `unknown`, newest three at most. The basis is a query of that run, or the user's word, recorded as `operator <date>`. The user accepts, edits or skips it like any other item.
 
 To read the record: `grep -h "^outcome:" <output root>/incidents/*.md | sort | uniq -c`.
 

@@ -330,3 +330,68 @@ def test_chain_step_continuation_ends_at_an_unindented_line(tmp_path):
     code, out = run_check(tmp_path, report=report)
     assert code == 1
     assert any(line.startswith("FAIL chain-step-uncited report.md:") for line in out)
+
+
+# Fix pass after the Part C review.
+
+import pytest
+
+
+def test_uncited_assumed_step_passes(tmp_path):
+    report = FAST_REPORT.replace("errors only on revision 42 tasks · Likely · W2-Q4",
+                                 "vendor rejects the payload · Assumed · not visible from here (see Gaps)")
+    report = report.replace("label: Likely", "label: Assumed")
+    code, out = run_check(tmp_path, report=report)
+    assert code == 0, out
+
+
+def test_second_standing_chain_does_not_cap_the_tldr(tmp_path):
+    report = FAST_REPORT.replace(
+        "3. Symptom: ALB 5xx at 7.1% · Confirmed · W1-Q2\n",
+        "3. Symptom: ALB 5xx at 7.1% · Confirmed · W1-Q2\n\nSecond standing explanation:\n\n"
+        "1. Trigger: config push at 09:01 · Assumed\n2. Mechanism: pool size halved · Assumed\n")
+    code, out = run_check(tmp_path, report=report)
+    assert code == 0, out
+
+
+@pytest.mark.parametrize("written", ["label: `Likely`", "label: **Likely**", "Label: Likely", "**label:** Likely"])
+def test_tldr_label_formatting_variants_pass(tmp_path, written):
+    code, out = run_check(tmp_path, report=FAST_REPORT.replace("label: Likely", written))
+    assert code == 0, out
+
+
+@pytest.mark.parametrize("body", ["None found.", "none: no hypothesis survived (see Gaps)"])
+def test_no_cause_chain_variants_pass(tmp_path, body):
+    start = FAST_REPORT.index("## Causal chain")
+    end = FAST_REPORT.index("## Gaps")
+    report = FAST_REPORT[:start] + f"## Causal chain\n\n{body}\n\n" + FAST_REPORT[end:]
+    code, out = run_check(tmp_path, report=report)
+    assert code == 0, out
+
+
+def test_heading_inside_code_fence_is_not_a_heading(tmp_path):
+    report = FAST_REPORT.replace("7.1% of requests failed from 09:04 UTC (W1-Q2).\n",
+                                 "7.1% of requests failed from 09:04 UTC (W1-Q2).\n\n```\n## not a heading\n```\n")
+    code, out = run_check(tmp_path, report=report)
+    assert code == 0, out
+
+
+def test_capitalised_label_word_in_continuation_prose_does_not_cap(tmp_path):
+    report = FAST_REPORT.replace(
+        "at 09:02 · Confirmed · W1-Q1\n",
+        "at 09:02 · Confirmed · W1-Q1\n   - Assumed earlier from the ticket; the event log settles it (W1-Q1)\n")
+    code, out = run_check(tmp_path, report=report)
+    assert code == 0, out
+
+
+@pytest.mark.parametrize("mode", ["Mode: Fast → Deep", "Mode: Deep (continued from Fast)"])
+def test_go_deep_mode_line_reads_as_deep(tmp_path, mode):
+    code, out = run_check(tmp_path, report=DEEP_REPORT.replace("Mode: Deep", mode))
+    assert code == 0, out
+
+
+def test_helper_profile_row_without_wave_id_passes(tmp_path):
+    ledger = LEDGER.replace("| W1-Q1 |", "| PB-Q1..Q17 | 09:09:30 | helper profile reads | n/a | free | see raw/profile.md |\n| W1-Q1 |")
+    code, out = run_check(tmp_path, ledger=ledger)
+    assert code == 0, out
+    assert out[-1] == "check-run: OK — 4 citations, 4 query rows"

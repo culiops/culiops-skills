@@ -28,9 +28,11 @@ QID = re.compile(r"(?<![A-Za-z0-9])W\d+-Q\d+(?!\d)")
 QID_AT_END = re.compile(r"W\d+-Q\d+$")
 PATH_LINE = re.compile(r"[\w./-]*\w\.[A-Za-z][A-Za-z0-9]*:\d+")
 LABEL_WORD = re.compile(r"\b(Confirmed|Likely|Assumed)\b")
-CAUSE_LABEL = re.compile(r"label:\s*(Confirmed|Likely|Assumed)\b")
-MODE = re.compile(r"Mode:\s*(Fast|Deep)\b")
-NUMBERED = re.compile(r"^ {0,3}\d+\.\s")
+CAUSE_LABEL = re.compile(r"label[*_`]*:[*_`]*\s*[*_`]*\s*(confirmed|likely|assumed)\b", re.IGNORECASE)
+MODE = re.compile(r"Mode:\s*([^·\n]*)")
+NUMBERED = re.compile(r"^ {0,3}(\d+)\.\s")
+FENCE = re.compile(r"^\s*(```|~~~)")
+WORKER_ID = re.compile(r"(?<![A-Za-z0-9])H\d+-Q\d+")
 SEPARATOR = re.compile(r"^\|?[\s:|-]*-[\s:|-]*$")
 
 
@@ -45,9 +47,11 @@ def cells(line):
 
 def sections(lines):
     """{heading: (heading line number, [(line number, text), ...])} for `## ` headings."""
-    out, order, current = {}, [], None
+    out, order, current, fenced = {}, [], None, False
     for n, text in lines:
-        if text.startswith("## "):
+        if FENCE.match(text):
+            fenced = not fenced
+        if text.startswith("## ") and not fenced:
             current = text[3:].strip()
             order.append((current, n))
             out.setdefault(current, (n, []))
@@ -57,8 +61,11 @@ def sections(lines):
 
 
 def is_none(body):
+    """The section says "none" (also "None found.", "none: ...") and holds no step or table row."""
     filled = [t.strip() for _, t in body if t.strip()]
-    return len(filled) == 1 and filled[0].lower().rstrip(".") == "none"
+    if not filled or any(NUMBERED.match(t) or t.startswith("|") for t in filled):
+        return False
+    return re.split(r"[^a-z]", filled[0].lower().strip("*_`"), maxsplit=1)[0] == "none"
 
 
 def table_rows(body):
@@ -92,9 +99,10 @@ def chain_steps(body):
     return steps
 
 
-def labels_in(text):
-    exact = [seg.strip() for seg in text.split("·") if seg.strip() in RANK]
-    return exact or LABEL_WORD.findall(text)
+def step_labels(step_lines):
+    """Labels written as their own `·` segment anywhere in the step; bare words only if there is none."""
+    exact = [seg.strip(" *_`") for t in step_lines for seg in t.split("·") if seg.strip(" *_`") in RANK]
+    return exact or [w for t in step_lines for w in LABEL_WORD.findall(t)]
 
 
 def is_reused(text, start):
@@ -127,8 +135,10 @@ def check(report_lines, ledger_lines):
                 fail("query-row-incomplete", "ledger.md", n, "empty " + ", ".join(empty))
             m = QID.search(row[0])
             if not m:
-                if row[0]:
-                    fail("query-row-incomplete", "ledger.md", n, f"ID `{row[0]}` has no W<n>-Q<n>")
+                w = WORKER_ID.search(row[0])
+                if w:
+                    fail("query-row-incomplete", "ledger.md", n,
+                         f"worker ID `{w.group(0)}` not merged: write `W<n>-Q<n> (was {w.group(0)})`")
                 continue
             qid = m.group(0)
             if qid in log_ids:
@@ -139,7 +149,12 @@ def check(report_lines, ledger_lines):
     # Report: mode and headings.
     rep, order = sections(report_lines)
     last_line = report_lines[-1][0] if report_lines else 1
-    mode = next((m.group(1) for _, t in report_lines for m in [MODE.search(t)] if m), None)
+    mode = None
+    for _, t in report_lines:
+        m = MODE.search(t)
+        if m and ("Deep" in m.group(1) or "Fast" in m.group(1)):
+            mode = "Deep" if "Deep" in m.group(1) else "Fast"
+            break
     if mode is None:
         fail("no-mode", "report.md", 1, "no line with `Mode: Fast` or `Mode: Deep`")
     else:
@@ -181,15 +196,20 @@ def check(report_lines, ledger_lines):
         steps = chain_steps(body)
         if not steps:
             fail("chain-step-uncited", "report.md", head, "no numbered steps; one numbered line per step, or \"none\"")
-        for n, step_lines in steps:
+        chain = 0
+        for i, (n, step_lines) in enumerate(steps):
+            if i and NUMBERED.match(step_lines[0]).group(1) == "1":
+                chain += 1  # a further standing explanation; only the first one caps the TL;DR
             text = "\n".join(step_lines)
-            found_labels = [lab for t in step_lines for lab in labels_in(t)]
-            cited = QID.search(text) or PATH_LINE.search(text)
+            found_labels = step_labels(step_lines)
+            # An Assumed step needs no citation: evidence was not available (Constraint 2).
+            only_assumed = bool(found_labels) and all(lab == "Assumed" for lab in found_labels)
+            cited = QID.search(text) or PATH_LINE.search(text) or only_assumed
             missing = ([] if found_labels else ["label (Confirmed, Likely or Assumed)"]) + \
                       ([] if cited else ["query ID or path:line"])
             if missing:
                 fail("chain-step-uncited", "report.md", n, "step has no " + " and no ".join(missing))
-            if found_labels:
+            if found_labels and chain == 0:
                 label = min(found_labels, key=RANK.get)
                 if weakest is None or RANK[label] < RANK[weakest[0]]:
                     weakest = (label, n)
@@ -200,9 +220,9 @@ def check(report_lines, ledger_lines):
             if not m:
                 fail("label-above-weakest", "report.md", cause[0] if cause else tl_head,
                      "TL;DR Cause row has no `label: <Confirmed|Likely|Assumed>`")
-            elif weakest and RANK[m.group(1)] > RANK[weakest[0]]:
+            elif weakest and RANK[m.group(1).capitalize()] > RANK[weakest[0]]:
                 fail("label-above-weakest", "report.md", cause[0],
-                     f"TL;DR says {m.group(1)}; the weakest chain step (line {weakest[1]}) is {weakest[0]}")
+                     f"TL;DR says {m.group(1).capitalize()}; the weakest chain step (line {weakest[1]}) is {weakest[0]}")
 
     # Report: ruled out.
     if "Ruled out" in rep and not is_none(rep["Ruled out"][1]):
