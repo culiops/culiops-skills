@@ -280,6 +280,7 @@ After the report, never before:
 
 1. Propose additions as one diff against the files under the output root:
    - `incidents/<date>-<service>.md` per [templates/incident.md](templates/incident.md), when the run named a cause at any label or the user asks; a Fast run that found nothing creates none unless asked;
+   - `outcome` on earlier summaries of this service and environment that still read `unknown` ([Outcome](templates/incident.md#outcome)): one item each, asking whether the cause held;
    - `lessons.md` lines per [templates/lesson.md](templates/lesson.md), built only from the ledger's Lesson candidates, each with its query ID, plus the confirm, re-verify, contradict and drop updates in [Updates](templates/lesson.md#updates);
    - `profiles/<service>-<env>.md`: the run's `profile.md` merged into the stored profile (or created from it on a first run), covering identifiers added, verified, found stale or found to differ between backends;
    - `environment.md`: when its `timezone` is empty and the user named a zone in chat this run (an IANA name, or a place that maps to one, such as "Tokyo time" for `Asia/Tokyo`), set `timezone` to that IANA name, so later runs do not ask again. An offset or an abbreviation alone gets no item: it may not hold across daylight saving time.
