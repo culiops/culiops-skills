@@ -12,7 +12,7 @@ How to fill it in:
 
 Mode: <Fast | Deep>
 Budget used: <data queries used / allowed (free control-plane reads are logged, not counted)> · <log GB scanned / allowed> · <CloudWatch metric requests / allowed> · <other metered units, if any>
-First finding: <UTC time the first wave summary that carried an observation about the incident was printed, and minutes since the run's first `date -u`>
+First finding: <UTC time of the first wave summary that carried an observation about the incident, from a `date -u` run in the ledger write right after it, and minutes since the run's first `date -u`>
 
 ## Problem
 

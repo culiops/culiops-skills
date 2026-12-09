@@ -330,7 +330,7 @@ Run the approved batch. Raw output stays in the session for analysis; it is **ne
 
 #### Findings in chat
 
-As soon as analysis has them, and before any drill-down proposal or file write, print the findings: one sentence answering the operator's question, then at most five lines, largest first. Anomaly: driver, delta, verdict. Waste: action, saving per month, confidence. Attribution: line item and amount, then the untraced total. Every line cites `live:<#>`. A GATE 3 proposal goes in the same message, after the findings.
+As soon as analysis has them, and before any drill-down proposal or file write, print the findings: one sentence answering the operator's question, then at most five lines, largest first. Anomaly: driver, delta, verdict. Waste: action, saving per month with its Law 3 labels and `realizable`. Attribution: line item and amount, then the context cost (no catalog match). Every line cites its evidence, as Law 3 requires. A GATE 3 proposal goes in the same message, after the findings.
 
 #### Drill-down decision
 
