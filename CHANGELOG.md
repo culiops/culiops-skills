@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 Findings reach chat before records are written (founder decision, 2026-12-09). The founder's report of real sessions, where the investigate skills wrote notes for a long time before showing anything, is the baseline, so no baseline run was made.
 
+### Added
+
+- **sre-investigate:** `bin/check-run` checks a finished run's report and ledger: every query ID the report cites is in the Query log; each causal-chain step and each ruled-out row carries a label and a citation; the TL;DR label is not above the weakest chain step; the report has its mode's headings, in order, and no others; Query log rows are complete, unique and use `W<n>-Q<n>` IDs. Phase 5 runs it once the report is written and the TL;DR printed, allows one fix pass, and puts any `FAIL` line that remains in Gaps. It replaces the Red Flag on missing headings. Checks: 29 unit tests. On the `n-plus-one-flat-db-p95` example run it reports one true problem, which the example keeps: a ledger row `PB-Q1..Q17` holds seventeen helper reads under IDs outside `W<n>-Q<n>`.
+- **sre-investigate:** each incident summary records `outcome` (`unknown` when written, then `confirmed`, `refuted` or `partly`) and its basis. A later run on the same service and environment asks about summaries still at `unknown` in its record phase; a `refuted` summary is no longer a history lead. Checks: `grep`; no test reads the incident template.
+
+No accuracy figure exists yet. The first will come from the `outcome` of real incident summaries.
+
 ### Changed
 
 - **sre-investigate:** after each wave, the wave summary (at most five lines, each observation with its query ID) is printed before any file is written. The wave's ledger rows follow in the same turn, before the next wave is planned. This reverses the Red Flag that held chat output until the query-log rows were in. A suspected cause is only a hypothesis in the summary: `Assumed` until tested in Fast mode, no label in Deep mode. After wave 0, chat also says which alarms are firing and since when (UTC), when alarm history was read. The Prerequisites body moved to `access/standalone.md`, which Phase 0 already reads, to stay within the byte cap. Checks: structure tests; single-turn micro-tests, Fast 3/3 and Deep 2/2 passed.
