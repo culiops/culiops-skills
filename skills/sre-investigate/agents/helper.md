@@ -28,6 +28,7 @@ Service: <service>
 Environment: <environment>
 Profile template: <skill directory>/templates/profile.md
 Identifier lessons (hints only, up to ten): <lines, or "none">
+Never touch (no query of yours reaches these, even read-only): <the ledger's never-touch: gaps, or "none">
 
 Run the discovery checklist in one wave, using the playbooks for the backends listed in environment.md:
 - log label values or log groups matching the service name (Loki labels, CloudWatch log groups, Kubernetes labels)
