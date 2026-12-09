@@ -404,7 +404,7 @@ For each gate approval, each delegated-skill instruction issued, each CLI comman
 
 - `service-takeover-version: <x.y.z>` in `state.md` frontmatter.
 - `handoff-package-schema: 1` at the top of `README.md` (bumped on breaking structural changes).
-- Each snapshot retains the source artifact's schema version in its own frontmatter (copied as-is). The orchestrator reads `runtime-profile-schema` (current: 2) and the catalog stamp to decide which rules apply.
+- Each snapshot keeps the source artifact's version marker as-is (the profile's frontmatter, the catalog's stamp lines). The orchestrator reads `runtime-profile-schema` (current: 2) and the catalog stamp to decide which rules apply.
 
 #### Reminder
 
@@ -471,7 +471,7 @@ Three layers, ordered by build effort:
 - Skill version in this file's frontmatter (`service-takeover-version`).
 - `state.md` carries the skill version at the top of its frontmatter, stamped at run start.
 - Handoff package's `README.md` declares `handoff-package-schema: 1` at the top. Bumped only on breaking structural changes (e.g., renaming `readiness-scorecard.md` to a different filename, or restructuring the README sections such that downstream parsers break).
-- Snapshots retain the source artifact's own schema version in their frontmatter — `service-catalog.md` keeps `service-discovery-schema: <N>`, `runtime-profile.md` keeps its `runtime-profile-schema: <N>`. The orchestrator never rewrites snapshot frontmatter.
+- Snapshots keep the source artifact's own version marker as-is — `service-catalog.md` keeps the catalog's stamp lines (commit, `Cataloging date`), `runtime-profile.md` keeps its `runtime-profile-schema: <N>`. The orchestrator never rewrites a snapshot's frontmatter or stamp.
 
 ## Out of Scope for v1
 

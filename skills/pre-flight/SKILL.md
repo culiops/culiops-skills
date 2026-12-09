@@ -265,7 +265,7 @@ Using the matched assessor's `## L1 — Static Risk Signals` section, analyze:
 - The plan/diff output (primary source)
 - The IaC code in the repo (for context the plan doesn't show — module structure, variable definitions)
 - Git history (commits to the changed paths on the branch this change merges to, in the last 7 days)
-- Service-discovery catalog if it exists (`.culiops/service-discovery/<service>.md`)
+- Service-discovery catalog if it exists (`.culiops/service-discovery/<service>[-<instance>].md`)
 - The evidence table, if a calling skill passed one
 
 Produce preliminary scores for categories: 1 (blast radius), 2 (reversibility), 3 (change velocity), 4 (dependency impact), 7 (observability readiness), 8 (cost impact), 9 (security posture). Each score cites its `plan:` / `code:` source. Record drift rows. Mark each changed attribute app-facing or not-app-facing; if all are not-app-facing, category 11 is Green now.
@@ -337,7 +337,7 @@ Apply the traffic-light scoring from the Risk Categories table:
 The report is a claim about production. Check it before the operator reads it.
 
 1. **Citation check.** Re-open the cited source for each of these: every Red; every Green on categories 1, 2, 4, 7, 9, 10 and 11; every hard-block condition; and the factual premise of each mitigation. Confirm the cited line says what the finding says, and that each `docs:` page was read this session and says what the finding claims about the behaviour; a `docs:` URL that was not read is `UNVERIFIED`. A comment, a `# (N unchanged attributes hidden)` line, or a resource name does not support a claim about values. When the line doesn't support the claim, fix the citation or downgrade the score (Green → ⚪). Record each fix.
-2. **Source conflicts.** A finding that rests on a catalog note, a code comment or an operator statement, where code, plan or live evidence says otherwise: the stronger source wins and the conflict becomes a drift row. Catalogs are as old as their `Generated` date.
+2. **Source conflicts.** A finding that rests on a catalog note, a code comment or an operator statement, where code, plan or live evidence says otherwise: the stronger source wins and the conflict becomes a drift row. Catalogs are as old as their `Cataloging date`.
 3. **Verdict arithmetic.** Recompute the verdict from the Step 5 rules and write the working: which categories are Red, the Yellow + ⚪ count, and which hard-block conditions were checked.
 4. **Fresh eyes — always, unless the verdict is RED — soft block.** A soft block already makes the operator acknowledge each Red with a reason. GREEN and YELLOW let the change proceed on the report's word alone, and a hard block stops it, so those three get a second read. If unsure, run it. Give a separate reviewer, in a fresh context, the evidence (plan text, cited files, live results, L2 answers) and the scoring rules — **not** your scores. It scores the 11 categories itself. Re-read the evidence for every category where you disagree, settle it, and show any remaining disagreement to the operator. If no separate reviewer can be run, write `fresh-eyes: not run` and why.
 5. **Not verified.** List every claim that rests on `operator-stated`, `UNVERIFIED`, or a search that could miss uses (Step 3b), so the operator knows what to check by hand.
@@ -449,7 +449,7 @@ When `.culiops/service-discovery/<service>[-<instance>].md` exists, pre-flight r
 | Observability readiness | Declared signal envelopes, known alarm gaps |
 | Security posture | Secret references (names, never values), IAM roles already in use |
 
-Catalog content is evidence of what was true when the catalog was written — cite it as `code:<catalog path:line>` and prefer live evidence when the two disagree.
+Catalog content is evidence of what was true when the catalog was written — cite it as `catalog:<path:line>` and prefer live evidence when the two disagree.
 
 When no catalog exists, pre-flight still works — it scores dependency impact and observability as ⚪ unknown and suggests running service-discovery first in its `Next:` line (Step 7).
 
@@ -459,7 +459,7 @@ Pre-flight is called by other skills as a risk gate:
 
 ```
 service-discovery → (catalog) → pre-flight ← iac-change-execution
-                                           ← incident-investigation (future)
+                                           ← sre-investigate (operator-run)
 ```
 
 Pre-flight takes the same input, produces the same report, and enforces the same gates regardless of whether it's invoked directly or by another skill. Inline mode: a caller that passes the block below has already held GATE 1, the L2 questions it answered and the reads it ran, and it holds GATE 2 on GREEN or YELLOW at its own execution gate; every check still runs (Constraint 14). The calling skill checks the verdict before proceeding.
