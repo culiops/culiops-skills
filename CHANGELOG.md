@@ -4,6 +4,19 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+Findings reach chat before records are written (founder decision, 2026-12-09). The founder's report of real sessions, where the investigate skills wrote notes for a long time before showing anything, is the baseline, so no baseline run was made.
+
+### Changed
+
+- **sre-investigate:** after each wave, the wave summary (at most five lines, each observation with its query ID) is printed before any file is written. The wave's ledger rows follow in the same turn, before the next wave is planned. This reverses the Red Flag that held chat output until the query-log rows were in. A suspected cause is only a hypothesis in the summary: `Assumed` in Fast mode, no label in Deep mode. The Prerequisites body moved to `access/standalone.md`, which Phase 0 already reads, to stay within the byte cap. Checks: structure tests; single-turn micro-tests, Fast 3/3 and Deep 2/2 passed.
+- **sre-investigate:** time to first finding is recorded: `First finding` in the ledger header, `Time to finding and cause` in the report's TL;DR, `time_to_first_finding_min` in the incident summary. Checks: structure tests and `grep`.
+- **security-investigate:** each wave's gist is printed before its ledger rows are written, still in the same turn. The preserve-and-hash step, the intake stop and the checkpoint are unchanged. Checks: structure tests and `grep`.
+- **cloud-cost-investigate:** findings are printed in chat as soon as analysis has them, before any drill-down proposal or file write. The report opens with a `## TL;DR`, and the final message prints it. The header lines and the remediation heading that `cost-optimize-plan` reads are unchanged. Checks: structure tests and `grep`.
+
+Time to first finding is not measured yet. The next review of real sessions is the measurement.
+
 ## [0.23.0] — 2026-12-09
 
 A new skill for reviewing someone else's IaC pull request. It follows the founder decisions of 2026-12-08: a new skill rather than a pre-flight mode, using pre-flight's evidence labels; the blocking rule for activated findings; one read scope approved once; the Iron Law `EVERY CONTROL IS ABSENT UNTIL EVIDENCE SHOWS IT. A CLAIM NEVER CLEARS A FINDING.`; a 36 KB size cap; no edits to sibling skills. A founder decision of 2026-12-09 (#87) adds that a path newly reachable from outside without authentication or a rate limit is introduced.
