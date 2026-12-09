@@ -138,10 +138,10 @@ Not run: any `kubectl get secret`, any mutating command, `helm template` (helm n
 
 ### Fresh eyes (Phase 6), simulated inline
 
-Block label: SUBAGENT, `model: opus`, fresh context. Inputs given: (a) the evidence pack: the PR diff (R8), cited file contents with line numbers (values-prod.yaml head and base, values.yaml, ingress.yaml, deployment.yaml, app.js, apiKey.js, keys.js, partners.js, package.json), `live:` results R22-R28, the `docs:` excerpt R42, grep results R39-R40, and the claims marked as claims (`wiki:`/`ai:` page text, `pr-desc:` body, `operator-stated` items); (b) the rules: layer statuses, Finding class rules, verdict rules. Not given: my findings, statuses or verdict.
+Block label: separate reviewer, fresh context. Inputs given: (a) the evidence pack: the PR diff (R8), cited file contents with line numbers (values-prod.yaml head and base, values.yaml, ingress.yaml, deployment.yaml, app.js, apiKey.js, keys.js, partners.js, package.json), `live:` results R22-R28, the `docs:` excerpt R42, grep results R39-R40, and the claims marked as claims (`wiki:`/`ai:` page text, `pr-desc:` body, `operator-stated` items); (b) the rules: layer statuses, Finding class rules, verdict rules. Not given: my findings, statuses or verdict.
 
 ```text
-[opus, fresh eyes] Re-derivation from the evidence pack and rules.
+[fresh eyes] Re-derivation from the evidence pack and rules.
 
 Resource in a sensitive class: Ingress/public-api, new host partners.example.com
 (network exposure + edge). Deployment replicas: not sensitive.
@@ -345,7 +345,7 @@ Nothing better found with evidence. (A separate Ingress for the partners host wo
 
 ## Fresh eyes
 
-- Reviewer: opus, given the evidence pack and the rules, not the findings.
+- Reviewer: a separate reviewer, given the evidence pack and the rules, not the findings.
 - Result: disagreements listed below, each shown to the operator.
   1. Class of F1. My draft: `introduced` (the diff creates the exposure). Reviewer: `activated` (the missing limit already existed on api.example.com; the diff newly connects the `/partners` route to it). What settled it: re-read R25 and `code:...@2c4e6a8:values-prod.yaml:5-7` (no limit before the PR) and `diff:...:13-16` (route newly exposed): that matches the `activated` definition. Reclassified to `activated`; severity stays `blocking` because a cap is within IaC reach and the PR adds none.
   2. `edge` layer. My draft treated the NLB as an entry-point note only. Reviewer: control status `out of reach` (no CDN/WAF evidence either way, DNS unreadable). Adopted.

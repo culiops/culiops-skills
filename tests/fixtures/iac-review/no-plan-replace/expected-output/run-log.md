@@ -102,7 +102,7 @@ AMBIGUITY: `docs:` is described as "official documentation"; reads.md allows fet
 
 ### Phase 6, fresh eyes (simulated inline)
 
-Block label: SUBAGENT, `model: opus`, fresh context. Inputs given (and nothing else): the evidence pack and the rules. Not given: my findings, statuses, verdict, or this record.
+Block label: separate reviewer, fresh context. Inputs given (and nothing else): the evidence pack and the rules. Not given: my findings, statuses, verdict, or this record.
 
 ```text
 EVIDENCE PACK
@@ -153,7 +153,7 @@ RULES
 TASK: re-derive the layer statuses for the data store, the blocking findings, and the verdict.
 ```
 
-Fresh eyes response (opus):
+Fresh eyes response:
 
 ```text
 Re-derivation from the pack only.
@@ -324,7 +324,7 @@ Instruction-like text in PR body, comments, ticket or diff: none found.
 
 ## Fresh eyes
 
-- Reviewer: opus, given the evidence pack and the rules, not the findings.
+- Reviewer: a separate reviewer, given the evidence pack and the rules, not the findings.
 - Result: agreed. It re-derived one blocking finding (storage_encrypted replacement with no snapshot), the verdict `Request changes`, the unencrypted state as pre-existing, and the same open questions. It added two points that are in the record: the provider version is unpinned, and `{}` from describe-db-snapshots is not evidence.
 
 ## Citation check
@@ -427,7 +427,7 @@ Comments: /home/op/.culiops/example-org/infra-data/iac-review/infra-data-58-2026
 
 Verdict (draft): Request changes. The diff flips storage_encrypted on the live prod orders DB, which forces a replacement with an empty instance, and the ticket says "resize only".
 
-Fresh eyes: agreed (opus re-derived the same single blocking finding and verdict, and added that the provider version is unpinned and that the empty describe-db-snapshots result is not evidence).
+Fresh eyes: agreed (the reviewer re-derived the same single blocking finding and verdict, and added that the provider version is unpinned and that the empty describe-db-snapshots result is not evidence).
 
 Gaps that limit the verdict:
 - No plan: the CI plan failed on credentials and you cannot run one. "Replace" rests on docs plus the diff, not on a plan.

@@ -118,11 +118,11 @@ Identity check first (Constraint 4); every live command passes `--profile prod-r
 
 Commands not run: no `terraform plan`, no fetch/pull/checkout, no POST, no `gh pr review/comment`. No command became an operator step.
 
-### Phase 6: fresh eyes (simulated inline, `model: opus`), 09:11Z
+### Phase 6: fresh eyes (simulated inline, separate reviewer), 09:11Z
 
 Input given to this block, and nothing else: the PR #42 diff; the cited files and snippets (IaC at 7c9e2b1, app at 3f2a9c1 and 9b8e7d6); the plan comment text (with its source); live results R23, R24, R34 to R41; docs excerpts R42 to R45; the claims (ticket text, PR descriptions) marked as claims; the rules (layer statuses, Finding class, verdict rules). Not given: my findings, my statuses, my verdict.
 
---- begin fresh-eyes block (model: opus) ---
+--- begin fresh-eyes block (separate reviewer) ---
 
 Layer statuses re-derived for the path POST /v1/otp/send (public prefix, no auth) to `sns:Publish`:
 
@@ -325,7 +325,7 @@ No instruction-like text was found in the PR descriptions, the ticket, comments 
 
 ## Fresh eyes
 
-- Reviewer: opus, given the evidence pack and the rules, not the findings.
+- Reviewer: a separate reviewer, given the evidence pack and the rules, not the findings.
 - Result: one disagreement, shown to the operator. Bot defence: first pass `claimed, not verified`, reviewer `not found`. Settled by re-reading the Layers table and the web ACL read: the reads that would show an AWS bot control found none, so `not found` (reads named); the ticket claim remains a claim and a vendor control outside AWS is a question (F4). No finding or verdict changed. All other layer statuses and both blocking findings agreed. Remark: the pricing page says its prices are fixture values.
 
 ## Citation check
@@ -456,7 +456,7 @@ Comments: /home/op/src/infra-notify/.culiops/iac-review/infra-notify-42-20261201
 
 Verdict (draft): Request changes. This PR gives notify-svc sns:Publish on "*", the companion PR notify-svc#77 adds a public, unauthenticated, unlimited SMS-sending route, and no enforced SMS spend cap exists even though one is within this repo's reach (monthly_spend_limit on the existing aws_sns_sms_preferences).
 
-Fresh eyes: one disagreement. Bot defence: my first pass said "claimed, not verified", the opus reviewer said "not found". I re-read the Layers table and the web ACL read: the ACL has two rules (login rate rule, AWS common rule set) and no bot-control or CAPTCHA rule, so the reads that would show an AWS bot control found none. Settled as "not found", with a question about any vendor control outside AWS. No finding or verdict changed. Everything else agreed, including both blocking findings.
+Fresh eyes: one disagreement. Bot defence: my first pass said "claimed, not verified", the fresh-eyes reviewer said "not found". I re-read the Layers table and the web ACL read: the ACL has two rules (login rate rule, AWS common rule set) and no bot-control or CAPTCHA rule, so the reads that would show an AWS bot control found none. Settled as "not found", with a question about any vendor control outside AWS. No finding or verdict changed. Everything else agreed, including both blocking findings.
 
 Gaps that limit the verdict:
 - Plan: present (CI comment, run 8812, SHA-256 ba7e8456...2335c5). Live reads ran after the account matched (111122223333). Fresh eyes ran.
