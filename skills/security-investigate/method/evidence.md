@@ -108,7 +108,7 @@ Order of collection follows order of volatility: sampled request views, short-re
 
 ## UTC and local time
 
-All queries, tables and timelines are in UTC. The operator's zone comes from `timezone` in [config.md](../templates/config.md) or is asked once, inside the intake message (not a separate stop). When the operator states a time in their local zone ("from 1pm"), convert it to UTC, record both (UTC first, local beside it) and the IANA zone name used, for example `13:00 Asia/Ho_Chi_Minh = 06:00 UTC`, and never infer a zone from an offset a tool printed. Convert every source's timestamps (CLI output, audit logs, git, tickets) to UTC before comparing or bucketing. When the zone was learned this run and `config.md` has none, propose saving it at the record phase.
+All queries, tables and timelines are in UTC. The operator's zone comes from `timezone` in [config.md](../templates/config.md), else from sre-investigate's `environment.md`, or is asked once, inside the intake message (not a separate stop). When the operator states a time in their local zone ("from 1pm"), convert it to UTC, record both (UTC first, local beside it) and the IANA zone name used, for example `13:00 Asia/Ho_Chi_Minh = 06:00 UTC`, and never infer a zone from an offset a tool printed. Convert every source's timestamps (CLI output, audit logs, git, tickets) to UTC before comparing or bucketing. When the zone was learned this run and `config.md` has none, propose saving it at the record phase.
 
 ## Lesson candidates
 

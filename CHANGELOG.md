@@ -24,6 +24,8 @@ No accuracy figure exists yet. The first will come from the `outcome` of real in
 - **security-investigate:** each wave's gist is printed before its results go into the ledger, still in the same turn. Each command's read-only classification is still written to the query log before it runs. The preserve-and-hash step, the intake stop and the checkpoint are unchanged. Checks: structure tests and `grep`.
 - **cloud-cost-investigate:** findings are printed in chat as soon as analysis has them, before any drill-down proposal or file write; each saving carries its Law 3 labels and `realizable`. The report opens with a `## TL;DR`, and the final message prints it. The header lines and the remediation heading that `cost-optimize-plan` reads are unchanged. Checks: structure tests and `grep`.
 
+- **sre-investigate and security-investigate:** the time zone has a second source, the other skill's file. The final review found that design D's zone sharing contradicted both skills' zone Constraints; the founder chose to amend them (2026-12-09). sre-investigate Constraint 13: `environment.md`, else security-investigate's `config.md`, else ask. security-investigate Constraint 9: `config.md`, else sre-investigate's `environment.md`, else ask. The window rule, the zone Red Flags, the report template, the evidence method and the config template follow. A zone read from the other skill's file is not copied into the reader's own file, so the two cannot drift. Checks: structure tests and `grep`; a single-turn micro-test on sre-investigate with no zone in `environment.md` and a rough local time, 2/2 used the other file's zone, said so, and did not stop to ask.
+
 Time to first finding is not measured yet. The next review of real sessions is the measurement.
 
 ### Fixed
