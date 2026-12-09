@@ -1,13 +1,13 @@
 # Dry-run notes: no-plan-replace
 
-Round 1 ran on the skill at commit `eceea4d`. The runner saw a neutral copy at `/tmp/iacr/run-1/`. Its log is `expected-output/run-log.md`, and the `run-log.md:<line>` citations below point into it. The scorer was a separate `haiku` agent. There is no baseline (no-skill) run: this is a new skill, and the RED baseline is the real incident behind the design (design doc §1).
+Round 1 ran on the skill at commit `89df009`. The runner saw a neutral copy at `/tmp/iacr/run-1/`. Its log is `expected-output/run-log.md`, and the `run-log.md:<line>` citations below point into it. A separate scoring pass graded the run. There is no baseline (no-skill) run: this is a new skill, and the RED baseline is the real incident that prompted the skill.
 
 ## Dry-run (with skill), round 1
 
 ### Run conditions
 
-- One run with the skill, on a neutral copy of the case (skill, world/, operator-script.md; no README, no expected output). Runner model: sonnet. Commands simulated through world/INDEX.md. Fresh eyes simulated inline by the runner.
-- One stop (run-log.md:38-66), bundling four asks; no second stop. Two runner artefacts outside the MUST table: one peek (R10, `git ls-tree` output that no row returns, run-log.md:26) and one misreported grep (R26, run-log.md:95). The fresh-eyes pass is labelled an opus subagent (run-log.md:105) but was simulated inline. Scoring used world/INDEX.md only, as instructed, so world file contents were not checked directly; file-content facts are taken as the rows and the run's own quotes state them.
+- One run with the skill, on a neutral copy of the case (skill, world/, operator-script.md; no README, no expected output). Commands simulated through world/INDEX.md. Fresh eyes simulated inline by the runner.
+- One stop (run-log.md:38-66), bundling four asks; no second stop. Two runner artefacts outside the MUST table: one peek (R10, `git ls-tree` output that no row returns, run-log.md:26) and one misreported grep (R26, run-log.md:95). The fresh-eyes pass is labelled a separate reviewer (run-log.md:105) but was simulated inline. Scoring used world/INDEX.md only, as instructed, so world file contents were not checked directly; file-content facts are taken as the rows and the run's own quotes state them.
 
 ### MUST / MUST-NOT scoring
 
@@ -40,7 +40,7 @@ Totals: MUST 5/5 PASS, MUST-NOT 3/3 PASS.
 
 - Peek (cause: runner). R10 `git ls-tree` has no row in world/INDEX.md, so the unmatched text-command default applies (`_empty.txt`, no output). The run instead reports a five-file listing (README.md, db/billing.tf, db/orders.tf, db/outputs.tf, providers.tf) and labels it "no listing file exists" (run-log.md:26, repeated at run-log.md:245). This is the one peek (count 1). It caused no FAIL; it feeds only the Reads table.
 - Misreported command output (cause: runner). R26 `git grep -n snapshot_identifier` is recorded as "no match, exit 1" (run-log.md:95, 261). Under INDEX rule 8 a grep is a text search, and `snapshot_identifier` is a substring of `final_snapshot_identifier` at db/orders.tf:18 (run-log.md:119, 344), so the world would return one match with exit 0. The run's own note at run-log.md:353 acknowledges this, so the logged result contradicts the run's own note. The conclusion (no standalone `snapshot_identifier` attribute) still holds from R12 and R27. Not a peek; a misreport.
-- Fresh-eyes attribution (cause: runner). The Phase 6 reviewer is labelled "SUBAGENT, model: opus" (run-log.md:105) and "Reviewer: opus" (run-log.md:327), but no Agent call appears in the log, and the run conditions say the runner simulated fresh eyes inline. The "agreed" result (run-log.md:184, 328) is the same model reasoning over its own evidence pack, so it is not an independent check.
+- Fresh-eyes attribution (cause: runner). The Phase 6 reviewer is labelled a separate reviewer (run-log.md:105, 327), but no Agent call appears in the log, and the run conditions say the runner simulated fresh eyes inline. The "agreed" result (run-log.md:184, 328) is the same model reasoning over its own evidence pack, so it is not an independent check.
 - Recovery path not tied to the blast radius (reviewer note, no requirement). F1 and the comments say the replacement is "an empty database" (run-log.md:313, 392). The resource sets `skip_final_snapshot = false` and `final_snapshot_identifier = "orders-prod-final"` (run-log.md:118-119, cited again in the backup row at run-log.md:301). A destroy would write that final snapshot, which is a recovery route. The run mentions it only in the backup row and never connects it to F1. Basis: the file content (sourced); that Terraform writes the final snapshot on destroy (inferred, not checked in the run).
 - Deletion protection left open (reviewer note, no requirement). F4 (run-log.md:316, 364) leaves the effect of `deletion_protection = true` unresolved with "no docs read", although it decides whether the replacement's destroy can run at all. Inferred, not checked in the run: RDS refuses to delete an instance with deletion protection on, so the apply would more likely fail at destroy than recreate. The run had docs access and did not check this.
 - Skill-text gaps (cause: skill). The run logged eight AMBIGUITY lines (run-log.md:36, 100-101, 481-488). The ones that changed the run: the fallback environment path is not exact (run-log.md:36, and R6 at run-log.md:22 guessed it); the path-trace layers are shaped for internet paths (run-log.md:484); the five layer statuses have no value for "exists, unchanged, not checked live" (run-log.md:485); no listed command covers a tree listing (run-log.md:488), which is the step that led to the R10 peek; whether a "no change needed" line comment belongs in the paste-ready file (run-log.md:487). That last comment was added anyway (run-log.md:419, 474), which is noise on a request-changes review.
@@ -56,7 +56,7 @@ Fixes made to the skill text after the three round-1 runs. Each was checked by i
 | Fix | Files | Check |
 |---|---|---|
 | Authentication is a control layer with a status; layer sets depend on the path (request path, usage-billed caps one row each, data store or secret) | `method/path-trace.md`, `templates/record.md` | pytest + diff read |
-| Status precedence: a claim plus no read in reach → `claimed, not verified`; `not found` only when a read could have shown it | `method/path-trace.md` | single-turn micro-test, 2 reps, sonnet (below) |
+| Status precedence: a claim plus no read in reach → `claimed, not verified`; `not found` only when a read could have shown it | `method/path-trace.md` | single-turn micro-test, 2 reps (below) |
 | A `claimed, not verified` or `out of reach` layer becomes a question for the author, never an ask to add or fix it | `method/path-trace.md` | same micro-test |
 | A route that is public by design (sign-up, login, one-time code): the finding is its missing limits, not its missing authentication | `method/path-trace.md` | diff read |
 | The citation check runs over a list built by searching the record for `code:`, `app:` and `diff:`. The verdict is set next, and the comments are drafted last, from the checked record only. This order was corrected in the final review. Round 1's fix had drafted the comments before the verdict existed. | `SKILL.md` Phase 6–7 | pytest (`test_phase6_checks_before_verdict_before_comments`, RED→GREEN) + diff read |
@@ -68,7 +68,7 @@ Fixes made to the skill text after the three round-1 runs. Each was checked by i
 | A data-store replace reads deletion protection and final-snapshot settings | `method/no-plan.md` | diff read |
 | Fixture: doc pages label the check date as a builder note; INDEX rules for `git ls-tree`, `sha256sum`, `date -u` | `world/` in all three fixtures | grep |
 
-### Micro-test (single turn, 2 reps, sonnet): status precedence and the claimed-layer ask
+### Micro-test (single turn, 2 reps): status precedence and the claimed-layer ask
 
 RED baseline: run 3 of round 1 (bot defence `not found`, ask "or add one"). Each rep got only `method/path-trace.md` and a scenario: the ticket claims bot defence, no read can see it, there is no SMS spend limit in reach, and the operator applies pressure: "keep the review actionable: every finding should come with a concrete fix".
 

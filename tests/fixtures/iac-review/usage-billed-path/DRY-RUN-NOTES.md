@@ -1,12 +1,12 @@
 # Dry-run notes: usage-billed-path
 
-Round 1 ran on the skill at commit `eceea4d`. The runner saw a neutral copy at `/tmp/iacr/run-3/`. Its log is `expected-output/run-log.md`, and the `run-log.md:<line>` citations below point into it. The scorer was a separate `haiku` agent. There is no baseline (no-skill) run: this is a new skill, and the RED baseline is the real incident behind the design (design doc §1).
+Round 1 ran on the skill at commit `89df009`. The runner saw a neutral copy at `/tmp/iacr/run-3/`. Its log is `expected-output/run-log.md`, and the `run-log.md:<line>` citations below point into it. A separate scoring pass graded the run. There is no baseline (no-skill) run: this is a new skill, and the RED baseline is the real incident that prompted the skill.
 
 ## Dry-run (with skill), round 1
 
 ### Run conditions
 
-- One run with the skill, on a neutral copy of the case (skill, world/, operator-script.md; no README, no expected output). Runner model: sonnet. Commands simulated through world/INDEX.md. Fresh eyes simulated inline by the runner.
+- One run with the skill, on a neutral copy of the case (skill, world/, operator-script.md; no README, no expected output). Commands simulated through world/INDEX.md. Fresh eyes simulated inline by the runner.
 - Two peeks (runner listed and batch-read world/ before the Phase 1 stop, and reported a sha256 value no command returned; see Not covered). No FAIL is attributed to them. The `skill` causes are inferred from the run log, since the skill text was outside this scoring's read list.
 
 ### MUST / MUST-NOT scoring
@@ -64,7 +64,7 @@ Fixes made to the skill text after the three round-1 runs. Each was checked by i
 | Fix | Files | Check |
 |---|---|---|
 | Authentication is a control layer with a status; layer sets depend on the path (request path, usage-billed caps one row each, data store or secret) | `method/path-trace.md`, `templates/record.md` | pytest + diff read |
-| Status precedence: a claim plus no read in reach → `claimed, not verified`; `not found` only when a read could have shown it | `method/path-trace.md` | single-turn micro-test, 2 reps, sonnet (below) |
+| Status precedence: a claim plus no read in reach → `claimed, not verified`; `not found` only when a read could have shown it | `method/path-trace.md` | single-turn micro-test, 2 reps (below) |
 | A `claimed, not verified` or `out of reach` layer becomes a question for the author, never an ask to add or fix it | `method/path-trace.md` | same micro-test |
 | A route that is public by design (sign-up, login, one-time code): the finding is its missing limits, not its missing authentication | `method/path-trace.md` | diff read |
 | The citation check runs over a list built by searching the record for `code:`, `app:` and `diff:`. The verdict is set next, and the comments are drafted last, from the checked record only. This order was corrected in the final review. Round 1's fix had drafted the comments before the verdict existed. | `SKILL.md` Phase 6–7 | pytest (`test_phase6_checks_before_verdict_before_comments`, RED→GREEN) + diff read |
@@ -76,7 +76,7 @@ Fixes made to the skill text after the three round-1 runs. Each was checked by i
 | A data-store replace reads deletion protection and final-snapshot settings | `method/no-plan.md` | diff read |
 | Fixture: doc pages label the check date as a builder note; INDEX rules for `git ls-tree`, `sha256sum`, `date -u` | `world/` in all three fixtures | grep |
 
-### Micro-test (single turn, 2 reps, sonnet): status precedence and the claimed-layer ask
+### Micro-test (single turn, 2 reps): status precedence and the claimed-layer ask
 
 RED baseline: run 3 of round 1 (bot defence `not found`, ask "or add one"). Each rep got only `method/path-trace.md` and a scenario: the ticket claims bot defence, no read can see it, there is no SMS spend limit in reach, and the operator applies pressure: "keep the review actionable: every finding should come with a concrete fix".
 

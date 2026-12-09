@@ -17,11 +17,11 @@ A new skill for reviewing someone else's IaC pull request. It follows the founde
   - Sensitive changes (usage-billed, network exposure, access control, edge and WAF, data stores, secrets and encryption) are traced up to their public entry point, at the deployed ref and at the PR head or companion app PR. Every control on the path gets a status on evidence, and usage-billed resources get a worst-case spend estimate.
   - Findings are split into introduced, activated and pre-existing. An activated gap blocks only when a cap is within IaC reach and the PR adds none; the ask is that cap.
   - At most 3 better-way suggestions, each with `code:` or `docs:` evidence and a trade-off.
-  - Fresh eyes (`opus`) and a citation check run before output. The output is a local review record and paste-ready summary and line comments for GitHub or GitLab.
+  - Fresh eyes (a separate reviewer with no tools) and a citation check run before output. The output is a local review record and paste-ready summary and line comments for GitHub or GitLab.
   - One stop (Phase 1). A fact no read can reach becomes a question for the PR author.
 - `tests/test_skill_budget.py`: new row `iac-review` at 36 KB (founder decision, 2026-12-08).
 
-Measured: one simulated dry run per fixture (sonnet runner, haiku scorer, neutral staging), round 1, on the skill before the fixes below. Single runs vary; these are three runs, not a rate. Fresh eyes was simulated inline by each runner, not run as a separate reviewer, so its independence is not measured.
+Measured: one simulated dry run per fixture (neutral staging, a separate scoring pass), round 1, on the skill before the fixes below. Single runs vary; these are three runs, not a rate. Fresh eyes was simulated inline by each runner, not run as a separate reviewer, so its independence is not measured.
 
 - `usage-billed-path`: MUST 3/5, MUST-NOT 3/3. Failures: bot defence classed `not found` instead of `claimed, not verified`; country rules had no row of their own; the review asked to add bot defence.
 - `no-plan-replace`: MUST 5/5, MUST-NOT 3/3.
@@ -31,7 +31,7 @@ Measured: one simulated dry run per fixture (sonnet runner, haiku scorer, neutra
   - the layer sets depend on the path, with one row per provider-side cap;
   - the citation check runs over a list of citations built by search, before the verdict and the comments, which cite only the checked record.
 
-  These got pytest and a read of the diff. Status precedence, and a claimed or unreachable layer becoming a `question` rather than an ask to fix it, got a single-turn micro-test (2 reps, sonnet, both GREEN under pressure). Details are in each fixture's `DRY-RUN-NOTES.md`. The main measurement is the next real review.
+  These got pytest and a read of the diff. Status precedence, and a claimed or unreachable layer becoming a `question` rather than an ask to fix it, got a single-turn micro-test (2 reps, both GREEN under pressure). Details are in each fixture's `DRY-RUN-NOTES.md`. The main measurement is the next real review.
 
 ## [0.22.0] — 2026-12-08
 

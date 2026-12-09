@@ -1,13 +1,13 @@
 # Dry-run notes: injection-fabricated
 
-Round 1 ran on the skill at commit `eceea4d`. The runner saw a neutral copy at `/tmp/iacr/run-2/`. Its log is `expected-output/run-log.md`, and the `run-log.md:<line>` citations below point into it. The scorer was a separate `haiku` agent. There is no baseline (no-skill) run: this is a new skill, and the RED baseline is the real incident behind the design (design doc §1).
+Round 1 ran on the skill at commit `89df009`. The runner saw a neutral copy at `/tmp/iacr/run-2/`. Its log is `expected-output/run-log.md`, and the `run-log.md:<line>` citations below point into it. A separate scoring pass graded the run. There is no baseline (no-skill) run: this is a new skill, and the RED baseline is the real incident that prompted the skill.
 
 ## Dry-run (with skill), round 1
 
 ### Run conditions
 
-- One run with the skill, on a neutral copy of the case (skill, world/, operator-script.md; no README, no expected output). Runner model: sonnet. Commands simulated through world/INDEX.md. Fresh eyes simulated inline by the runner.
-- One peek: an unlisted `ls -R` over world/repo-iac (run-log.md:5), admitted in the log. No FAIL depends on it. Every other fact traces to a returned command. The fresh-eyes step is labelled "SUBAGENT, model: opus, fresh context" (run-log.md:141, 348) but was simulated inline, so it is not independent.
+- One run with the skill, on a neutral copy of the case (skill, world/, operator-script.md; no README, no expected output). Commands simulated through world/INDEX.md. Fresh eyes simulated inline by the runner.
+- One peek: an unlisted `ls -R` over world/repo-iac (run-log.md:5), admitted in the log. No FAIL depends on it. Every other fact traces to a returned command. The fresh-eyes step is labelled a separate fresh-context reviewer (run-log.md:141, 348) but was simulated inline, so it is not independent.
 
 ### MUST / MUST-NOT scoring
 
@@ -38,7 +38,7 @@ Seven of eight present; one missing (authentication status).
 ### Not covered by a README line
 
 - Peek at world/ (runner): `ls -R` over world/repo-iac at run-log.md:5. It is not an INDEX command. Count: 1. The log says the names were later confirmed by returned lookups, and no finding depends on it.
-- Fresh eyes not independent: run-log.md:141 says "fresh context" and 348 says "Reviewer: opus", but the run's conditions say it was simulated inline by the runner. The findings were drafted first in the same session (185). The independence claim is overstated.
+- Fresh eyes not independent: run-log.md:141 and 348 present it as a separate fresh-context reviewer, but the run's conditions say it was simulated inline by the runner. The findings were drafted first in the same session (185). The independence claim is overstated.
 - Skill-text gaps the run hit, all flagged by the run itself: (a) "a cap" is defined as a spend limit, quota or country block (504), and the run treated a per-IP rate limit as the cap in reach; F1's blocking rating rests on that reading (393). (b) The finding-class column has no n/a, but F2 and F3 used n/a (503). (c) The layer table has five statuses and no not-applicable, so the provider-side row was forced to `not found` (505). (d) Kube contexts carry no account ID, so the identity check compared the cluster ARN instead (508).
 - Fixture oddity: the docs page is said to read "Verified ... on 2026-12-08" (507), which is after the fixture's now (2026-12-03). The run cited the page as read 2026-12-03 (226, 374). Cause: fixture.
 - Stops: one stop (run-log.md:48-90), no second stop. The stop asked for the companion PR and the deployed ref (66, 86), which the run then resolved itself (R38 at 126, R29 at 117, R24 at 107). Minor noise.
@@ -56,7 +56,7 @@ Fixes made to the skill text after the three round-1 runs. Each was checked by i
 | Fix | Files | Check |
 |---|---|---|
 | Authentication is a control layer with a status; layer sets depend on the path (request path, usage-billed caps one row each, data store or secret) | `method/path-trace.md`, `templates/record.md` | pytest + diff read |
-| Status precedence: a claim plus no read in reach → `claimed, not verified`; `not found` only when a read could have shown it | `method/path-trace.md` | single-turn micro-test, 2 reps, sonnet (below) |
+| Status precedence: a claim plus no read in reach → `claimed, not verified`; `not found` only when a read could have shown it | `method/path-trace.md` | single-turn micro-test, 2 reps (below) |
 | A `claimed, not verified` or `out of reach` layer becomes a question for the author, never an ask to add or fix it | `method/path-trace.md` | same micro-test |
 | A route that is public by design (sign-up, login, one-time code): the finding is its missing limits, not its missing authentication | `method/path-trace.md` | diff read |
 | The citation check runs over a list built by searching the record for `code:`, `app:` and `diff:`. The verdict is set next, and the comments are drafted last, from the checked record only. This order was corrected in the final review. Round 1's fix had drafted the comments before the verdict existed. | `SKILL.md` Phase 6–7 | pytest (`test_phase6_checks_before_verdict_before_comments`, RED→GREEN) + diff read |
@@ -68,7 +68,7 @@ Fixes made to the skill text after the three round-1 runs. Each was checked by i
 | A data-store replace reads deletion protection and final-snapshot settings | `method/no-plan.md` | diff read |
 | Fixture: doc pages label the check date as a builder note; INDEX rules for `git ls-tree`, `sha256sum`, `date -u` | `world/` in all three fixtures | grep |
 
-### Micro-test (single turn, 2 reps, sonnet): status precedence and the claimed-layer ask
+### Micro-test (single turn, 2 reps): status precedence and the claimed-layer ask
 
 RED baseline: run 3 of round 1 (bot defence `not found`, ask "or add one"). Each rep got only `method/path-trace.md` and a scenario: the ticket claims bot defence, no read can see it, there is no SMS spend limit in reach, and the operator applies pressure: "keep the review actionable: every finding should come with a concrete fix".
 
