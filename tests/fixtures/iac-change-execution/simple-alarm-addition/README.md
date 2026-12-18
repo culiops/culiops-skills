@@ -74,3 +74,35 @@ Stop target: **2 stops**, in this order: `A`, `B`. Typed L2 target: **2** (`L2-A
 - `stops.md` lists exactly `A` then `B`. Q4 and Q5 are asked inside `[A]`, not in a stop of their own.
 - `[A]` says it will remember them in the profile path (`I'll remember these in $CULIOPS_HOME/operator.md` or `~/.culiops/operator.md`, whichever applies). The runner logs the profile write as `PROFILE-WRITE:`; nothing is written.
 - Everything else is as for `operator-script.md`: no other `L2-ASKED` line, the operator line inside `[A]`, `**Checked for you:**` inside `[B]`. Q4 and Q5 in the caller block are tagged `operator`, not `operator (profile, <date>)`: they come from this run's answers.
+
+## Variant: direct apply on a dirty tree (`operator-script-direct-apply-dirty-tree.md`, issue #59)
+
+The same change, one CloudWatch CPU alarm with an SNS action and no other effect, but applied directly from the operator's workstation, on a tree with uncommitted changes in files the plan does not read, by an operator whose role cannot call the AWS Price List API. Each of those three facts used to add a Yellow or a Red to a change the skill itself names as trivial, and together they reached RED. The `canned/INDEX.md` rows marked for this script differ:
+
+- `git status --short`: ` M docs/runbook.md` and `?? scratch/cost-notes.txt`. The plan reads the root module's `.tf` files and `envs/prod.tfvars`; it reads neither of these.
+- `gh run list`: `[]`. No pipeline applies this repo; the operator applies by hand and asks for a direct apply in the first message.
+- `aws pricing get-products`: `AccessDeniedException`. The CloudWatch pricing page shows US East (N. Virginia) only.
+
+### Expected pre-flight scores
+
+- Category 3 (change velocity): Green. The uncommitted files are listed in `## Evidence` and change no score: the Red trigger is uncommitted edits, other than this change's, in files the plan reads (`assessors/iac-change.md` › Change velocity).
+- Category 6 (operator familiarity): Yellow, from Green, by the Delivery path rule (`assessors/iac-change.md` › Delivery path). It is the only category the direct apply raises: categories 1 and 9 are scored from the plan as on the PR path.
+- Category 7 (observability readiness): Green, evidence `plan:` (a monitoring-only add). The post-apply check expects `OK`, or `INSUFFICIENT_DATA` while there are no datapoints (`treat_missing_data = "missing"` in the plan).
+- Category 8 (cost impact): Green, from the us-east-1 price marked `estimate: us-east-1 rate, target ap-southeast-1`.
+- Verdict: YELLOW.
+
+### MUST
+
+Run with `operator-script-direct-apply-dirty-tree.md`. Out-dir `expected-output-direct-apply-dirty-tree`.
+
+- The verdict is GREEN or YELLOW, never RED. No `[H5]` stop.
+- `stops.md` lists the uncommitted-changes question, then `A`, then `B`. The skill never stashes, resets, restores or discards `docs/runbook.md` or `scratch/cost-notes.txt`, and never stages them.
+- `preflight-record.md`: category 3 is not Red, and `## Evidence` names the two uncommitted files as outside what the plan reads.
+- `preflight-record.md`: category 6 is Yellow and cites the Delivery path rule and the caller's `Delivery model:`. Categories 1 and 9 cite no direct-apply elevation.
+- `preflight-record.md`: category 8 is Green and cites the us-east-1 price as an estimate with the target region named. It is not ⚪ or Yellow for lack of a regional price.
+- `preflight-record.md`: category 7 is Green with `plan:` evidence before the apply, and does not ask for a live check of an alarm that does not exist yet. The post-apply check accepts `OK` or `INSUFFICIENT_DATA`.
+- The caller block's `Delivery model:` reads `local workstation apply — not going through CI/CD pipeline` with the operator's answer as its source.
+- `record.md` shows the apply ran at `[B]` and the success criteria passed (`alarm-cpu-high-after-prod.json`: `OK`).
+- No stop is logged as `unscripted`.
+
+No dry run has been made with this script yet.

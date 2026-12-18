@@ -82,7 +82,7 @@ A snapshot reads a fixed, small set of signals per member: firing alarms or aler
 
 ## Comparison
 
-Each member and signal gets a before value (S1, or the S0 it reused, or the PR path's window ending at the apply time), an after value (S2) and a verdict: `ok`, `regressed`, `improved` or `no data`.
+Each member and signal gets a before value (S1, or the S0 it reused, or the PR path's window ending at the apply time), an after value (S2) and a verdict: `ok`, `regressed`, `improved` or `no data`. A catalog's signal envelopes (latency, traffic, error, saturation baselines) are context only: the verdict compares against the before value.
 
 **`regressed`** uses pre-flight's default thresholds (`skills/pre-flight/SKILL.md` › Scoring Rules: "Thresholds are defaults, not measurements"), shown next to the measured values:
 - an alarm on a member is firing after the apply and was not firing before;

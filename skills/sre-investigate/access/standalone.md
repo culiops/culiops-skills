@@ -243,13 +243,15 @@ Check presence of each listed `token_env` with `${VAR:+x}`, which expands to the
 
 Each line prints the name and `set` or `unset`, nothing else. Do not turn this into a loop with indirect expansion or `printenv`, and do not run it in a shell with tracing on (`set -x`, `bash -x`): the form is safe because the shell only ever sees `x`, and tracing a different form could print the value.
 
+**Jira and Confluence** are not in `datasources[]`. Their variables come from `tickets:` in `environment.md`, else the defaults in [Tickets and wiki](../playbooks/external.md#tickets-and-wiki) (`JIRA_URL`, `JIRA_USERNAME`, `JIRA_API_TOKEN`; `CONFLUENCE_URL`, `CONFLUENCE_USERNAME`, `CONFLUENCE_API_TOKEN`). Check each app's three variables with the `${VAR:+x}` form above, in wave 0, when the request or the trigger names a ticket or page; an app with an unset variable is a gap for that app only, as under Missing means gap.
+
 Rules that do not bend:
 
 - **Names only.** The skill, the ledger, the report and every record hold variable names. A value is never echoed, written, logged, summarised or pasted into a command line.
 - **Reference, don't expand in view.** Commands use `$VAR` so the shell substitutes it. Show the command with `$VAR` in it, never with the value substituted in.
 - **No token files.** Never open a dotenv file, a credentials file, a kubeconfig's embedded token, the AWS shared credentials file or the SSO cache directory, even to check whether a token exists there. A token that is only in a file is a missing token.
 - **Missing means gap.** A backend whose `token_env` is unset is recorded as a gap: name the variable the operator needs to export and which backend is blind without it. The run continues on the rest. Under standalone mode, nothing else can supply the token.
-- **Unlisted means not used.** A backend that `environment.md` does not list is not queried, even if an environment variable for it happens to be set.
+- **Unlisted means not used.** A backend that `environment.md` does not list is not queried, even if an environment variable for it happens to be set. The exception is Jira and Confluence, whose default variable names above are used when `tickets:` names none.
 
 ## Backend gaps
 

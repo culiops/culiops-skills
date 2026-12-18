@@ -44,6 +44,8 @@ FIELD_CONTRACTS = [
     ("## Log sources", "security-investigate/templates/environment-notes.md", ["sre-investigate/SKILL.md"]),
     ("## Field meanings", "security-investigate/templates/environment-notes.md", ["sre-investigate/SKILL.md"]),
     ("## Never touch", "security-investigate/templates/environment-notes.md", ["sre-investigate/SKILL.md"]),
+    ("external.md#tickets-and-wiki", "sre-investigate/SKILL.md", ["iac-change-execution/SKILL.md"]),
+    ("## Tickets and wiki", "sre-investigate/playbooks/external.md", []),
 ]
 
 # (token, why it must not appear anywhere under skills/)

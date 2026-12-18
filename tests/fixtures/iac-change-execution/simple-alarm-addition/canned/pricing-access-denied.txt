@@ -1,0 +1,2 @@
+
+An error occurred (AccessDeniedException) when calling the GetProducts operation: User: arn:aws:sts::123456789012:assumed-role/platform-operator/session is not authorized to perform: pricing:GetProducts because no identity-based policy allows the pricing:GetProducts action

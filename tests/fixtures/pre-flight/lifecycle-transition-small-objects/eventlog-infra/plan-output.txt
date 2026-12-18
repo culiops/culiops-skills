@@ -1,0 +1,32 @@
+aws_s3_bucket.events: Refreshing state... [id=eventlog-raw-events-prod]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_s3_bucket_lifecycle_configuration.events will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "events" {
+      + bucket                                 = "eventlog-raw-events-prod"
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + transition_default_minimum_object_size = "varies_by_storage_class"
+
+      + rule {
+          + id     = "archive-old-events"
+          + status = "Enabled"
+
+          + filter {
+              + object_size_greater_than = (known after apply)
+              + object_size_less_than    = (known after apply)
+              + prefix                   = "events/"
+            }
+
+          + transition {
+              + days          = 90
+              + storage_class = "DEEP_ARCHIVE"
+            }
+        }
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.

@@ -14,17 +14,31 @@ Error trackers are covered in the errors playbook; GitHub (commits, PRs, workflo
 3. **Searches,** narrow (service name, time bound, small page size).
 4. **Database health queries,** last and only when a hypothesis needs live database state the metrics cannot give. Every query is real load on a production database.
 
-**Access.** Use the route named under `tickets:` in `environment.md`: a read-only MCP server, or the REST API with a token held in an environment variable. Names only: the examples write `${<TICKETS_USER_ENV>}` and `${<TICKETS_TOKEN_ENV>}`; type the variable names from `environment.md` in their place, after checking them with `${VAR:+x}` as in the access file. Ask for read scopes only. A 401 or 403 is a missing read scope, recorded as a gap; never ask for a broader token or borrow someone else's.
+**Access.** Use the route named under `tickets:` in `environment.md`: a read-only MCP server, or the REST API with a token held in an environment variable. Names only: type the variable names, never a value. Ask for read scopes only. A 401 or 403 is a missing read scope, recorded as a gap, except a 401 from a scoped token at the site URL, which is the wrong URL ([Classic and scoped tokens](#classic-and-scoped-tokens)). Never ask for a broader token or borrow someone else's.
 
 ## Tickets and wiki
 
 Recipes use Jira and Confluence as the example; other trackers and wikis follow the same rules through their read-only API or MCP server.
 
+**Variables.** Jira: `JIRA_URL`, `JIRA_USERNAME` (the account email), `JIRA_API_TOKEN`. Confluence: `CONFLUENCE_URL` (always ending in `/wiki`), `CONFLUENCE_USERNAME`, `CONFLUENCE_API_TOKEN`. These are the names the mcp-atlassian server uses, and they are the defaults: names given under `tickets:` in `environment.md` win and replace them in every recipe below. With no `environment.md` (a skill that reads one ticket without a run), the defaults apply. A `tickets:` entry that names a user and a token but no URL variable keeps the old form: `https://<site>.atlassian.net` for Jira and `https://<site>.atlassian.net/wiki` for Confluence, with `<site>` from the operator. Check each app's variables with `${VAR:+x}` as in the access file's Tokens section. An app with an unset variable is a gap for that app only (name the variable to export); the other app still works. Never guess a URL. Outside an sre-investigate run (`$RUN` unset), pipe the response to `jq` instead of writing the file.
+
+### Classic and scoped tokens
+
+The same commands serve both kinds; only the URL variables differ.
+
+- **Classic token** (no scopes, all of the account's access): `JIRA_URL=https://<site>.atlassian.net`, `CONFLUENCE_URL=https://<site>.atlassian.net/wiki`.
+- **Scoped token** (per app, read scopes only; one token for Jira and another for Confluence): works only through the Atlassian gateway, with the same email and token as basic auth. Set `JIRA_URL=https://api.atlassian.com/ex/jira/<cloudId>` and `CONFLUENCE_URL=https://api.atlassian.com/ex/confluence/<cloudId>/wiki`. The operator sets them; the cloudId is public and needs no credentials: `curl -s https://<site>.atlassian.net/_edge/tenant_info | jq -r .cloudId`.
+- **Minimum read scopes.** Jira: `read:jira-work`. Confluence: `search:confluence` (the CQL search) and `read:page:confluence` (a page by ID through `/api/v2`, which takes granular scopes only).
+- **A 401 at the site URL with a scoped token means use the gateway.** Set the gateway URLs above; do not ask for another token. A 401 or 403 at the gateway is a missing scope (a gap), as for any token. A 401 "scope does not match" names the same cause.
+- **Browse link for a human:** `${ATLASSIAN_SITE_URL:-<site>}/browse/<KEY>`. With a gateway URL the site cannot be read from `JIRA_URL`: take `<site>` (`https://<site>.atlassian.net`) from the operator's ticket reference, or leave the link out.
+<!-- doc: https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/ -->
+<!-- doc: https://support.atlassian.com/confluence/kb/scoped-api-tokens-in-confluence-cloud/ -->
+<!-- doc: https://developer.atlassian.com/cloud/confluence/rest/v1/api-group-content/ -->
+
 One ticket, with the fields that matter. API v2 returns the description and comments as text; v3 returns them as a JSON document tree, which is harder to read.
 
 ```bash
-JIRA=https://<site>.atlassian.net
-curl -sS -u "${<TICKETS_USER_ENV>}:${<TICKETS_TOKEN_ENV>}" -G "$JIRA/rest/api/2/issue/<KEY>" \
+curl -sS -u "$JIRA_USERNAME:$JIRA_API_TOKEN" -G "$JIRA_URL/rest/api/2/issue/<KEY>" \
   --data-urlencode 'fields=summary,status,resolution,resolutiondate,created,updated,labels,components,description' \
   > "$RUN/x-ticket-<KEY>.json"
 jq '{key, summary: .fields.summary, status: .fields.status.name, resolved: .fields.resolutiondate, created: .fields.created, updated: .fields.updated}' "$RUN/x-ticket-<KEY>.json"
@@ -35,8 +49,8 @@ jq '{key, summary: .fields.summary, status: .fields.status.name, resolved: .fiel
 The ticket's history: status changes and field edits, with their times. The changelog is returned oldest first, 100 entries per page by default; to read the most recent entries of a long history, read `total` from the first page and request `startAt` near the end.
 
 ```bash
-curl -sS -u "${<TICKETS_USER_ENV>}:${<TICKETS_TOKEN_ENV>}" \
-  "$JIRA/rest/api/2/issue/<KEY>/changelog?startAt=0&maxResults=100" \
+curl -sS -u "$JIRA_USERNAME:$JIRA_API_TOKEN" \
+  "$JIRA_URL/rest/api/2/issue/<KEY>/changelog?startAt=0&maxResults=100" \
   | jq -r '.values[] | .created as $t | .items[] | [$t, .field, (.fromString // ""), (.toString // "")] | @tsv'
 ```
 <!-- doc: https://developer.atlassian.com/cloud/jira/platform/swagger.v3.json -->
@@ -44,7 +58,7 @@ curl -sS -u "${<TICKETS_USER_ENV>}:${<TICKETS_TOKEN_ENV>}" \
 Tickets that mention the service and changed since a date. The search endpoint returns only issue IDs unless `fields` is passed, and it requires a bounded query (a restriction, not just an order). Add a project filter when the organisation keeps operational changes in one project.
 
 ```bash
-curl -sS -u "${<TICKETS_USER_ENV>}:${<TICKETS_TOKEN_ENV>}" -G "$JIRA/rest/api/2/search/jql" \
+curl -sS -u "$JIRA_USERNAME:$JIRA_API_TOKEN" -G "$JIRA_URL/rest/api/2/search/jql" \
   --data-urlencode 'jql=text ~ "<service>" AND updated >= "<onset-in-account-zone>" ORDER BY updated DESC' \
   --data-urlencode 'fields=key,summary,status,updated' --data-urlencode 'maxResults=20' \
   | jq -r '.issues[] | [.key, .fields.status.name, .fields.updated, .fields.summary] | @tsv'
@@ -57,11 +71,10 @@ JQL dates are read in the time zone of the account that runs the query, not in U
 Wiki: find runbooks, postmortems and incident notes for the service, then read one page and its last edit time.
 
 ```bash
-CONF=https://<site>.atlassian.net
-curl -sS -u "${<TICKETS_USER_ENV>}:${<TICKETS_TOKEN_ENV>}" -G "$CONF/wiki/rest/api/content/search" \
+curl -sS -u "$CONFLUENCE_USERNAME:$CONFLUENCE_API_TOKEN" -G "$CONFLUENCE_URL/rest/api/content/search" \
   --data-urlencode 'cql=type = page AND text ~ "<service>" AND (title ~ "runbook" OR title ~ "postmortem" OR title ~ "incident")' \
   --data-urlencode 'limit=10' | jq -r '.results[] | [.id, .title] | @tsv'
-curl -sS -u "${<TICKETS_USER_ENV>}:${<TICKETS_TOKEN_ENV>}" "$CONF/wiki/api/v2/pages/<page-id>?body-format=storage" \
+curl -sS -u "$CONFLUENCE_USERNAME:$CONFLUENCE_API_TOKEN" "$CONFLUENCE_URL/api/v2/pages/<page-id>?body-format=storage" \
   > "$RUN/x-page-<page-id>.json"
 jq '{title, version: .version.number, lastEdited: .version.createdAt}' "$RUN/x-page-<page-id>.json"
 ```
