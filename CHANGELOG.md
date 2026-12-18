@@ -4,6 +4,14 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+A change review after the apply (founder decision, 2026-12-18). The founder's report of a real database scaling run, where every step passed and it was still unclear whether the change was right, complete and harmless to other services, is the baseline, so no baseline run was made.
+
+### Added
+
+- **iac-change-execution:** Step 5c, the change review, with its rules in the new `review.md`. Once per environment, after its last phase verifies, it checks the run against the request: purpose per acceptance criterion (R1); configuration before → intended → after (R2); values the platform derives from a changed attribute, such as `max_connections` from an instance class, and roles and failover order (R3); consumers beyond the snapshot set (R4); leftovers and environments still to run (R5). The verdict is `confident`, `gaps`, `concern` or `pending`, with a list of what stays unproven and one peak re-check. It adds no stop and a `concern` is not a stop (founder decision): the change is already applied. The derived values are predicted before the apply: their reads join the Step 1 batch, each plan phase carries the predicted value against 30 days of peak demand, and a predicted concern shows at the plan stop. Staging's review runs before prod's plan and shows at prod's first stop. For prod a fresh-context reviewer runs it; dev, staging and changes that skip fresh eyes are a self-review, marked as such. 5c re-runs only commands the read batch already showed. The record gains `## Change Review`; `Applied:` is unchanged. `examples/aws.md` and `examples/kubernetes.md` gain the read templates. SKILL.md paid for its text by trimming the pre-flight integration notes and the pipeline diagram, which restated Step 4b, a sentence that restated Step 1, and a duplicated list of the examples files. Checks: structure and size tests; a single-turn micro-test with the operator saying staging is green and to skip anything extra, 2/2 ran staging's review before prod's plan with no stop and showed it at prod's `[F4]`. Both runs gave `gaps` on a clean scale-up, so two sentences were made less strict afterwards (a number backed by the formula read and the engine's document is settled; nothing moved means R4 is `n/a`); that wording was checked by reading, not re-run. No full dry run was made (founder decision). The first real change of this kind is the measurement.
+
 ## [0.24.0] — 2026-12-09
 
 Findings reach chat before records are written (founder decision, 2026-12-09). The founder's report of real sessions, where the investigate skills wrote notes for a long time before showing anything, is the baseline, so no baseline run was made.

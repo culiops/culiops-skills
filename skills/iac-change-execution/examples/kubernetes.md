@@ -168,6 +168,14 @@ Metric and label names below are examples (the `http_requests_total` family, as 
 
 The commands are in `examples/aws.md › Health Snapshot › Sibling app-source search`. The deployed ref to compare against is Research Queries → Current image in this file.
 
+## Change review (Steps 1 and 5c — Read-Only)
+
+Read templates for `review.md` › Before the apply and Checks. They go into the Step 1 batch, each command shown; 5c re-runs them after the apply, except the peak read, which describes the time before it. R2 re-runs the Research Queries above for the changed rows.
+
+- **HPA scaling point against requests** (R3): `kubectl get hpa -n {namespace} -o custom-columns=NAME:.metadata.name,TARGET:.spec.scaleTargetRef.name,UTIL:.spec.metrics[*].resource.target.averageUtilization,MAX:.spec.maxReplicas` and `kubectl get deploy {deploy} -n {namespace} -o custom-columns=NAME:.metadata.name,CPU_REQ:.spec.template.spec.containers[*].resources.requests.cpu,MEM_REQ:.spec.template.spec.containers[*].resources.requests.memory`. `docs: https://kubernetes.io/docs/reference/kubernetes-api/autoscaling/horizontal-pod-autoscaler-v2/ (read 2026-12-18)`: `averageUtilization` is "represented as a percentage of the requested value of the resource for the pods". Changing requests moves the usage at which the HPA scales, with no HPA change.
+- **Quota and fit** (R3): `kubectl describe resourcequota -n {namespace}` (used against hard) and `kubectl get pods -n {namespace} --field-selector=status.phase=Pending -o custom-columns=NAME:.metadata.name` (a pod that does not fit stays `Pending`).
+- **Peak replicas against `maxReplicas`** (R3; Step 1 only; when `$PROM_URL` is set; metric name from kube-state-metrics, adapt it): `curl -sG "$PROM_URL/api/v1/query" --data-urlencode 'query=max_over_time(kube_horizontalpodautoscaler_status_current_replicas{namespace="{namespace}",horizontalpodautoscaler="{hpa}"}[30d])' | jq -c '.data.result'`. A backend with shorter retention gives a shorter window: say how far it reaches.
+
 ---
 
 ## Apply Commands (Step 4c — MUTATION)

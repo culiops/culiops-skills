@@ -22,7 +22,7 @@ NO PLAN CLAIM WITHOUT EVIDENCE FROM THE CODE AND THE LIVE SYSTEM.
 
 1. **Operator approves every code change.** The skill never commits, pushes, or applies code the operator hasn't reviewed. Show the diff, get approval, then proceed. In the dev and light lanes the code may be written before the first stop (`[D1]` / `[A]`), on a clean tree only; commit, push and apply still wait for that approval.
 2. **Pre-flight clearance before every staging or prod apply (H9).** No such apply (direct or via PR) without a pre-flight verdict. Reuse a record under the Step 4b match rule; invoke pre-flight inline otherwise. Only a proven dev target skips it; an unproven target counts as prod.
-3. **No live reads or mutations without opt-in.** The identity reads in `lanes.md` › Environment tier (e.g. `aws sts get-caller-identity`, `kubectl config current-context`) are exempt: they run first, before any other live command. Against staging, prod or an unproven target, every other read needs approval in a batch, each command shown: the Step 1 batch at `[A]` / `[F1]` (S0 included; S1 runs on the same approval), every environment's plan command at `[A]` / `[F3]` (a recorded `[F3]` waiver is its opt-in, for every phase unless the operator says otherwise), the success-criteria reads at `[A]` / `[F2]` (S2 included). A read approved at a stop needs no further stop. Against a proven dev target, reads and the plan run without a stop. Every apply command needs its own approval, in every lane (H2).
+3. **No live reads or mutations without opt-in.** The identity reads in `lanes.md` › Environment tier (e.g. `aws sts get-caller-identity`, `kubectl config current-context`) are exempt: they run first, before any other live command. Against staging, prod or an unproven target, every other read needs approval in a batch, each command shown: the Step 1 batch at `[A]` / `[F1]` (S0 included; S1 runs on the same approval), every environment's plan command at `[A]` / `[F3]` (a recorded `[F3]` waiver is its opt-in, for every phase unless the operator says otherwise), the success-criteria reads at `[A]` / `[F2]` (S2 and 5c's re-reads included). A read approved at a stop needs no further stop. Against a proven dev target, reads and the plan run without a stop. Every apply command needs its own approval, in every lane (H2).
 4. **Follow the repo's conventions.** Code the skill writes must match existing patterns — naming, module structure, formatting, variable style. The repo is the style guide, not your training data.
 5. **One phase at a time.** Multi-phase changes execute in order. Each phase gets its stops per `lanes.md` › Stops per lane; there is no separate phase gate. Never start Phase N+1 before Phase N's success criteria are confirmed.
 6. **PR is the default execution path.** Direct apply requires the operator to explicitly request it and triggers elevated pre-flight risk scoring.
@@ -52,6 +52,7 @@ NO PLAN CLAIM WITHOUT EVIDENCE FROM THE CODE AND THE LIVE SYSTEM.
 | "The service's own checks pass, so the change is verified" | STOP — a dependent can break while the service looks fine. S2 covers the dependents and dependencies too; a `regressed` member is `[H10]` (`snapshot.md` › Comparison). |
 | "No alarm is firing, so there is no incident" | STOP — that answers `Q1(alarms)` only. A declared incident or a freeze is not an alarm: the operator line still runs (`snapshot.md` › L2 from evidence). |
 | "Nothing regressed, so the change works" | STOP — health shows nothing broke. One success criterion must show the change does what was asked (Step 2). |
+| "Re-plan clean, nothing regressed: the change is right" | STOP — re-plan proves code = live, not code = request; S2 is one hop, 30 minutes. Run 5c for each environment, staging's before prod (`review.md`). |
 | "This phase failed but the next phase might fix it" | STOP — stop on failure. Don't proceed to the next phase hoping it resolves the problem. |
 | "I know how this resource is configured" / "the catalog says so" / "it's stale, I'll use what I know" | STOP — cite the code line and, where allowed, an approved live read. Memory and stale catalogs are not evidence. |
 | "Code and live disagree, I'll just go with the code" | STOP — that is drift. Show both values to the operator; the plan depends on which one is real. |
@@ -120,6 +121,7 @@ digraph iac_change {
     verify    [label="Step 5a: Verify\n(re-plan + success criteria\n+ S2 comparison)"];
     h10       [label="[H10] snapshot member\nregressed", shape=diamond];
     phase     [label="More phases?\nNext environment?", shape=diamond];
+    review    [label="Step 5c: Change review\n(per environment, no stop)"];
     record    [label="Step 5b: Write record;\nfinal message ends with Next:"];
 
     input -> research -> lane;
@@ -155,7 +157,8 @@ digraph iac_change {
     h10 -> record        [label="no reason"];
     phase -> implement   [label="next phase, code not yet\nwritten (result shown at\nits first stop)"];
     phase -> planout     [label="code already approved\n(prod after staging;\nresult shown at its first stop)"];
-    phase -> record      [label="no — done"];
+    phase -> review      [label="no — done"];
+    review -> record;
     record -> done;
 
     done [label="Complete", shape=doublecircle];
@@ -211,7 +214,7 @@ Step 1 predicts the lane; Step 4a confirms it from the plan output (`lanes.md` �
 
 **Read the operator profile and look for a freeze source** (`snapshot.md` › Operator profile): the profile (`$CULIOPS_HOME/operator.md`, otherwise `~/.culiops/operator.md`) is a local file read, not a live read; a freeze calendar is a repo file (`code:`). **App source** (Q8), only when an app-facing change is predicted: look inside the target repo now; the sibling-checkout search is a read in the batch below (`snapshot.md` › L2 from evidence, Q8).
 
-**Live verification batch.** Propose the read-only commands that confirm the table in one batch (from `examples/aws.md` / `examples/kubernetes.md`, plus the tool's own drift check: `terraform plan -refresh-only` — never applied — `ecspresso diff`, `lambroll diff`, `kubectl diff` / `helm diff`). Add the matched assessor's L3 reads for the resources the change is expected to touch (`lanes.md` › Stops per lane, Read batch), so inline pre-flight normally needs no batch of its own. Add S0 (`snapshot.md` › When snapshots run; commands in `examples/` › Health Snapshot), the assessor's automation-lag reads, the app-source sibling search (app-facing change only) and the profile's incident command, if any: they answer pre-flight's L2 questions, so the operator types none that a read can give (`snapshot.md` › L2 from evidence). Dev lane: of these additions, S0 only, as it has no pre-flight. Where the batch goes depends on the lane. **Full:** it is `[F1]` (`**[F1] Run these reads?**`, with the identity read's result and each target's tier), and runs before Step 2. **Light:** it goes into `[A]` with the plan command and the success-criteria reads, and runs after `[A]`. **Dev:** it runs now, with no stop. The operator approves the batch, picks a subset, or declines. If declined, every affected row is marked `code-only — not live-verified`, the plan says so, and that flag is passed to pre-flight. Never retrieve secret values to fill a row — ask the operator.
+**Live verification batch.** Propose the read-only commands that confirm the table in one batch (from `examples/aws.md` / `examples/kubernetes.md`, plus the tool's own drift check: `terraform plan -refresh-only` — never applied — `ecspresso diff`, `lambroll diff`, `kubectl diff` / `helm diff`). Add the matched assessor's L3 reads for the resources the change is expected to touch (`lanes.md` › Stops per lane, Read batch), so inline pre-flight normally needs no batch of its own. Add S0 (`snapshot.md` › When snapshots run; commands in `examples/` › Health Snapshot), the assessor's automation-lag reads, the app-source sibling search (app-facing change only) and the profile's incident command, if any, plus the derived-value reads (`review.md` › Before the apply): they answer pre-flight's L2 questions, so the operator types none that a read can give (`snapshot.md` › L2 from evidence). Dev lane: of these additions, S0 only, as it has no pre-flight. Where the batch goes depends on the lane. **Full:** it is `[F1]` (`**[F1] Run these reads?**`, with the identity read's result and each target's tier), and runs before Step 2. **Light:** it goes into `[A]` with the plan command and the success-criteria reads, and runs after `[A]`. **Dev:** it runs now, with no stop. The operator approves the batch, picks a subset, or declines. If declined, every affected row is marked `code-only — not live-verified`, the plan says so, and that flag is passed to pre-flight. Never retrieve secret values to fill a row — ask the operator.
 
 **Identify gaps.** Anything still unknown after code + live reads is listed as `UNVERIFIED`, with the command that would resolve it.
 
@@ -246,7 +249,7 @@ This is not a stop of its own: show it with the lane's next stop (`[F2]` full, `
 - What files will be modified/created/deleted.
 - What resources will be added/changed/destroyed.
 - **For deletes, enumerate the full resource bundle.** A delete is never just the named resource — list and handle its billed / orphaned companions in the same phase: a **NAT gateway** delete must also release its Elastic IP (else the EIP keeps billing) and remove / note the now-blackholed route; a **load balancer** delete implies its listeners, target groups, and Route53 alias / DNS records; an **instance / DB** delete implies attached EBS volumes, snapshots, and ENI / reserved-IP leftovers. Partial deletes leave residual cost or dangling references.
-- Expected blast radius — the snapshot set from Step 1 (`snapshot.md` › Snapshot set, Blast radius is the snapshot set), confirmed in code (references, `depends_on`, security-group rules, DNS records) and live where allowed.
+- Expected blast radius — the snapshot set from Step 1 (`snapshot.md` › Snapshot set, Blast radius is the snapshot set), confirmed in code (references, `depends_on`, security-group rules, DNS records) and live where allowed, with one line per derived value, predicted against peak demand (`review.md` › Before the apply).
 - **Evidence:** the evidence-table rows this phase relies on. A phase whose destroy / replace / resize rests on an `UNVERIFIED` or `catalog:`-only row cannot be approved.
 - **Disruption** for each changed resource: `none` / `restart` / `failover` / `replace` / `brief unavailability`, with evidence. Use `docs:` for how the attribute change behaves, and `live:` for what softens it (Multi-AZ, replica count, PodDisruptionBudget, rolling-update settings; for ECS, `deploymentConfiguration` and managed draining when hosts are replaced, `examples/aws.md`). Step 4a then confirms it with `plan:` (an in-place update vs a replace). Disruption that is `UNVERIFIED` may not be presented as `none`. This field drives the single- vs multi-phase decision and the timing, and sets when S2's comparison window starts (`snapshot.md` › Comparison).
 - **Order, leftovers, topology.** A rule in an ordered evaluator (WAF priority, SG / NACL rule number, route table, listener-rule priority): show with `live:` that no terminating rule ahead of it matches the same traffic. A replace or rename: list what is left behind (IDs, cost, a delete-by date), with an identity check before deleting it. A stateful move: zonal volumes and capacity in the target AZ. A new topology: its lifecycle risks (Spot interruption, scale-in, deploy order, idle timeouts).
@@ -452,6 +455,10 @@ Post-apply reads, S2 included, were approved with the plan (`[A]` / `[F2]`; the 
    > Success criteria: `<each command → output — pass / fail>`
    > Snapshot: `<n ok · n regressed · n no data>` — `<each regressed signal: member, signal, before → after, threshold, each read's command and time; or none>`"
 
+#### 5c: Change review
+
+Once per environment, after its last 5a, whenever anything was applied; staging's runs before prod's 4a and shows at prod's first stop. It checks the run against the request: purpose per AC, config before → intended → after, derived values (e.g. `max_connections` from the class) against their Step 2 prediction, consumers beyond the snapshot set, leftovers; it names what stays unproven. Prod: a fresh-context reviewer. No stop; print it in chat before the record. Rules: `review.md`.
+
 #### 5b: Write execution record
 
 Write to `.culiops/iac-change-execution/<service>-<action>-<YYYYMMDD-HHmm>.md`:
@@ -499,6 +506,9 @@ Write to `.culiops/iac-change-execution/<service>-<action>-<YYYYMMDD-HHmm>.md`:
 ## Health Snapshot
 <the coverage line; the members, each with its source and label; per environment, the S0, S1 and S2 tables (member, signal, before, after, verdict, command, time), one table per snapshot read, even when values repeat — `snapshot.md` › Record>
 
+## Change Review
+<the `review.md` › Output block, one per environment>
+
 ## Outcome
 <completed / partially completed (phase N of M) / aborted>
 
@@ -510,21 +520,16 @@ Write to `.culiops/iac-change-execution/<service>-<action>-<YYYYMMDD-HHmm>.md`:
 
 `Escalations:` is one full line per hit, `**Escalations:** <E1|E2|E3|E4|plan-confirm> — <evidence>`, repeated once per hit (never a bare header followed by a list), or `**Escalations:** none`. `Environment tier:` lists every environment. `Waived:` lists each waiver, or `**Waived:** none`. Dev lane: each phase has `- Pre-flight verdict: skipped — dev lane (<evidence>)` and `- Fresh eyes: skipped — dev lane`. `Staging-first:` and `Parity check:` take the forms in `lanes.md` › Staging-first, Record, which also covers a change with no prod target, an accepted untested action, a PR opened before staging applies, and the per-environment `Applied:` line; the PR body carries the `Staging-first:` line. With staging-first, each phase has one entry per environment, staging's first, the title naming the environment; staging's entries say `Parity check: n/a`, and a prod entry never reached says `Execution: not applied — <reason>`. `- Snapshot override:` appears only after an override at `[H10]`. An environment with a `regressed` member, overridden or not, is `yes — not verified`; so is one whose S2 timed out with signals still `after: too early`. A run that `[H10]` ended is `partially completed` (`snapshot.md` › Record).
 
-**Final message.** Report the outcome and the record path. Make no other offer. The last line is one `Next:` line: `Next: commit the record (<path>) · draft the result or ticket-close message with change-comms`. Under `CULIOPS_HOME`, name the record's absolute path instead of the commit (Constraint 13). Apply not yet verified on the PR path: add `· tell me when the apply lands and I run the success criteria`.
+**Final message.** Lead with the change review blocks (`review.md` › Output), then the outcome and the record path. Make no other offer. The last line is one `Next:` line: `Next: commit the record (<path>) · draft the result or ticket-close message with change-comms`. Under `CULIOPS_HOME`, name the record's absolute path instead of the commit (Constraint 13). Apply not yet verified on the PR path: add `· tell me when the apply lands and I run the success criteria and the change review`.
 
 ---
 
 ## Stack-Specific Examples
 
-For exact CLI command templates (research queries, verification checks, mutation commands), see:
+The exact CLI command templates (research queries, verification checks, mutation commands) are in two files. **Selection rule.** AWS and Kubernetes are orthogonal axes:
 
-- AWS (Terraform, ecspresso, lambroll): [`examples/aws.md`](examples/aws.md)
-- Kubernetes — Helm, Kustomize, raw manifests (any cluster host): [`examples/kubernetes.md`](examples/kubernetes.md)
-
-**Selection rule.** AWS and Kubernetes are orthogonal axes:
-
-- AWS resources (Terraform AWS provider, ecspresso, lambroll) → `examples/aws.md`.
-- Helm charts, Kustomize overlays, or raw manifests → `examples/kubernetes.md` (an EKS-hosted workload uses both).
+- AWS resources (Terraform AWS provider, ecspresso, lambroll) → [`examples/aws.md`](examples/aws.md).
+- Helm charts, Kustomize overlays, or raw manifests, on any cluster host → [`examples/kubernetes.md`](examples/kubernetes.md) (an EKS-hosted workload uses both).
 - Anything else → unsupported stack: say so and STOP (see **Supported stack** at the top).
 
 Each examples file has a `## Prerequisites` section covering: CLI version, authentication, least-privilege role for read-only operations, elevated role for mutations, and cost awareness. The execution record's preamble must list prerequisites for every examples file referenced.
@@ -545,27 +550,9 @@ When `.culiops/service-discovery/<service>[-<instance>].md` exists, the skill re
 | Signal envelopes (latency, traffic, error, saturation baselines) | Step 5a: context for the S2 comparison; the verdict still compares against S1 (`snapshot.md` › Comparison) |
 | IaC tool(s) detected | Step 1: confirms tool detection |
 
-When no catalog exists, the skill proceeds without it — code reading in Step 1 fills most gaps, and live queries (with operator approval) fill the rest.
-
 ### Invoking `pre-flight`
 
-In Step 4b, the skill checks for a reusable pre-flight record:
-- **Match rule:** the one in Step 4b, which is authoritative: same plan hash, same target, inside the freshness window. A matching commit SHA alone is never enough.
-- **Match found:** reuse the record.
-- **No match:** invoke pre-flight in inline mode: the plan output from Step 4a plus the caller block, every field filled (Step 4b; `skills/pre-flight/SKILL.md` Constraint 14). Pre-flight skips its GATE 1, asks only the L2 questions the block lacks (normally none: the reads answer them, `snapshot.md` › L2 from evidence), cites the caller's live results, and on GREEN / YELLOW returns the verdict without its GATE 2; the operator acknowledges it at `[B]` / `[F4]`. On RED its GATE 2 is `[H5]`. Every pre-flight check still runs. The dev lane does not invoke it (H9).
-
-The skill waits for pre-flight's verdict before proceeding to execution.
-
-### Composable in the pipeline
-
-```
-service-discovery ──catalog──→ iac-change-execution ──plan + caller block──→ pre-flight (inline)
-                                        │                                       │
-                                        │←────────────── verdict ───────────────┘
-                                        │
-                                        ↓
-                                .culiops/iac-change-execution/ record
-```
+Step 4b is authoritative: reuse a record only on the same plan hash, target and freshness window; otherwise invoke pre-flight inline with the caller block (`skills/pre-flight/SKILL.md` Constraint 14), and wait for its verdict. The dev lane does not invoke it (H9).
 
 ## Model Routing
 
@@ -585,4 +572,5 @@ service-discovery ──catalog──→ iac-change-execution ──plan + calle
 | Step 4c: Execute (apply) | orchestrator | Apply command | Apply output | Interactive — operator approves each command. No subagent needed |
 | Health snapshot: S0 / S1 / S2 reads and the comparison | sonnet | Snapshot set, `examples/` › Health Snapshot commands, `snapshot.md` thresholds | Per-member tables with verdicts, the `Snapshot:` counts | Mechanical reads and threshold arithmetic. A `regressed` verdict goes to the operator at `[H10]`; the orchestrator writes the `[H10]` prompt |
 | Step 5a: Verify | sonnet | Re-plan command, success-criteria reads approved with the plan | Verification results | Mechanical command execution + output comparison. Operator reviews results |
+| Step 5c: Change review | sonnet (re-reads); opus (prod: fresh-context reviewer) | `review.md` › Who runs it | The `review.md` › Output block | Re-reads are mechanical; judging purpose and missed consumers is the fresh-eyes judgment, after the apply |
 | Step 5b: Record | sonnet | All outputs from Steps 1-5 | `.culiops/iac-change-execution/` record | Template assembly from validated content. All content already approved at prior stops |
