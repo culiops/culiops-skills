@@ -4,7 +4,7 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.25.0] — 2026-12-18
 
 A change review after the apply (founder decision, 2026-12-18). The founder's report of a real database scaling run, where every step passed and it was still unclear whether the change was right, complete and harmless to other services, is the baseline, so no baseline run was made.
 
