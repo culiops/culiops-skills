@@ -6,9 +6,9 @@
 ## Draft
 
 ```text
-*✅ Done: orders-api RDS resize (prod), applied 14:12 ICT*
+*✅ Done: orders-api RDS resize (prod)*
+Completed <TODO: apply date> 14:12 ICT: RDS orders-db resized from db.t3.medium to db.t3.large. Ticket: OPS-123
 Verified: connections and error rate normal for 15 min
-Ticket: OPS-123
 ```
 
 ## Fact table
@@ -18,7 +18,8 @@ Ticket: OPS-123
 | Service / env | orders-api / prod | `record: .culiops/iac-change-execution/orders-api-resize-rds-20261027-1015.md#header` |
 | What | RDS resize (orders-db, db.t3.medium to db.t3.large) | `record: .culiops/iac-change-execution/orders-api-resize-rds-20261027-1015.md#header` (Change line) |
 | Execution path | PR | `record: .culiops/iac-change-execution/orders-api-resize-rds-20261027-1015.md#header` (Execution path line) |
-| Apply time | 14:12 | `operator-supplied` (no apply time in the Execution Log; no date given) |
+| Apply time | 14:12 | `operator-supplied` (no apply time in the Execution Log) |
+| Apply date | <TODO: apply date> | `operator-supplied (not given)` (the window date is not borrowed) |
 | Timezone | ICT | `operator-supplied` (given at the heads-up batch, carried over) |
 | Apply outcome | success (Done, ✅) | `operator-supplied` (record Outcome "completed" on the PR path means the PR was created, so it is not used as the apply outcome) |
 | Verification | connections and error rate normal for 15 min | `operator-supplied` (operator text: "connections + error rate normal 15 min") |
@@ -31,7 +32,7 @@ Redaction log: nothing masked
 
 ## Open TODOs
 
-none
+- `<TODO: apply date>` (Completed line): the operator gave 14:12 ICT with no date.
 
 ## Flags
 

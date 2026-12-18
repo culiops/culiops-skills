@@ -10,7 +10,6 @@
 When: 2026-10-27 14:00 ICT, 15 min
 What: resize RDS orders-db db.t3.medium to db.t3.large
 Impact: ~30-60s Multi-AZ failover, writes may fail briefly
-Risk: <TODO: pre-flight verdict>
 Rollback: revert the PR and re-apply, ~10 min
 Ticket: OPS-123
 Reply here if this window conflicts.
@@ -28,8 +27,8 @@ Reply here if this window conflicts.
 | Timezone | ICT | operator-supplied |
 | Duration | 15 min | operator-supplied |
 | Impact | ~30-60s Multi-AZ failover, writes may fail briefly | operator-supplied |
-| Risk | <TODO: pre-flight verdict> | operator-supplied (not given) |
-| Rollback | revert the PR and re-apply, ~10 min | operator-supplied |
+| Risk | none: no pre-flight record and no verdict given, so no Risk line | operator-supplied (not given) |
+| Rollback | revert the PR and re-apply, ~10 min | operator-supplied (given in the answer, not asked) |
 | Ticket key | OPS-123 (parsed from the ticket URL) | operator-supplied |
 | Ticket URL | https://acme.atlassian.net/browse/OPS-123 (not shown in the draft) | operator-supplied |
 | PR | none raised yet, so the `PR:` segment is omitted | operator-supplied |
@@ -41,7 +40,7 @@ Redaction log: nothing masked
 
 ## Open TODOs
 
-- `<TODO: pre-flight verdict>` (Risk line): no records exist and the operator gave no GREEN / YELLOW / RED verdict.
+none
 
 ## Flags
 

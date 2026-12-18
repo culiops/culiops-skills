@@ -1,6 +1,6 @@
 # Examples: Redaction Rules for `change-comms`
 
-Reference for the redaction pass of the `change-comms` skill. Run it on every draft, after drafting and again after every operator answer and edit, and once over the full text of every source record read with patterns 1-11 (so an identifier that was summarised away is still logged, as `dropped`). Pattern 12 applies to drafts only; plan text in a record gets no log row. All sample values below are obviously fake.
+Reference for the redaction pass of the `change-comms` skill. Run it on every draft, after drafting and again after every operator answer and edit, and once over the full text of every source record read with patterns 1-11 (so an identifier that was summarised away is still logged, as `dropped`). Pattern 12 applies to drafts only; plan text in a record gets no log row. Pattern 13 applies to drafts and the fact table; endpoints in record text get no log row. All sample values below are obviously fake.
 
 ## Patterns
 
@@ -20,6 +20,7 @@ Apply in this order (whole private-key blocks first, then ARNs, so an account ID
 | 10 | JWT-shaped token | `eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+`, and `Bearer \S+` | `<redacted-secret>` |
 | 11 | Inline credential | `(?i)[a-z_]*(secret\|password\|passwd\|token\|api[_-]?key)[a-z_]*["']?\s*[=:]\s*\S+`; also Kubernetes credential material: the value of `client-key-data`, `client-certificate-data` or `certificate-authority-data` in a kubeconfig, and every value under a Secret's `data:` or `stringData:` | `<redacted-secret>` |
 | 12 | Plan, diff or state output | any `terraform plan`, diff or state text, including counts such as "1 to add, 1 to destroy" | never in a draft; summarise in words from the Change Plan. The fact table may cite counts |
+| 13 | Cloud or cluster endpoint (the change review names them) | ``(?i)\b[a-z0-9-]+(\.[a-z0-9-]+)*\.(amazonaws\.com\|on\.aws\|svc(\.cluster\.local)?)\b`` | the friendly name of the resource it belongs to, or `<endpoint>` |
 
 Examples (input then output):
 
@@ -29,6 +30,7 @@ Examples (input then output):
 | `arn:aws:iam::210987654321:role/billing-deploy` | `billing-deploy` |
 | `billing-210987654321-invoices` (embedded in a bucket name) | `billing-<account-id>-invoices` |
 | `172.31.8.9` | `<ip>` |
+| `billing-db.cluster-cexample00.eu-west-1.rds.amazonaws.com` | `billing-db` |
 | `172.31.0.0/20` | `<cidr>` |
 | `AKIAEXAMPLEEXAMPLE00` | `<redacted-secret>` |
 | `mysql://ledger:example-only@billing-ledger.internal:3306/ledger` | `mysql://<redacted-secret>@billing-ledger.internal:3306/ledger` |

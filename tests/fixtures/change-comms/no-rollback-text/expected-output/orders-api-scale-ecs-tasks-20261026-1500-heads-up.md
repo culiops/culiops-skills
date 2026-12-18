@@ -11,7 +11,6 @@ When: 2026-10-27 11:00 ICT, 10 min
 What: increase orders-api ECS desired task count from 3 to 5
 Impact: none expected, tasks are added alongside the existing ones
 Risk: GREEN (pre-flight)
-Rollback: <TODO: rollback>
 Ticket: OPS-123 | PR: https://github.com/acme/orders-infra/pull/495
 Reply here if this window conflicts.
 ```
@@ -27,7 +26,7 @@ Reply here if this window conflicts.
 | Window duration | 10 min | `operator-supplied` |
 | Impact | none expected, tasks are added alongside the existing ones | `operator-supplied` |
 | Risk | GREEN | `record: .culiops/pre-flight/orders-api-scale-ecs-tasks-20261027-0915.md#Verdict` |
-| Rollback | <TODO: rollback> | `operator-supplied (not given)` |
+| Rollback | none: the Change Plan holds no rollback text and the request gives none, so no Rollback line (not asked) | `record: .culiops/iac-change-execution/orders-api-scale-ecs-tasks-20261027-0930.md#Change Plan` |
 | Ticket key | OPS-123 | `record: .culiops/iac-change-execution/orders-api-scale-ecs-tasks-20261027-0930.md#Ticket Reference` (Jira URL gives the key) |
 | PR URL | https://github.com/acme/orders-infra/pull/495 | `record: .culiops/iac-change-execution/orders-api-scale-ecs-tasks-20261027-0930.md#Execution Log` (Phase 1, Execution line) |
 | Platform | Google Chat | `operator-supplied` |
@@ -38,7 +37,7 @@ Redaction log: nothing masked
 
 ## Open TODOs
 
-- `<TODO: rollback>`: the Change Plan holds no rollback text and the operator gave none.
+none
 
 ## Flags
 

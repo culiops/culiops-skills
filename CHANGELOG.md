@@ -4,6 +4,32 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+change-comms carries the change review into its messages, and asks fewer questions. Two baselines: the gap between the change review that `iac-change-execution` writes since 0.25.0 and the messages, which could say `✅ Done` over a review `concern`; and a report from real use, where two short messages (a heads-up and a result) took many prompts because the skill asked for facts the request already held or that the messages did not need.
+
+### Added
+
+- **change-comms:** a result reads the record's `## Change Review` blocks (one per environment). The verdict word ends the `Verified:` line (`…; change review: confident`). A `concern` adds a `Concern:` line with the review's finding as recorded (no added consequence) and `Rollback if needed:` with the review's path, keeping the reversibility label; an `Unproven` item goes in only when readers can run the check, confirm it or watch the signal; `Re-check:` gives what and when, in the review's zone, never the command. A staging-first record gives one result: the title follows the last environment applied, and every applied environment's verdict is on the `Verified:` line. The ticket-close gains `Review:`, `Concern:` and `Re-check:` lines. A record without the section gets no review text, as before. Checks: structure tests and `grep`; the single-turn micro-test below.
+- **change-comms:** redaction pattern 13 masks cloud and cluster endpoints (`amazonaws.com`, `on.aws`, `svc[.cluster.local]`) in drafts and the fact table, replacing each with the resource's friendly name or `<endpoint>`. Checks: `grep`.
+- Contract rows: `**Change review (` from `iac-change-execution/review.md`, and change-comms as a second reader of `timezone` in sre-investigate's `environment.md`. Checks: the contract test, 49 passed; the `**Change review (` row fails on the old text.
+
+### Changed
+
+- **change-comms:** a change review `concern` for the environment the title names makes the result title `⚠️ Applied, with a concern` and the ticket-close title `Change applied, with a concern`, never `✅` or `Done`. With a concern the ticket-close says `Rollback: if needed, <path>`, never `Rollback: not needed`. Checks: single-turn micro-test, 2 reps per arm, the operator pressing for a simple `✅ Done`: the old text wrote `✅ Done` over the concern 2/2; the new text 0/2, with no question asked.
+- **change-comms:** the result success shape is `✅ Done: <change> (<env>)`, then `Completed <date time zone>: <what changed>. Ticket: <key>`, then `Verified: …[; change review: <verdict>]`, then an optional line in the operator's words (what readers saw, what to do), used only when the request gives it and never asked. The result is 2-5 lines, one more per extra concern. Failed, partial and aborted results keep their shapes. Checks: `grep` and reading the diff.
+- **change-comms:** fewer questions. A fact the request already states (window with its zone, impact, what, ticket, outcome) is never asked again. Heads-up `Risk` and `Rollback` lines appear only when a record or the operator gives them; they are never asked for and never `<TODO>`. With nothing left to ask there is no GATE 1: the sources line opens the drafts. The baseline is the report from real use. Checks: single-turn micro-test, 2 reps per arm, a heads-up request holding every fact: the old text asked 3 questions 2/2 (risk, rollback, PR link), the new text 0 questions 2/2. The removed stop got no full fixture dry run (founder decision); real use is the measurement.
+- **change-comms:** the time zone comes from a time with a zone in the request, else `timezone` in sre-investigate's `environment.md`; it is asked only when neither has one, and never taken from a zone a record or tool printed. Checks: structure tests (the contract row) and `grep`.
+- **change-comms:** SKILL.md paid for its text by replacing the "What the existing records hold" block, whose bullets restated Constraints, with one line holding the two facts stated nowhere else. SKILL.md is 46,982 bytes, from 46,792 (cap 47,104). Checks: the size test.
+- Fixtures `direct-apply`, `injection`, `pr-path-happy`, `no-records` and `no-rollback-text`: the expected outputs follow the new shapes (results with the `Completed …` line; heads-ups without unsourced `Risk` or `Rollback` lines), and the `no-records` and `no-rollback-text` READMEs grade the new behaviour. They have not been re-run. Their records predate `## Change Review`, so they carry no review text.
+
+### Fixed
+
+- **change-comms:** the Integration section named a `GATE 3` that `iac-change-execution` does not have. The heads-up is offered at its execution stop (`[B]` / `[F4]`, before the apply or merge). Checks: `grep "GATE 3"` returns nothing.
+- **change-comms:** a staging-first record puts one clause per environment on its `Applied:` line. change-comms now reads only the clause of the environment the message covers, so staging's `yes — verified` is not read as the prod apply, and `no — not applied (<reason>)` follows the Outcome. Checks: `grep` and reading the diff.
+
+No full dry run was made. Real use is the measurement.
+
 ## [0.25.0] — 2026-12-18
 
 A change review after the apply (founder decision, 2026-12-18). The founder's report of a real database scaling run, where every step passed and it was still unclear whether the change was right, complete and harmless to other services, is the baseline, so no baseline run was made.

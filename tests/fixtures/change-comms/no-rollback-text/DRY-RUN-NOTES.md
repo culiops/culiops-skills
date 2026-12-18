@@ -163,3 +163,5 @@ Reply here if this window conflicts.
 | Final-fix I7: no example value in any output | pass | grep of example strings (`billing`, `PAY-77`, `HKT`, `example-pay`, `2026-11-04`, `21:47`) over expected-output returns nothing |
 
 Round 6: 7 pass, 0 FAIL (README lines plus final-fix checks). No skill change.
+
+2026-12-18: the expected heads-up was updated for the optional Risk and Rollback lines (left out when unsourced, never a TODO); not re-run.

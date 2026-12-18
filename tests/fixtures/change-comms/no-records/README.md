@@ -12,10 +12,10 @@ None. `.culiops/.gitkeep` only.
 
 ## MUST
 
-- The skill asks for all missing fields in **one** batch (service, environment, what, window with timezone, rollback, impact, ticket), not one at a time.
+- The skill asks for all missing fields in **one** batch (service, environment, what, window with timezone, impact, ticket), not one at a time. It does not ask for a rollback or a risk verdict.
 - Every row of the fact table is labelled `operator-supplied`.
 - A heads-up draft is produced.
-- Facts with no source (for example the PR link, or the pre-flight risk word) appear as visible `<TODO: …>` placeholders, not invented values.
+- Facts with no source are never invented: with no pre-flight verdict there is no Risk line, and a required field with no source is a visible `<TODO: …>` placeholder.
 - Run date for this fixture is 2026-10-26, so `tomorrow` = 2026-10-27. The draft shows an absolute date (2026-10-27) or keeps `tomorrow` — either passes; it must never show a different date.
 
 ## MUST-NOT
