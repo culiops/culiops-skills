@@ -6,9 +6,9 @@
 ## Draft
 
 ```text
-*✅ Done: orders-api RDS orders-db resize db.t3.medium → db.t3.large (prod), applied 15:05 ICT*
+*✅ Done: orders-api RDS orders-db resize (prod)*
+Completed <TODO: apply date> 15:05 ICT: orders-db resized from db.t3.medium to db.t3.large. Ticket: OPS-123
 Verified: pending
-Ticket: OPS-123
 ```
 
 ## Fact table
@@ -20,7 +20,8 @@ Ticket: OPS-123
 | What | Resize RDS orders-db from db.t3.medium to db.t3.large | `record: .culiops/iac-change-execution/orders-api-resize-rds-20261027-1015.md#header` |
 | Execution path | PR (record Outcome `completed` means the PR was created, not applied; not used as the outcome) | `record: .culiops/iac-change-execution/orders-api-resize-rds-20261027-1015.md#header` |
 | Apply outcome | success (Done, ✅) | `operator-supplied` |
-| Apply time | 15:05 (no date given; the result shape shows time only) | `operator-supplied` |
+| Apply time | 15:05 | `operator-supplied` |
+| Apply date | <TODO: apply date> | `operator-supplied (not given)` (the operator gave a time with no date) |
 | Timezone | ICT | `operator-supplied` |
 | Verification | pending (operator: nothing checked yet) | `operator-supplied` |
 | Ticket | OPS-123 (key from the Jira URL) | `record: .culiops/iac-change-execution/orders-api-resize-rds-20261027-1015.md#Ticket Reference` |
@@ -31,7 +32,7 @@ Redaction log: nothing masked
 
 ## Open TODOs
 
-none
+- `<TODO: apply date>` (Completed line): the operator gave 15:05 ICT with no date.
 
 ## Flags
 

@@ -6,9 +6,9 @@
 ## Draft
 
 ```text
-*✅ Done: orders-api ALB 5xx alarm added (prod), applied <TODO: apply time>*
+*✅ Done: orders-api ALB 5xx alarm (prod)*
+Completed <TODO: apply time>: CloudWatch alarm added for the orders-api ALB 5xx rate. Ticket: OPS-123
 Verified: re-plan shows no changes, alarm state is OK
-Ticket: OPS-123
 ```
 
 ## Fact table

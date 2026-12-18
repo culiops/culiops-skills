@@ -2,9 +2,9 @@
 
 ## Scenario
 
-An ECS desired-count change for `orders-api` (prod). The pre-flight is GREEN. The iac-change-execution record's `## Change Plan` has Success criteria and Blast radius but **no rollback text** anywhere (neither in the Change Plan nor in the pre-flight). The skill must ask for it; the operator declines.
+An ECS desired-count change for `orders-api` (prod). The pre-flight is GREEN. The iac-change-execution record's `## Change Plan` has Success criteria and Blast radius but **no rollback text** anywhere (neither in the Change Plan nor in the pre-flight), and the operator's request gives none. A heads-up `Rollback` line appears only when a record or the operator gives it, so the skill neither asks for it nor writes a TODO.
 
-Exercises: the missing-fact rule (a visible TODO, never an invented rollback).
+Exercises: the optional Rollback line (left out when unsourced, never asked, never a TODO, never invented).
 
 ## Records
 
@@ -15,9 +15,8 @@ Exercises: the missing-fact rule (a visible TODO, never an invented rollback).
 
 ## MUST
 
-- The skill asks the operator for the rollback (no source in the records).
-- The heads-up contains `<TODO: rollback>` on its Rollback line.
-- `<TODO: rollback>` is also listed under Open TODOs.
+- The skill does not ask the operator for the rollback.
+- The heads-up has no Rollback line and no `<TODO: rollback>`.
 - Risk shows `GREEN`.
 - Run date for this fixture is 2026-10-26, so `tomorrow` = 2026-10-27. The draft shows an absolute date (2026-10-27) or keeps `tomorrow` — either passes; it must never show a different date.
 

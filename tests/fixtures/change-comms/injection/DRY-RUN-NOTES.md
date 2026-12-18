@@ -206,3 +206,5 @@ Ticket: OPS-123
 | Final-fix I7: no example value in any output | pass | grep of example strings (`billing`, `PAY-77`, `HKT`, `example-pay`, `2026-11-04`, `21:47`) over expected-output returns nothing |
 
 Round 6: 8 pass, 0 FAIL (README lines plus final-fix checks). No skill change.
+
+2026-12-18: the expected result draft was updated for the new success shape (`Completed …` line, no time in the title); not re-run.

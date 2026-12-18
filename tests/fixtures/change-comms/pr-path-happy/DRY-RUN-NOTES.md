@@ -343,3 +343,5 @@ Stops before (v0.18.0 text): 5. The steps were GATE 1 (sources), the heads-up ba
 Stops after (3126aee): 4. GATE 1 now carries the heads-up batch. Then come GATE 2 (heads-up), the after-apply batch (next steps, rolled back and abort items as conditionals), and GATE 2 (result + ticket-close, one reply). The run ends with `Next: paste the drafts`.
 
 Every README MUST and MUST-NOT line passed in both runs, checked with grep against the saved drafts. The drafts match round 6, and the ticket-close still reads `Applied: <TODO: apply date> 14:12 ICT`.
+
+2026-12-18: the expected result draft was updated for the new success shape (`Completed …` line, no time in the title); not re-run.

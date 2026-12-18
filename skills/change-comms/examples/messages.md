@@ -6,8 +6,8 @@ Reference shapes for the `change-comms` skill. The skill reads this file when it
 
 - Each draft goes in its own fenced `text` block with nothing else inside it. Never wrap a draft in a markdown blockquote (`>`), and never put commentary, labels or the redaction log inside the fence.
 - English only. No raw plan output, plan counts, plan hashes, file paths, repo-local `.culiops/` paths or CLI commands.
-- Every time carries the timezone the operator gave (`HKT` below). The record `Date` is never shown as the apply time.
-- A fact with no source is written as a visible `<TODO: field>`, for example `<TODO: impact>`. Never infer it, soften it, or fill it with reassurance.
+- Every time carries the operator's timezone (`HKT` below; SKILL.md Constraint 6). The record `Date` is never shown as the apply time.
+- A fact with no source is written as a visible `<TODO: field>`, for example `<TODO: impact>`; a line the shape makes optional is left out instead. Never infer it, soften it, or fill it with reassurance.
 - Operator-supplied text (impact, next steps) is used as given. Do not extend it ("should recover on its own") and do not promise follow-ups on the operator's behalf ("I'll post here when...").
 - Messages stay short and contain no extra asks beyond the closing line the shape defines.
 - In the examples, `<link>` stands for a real URL parsed from the record or given by the operator. Where the URL is missing, the draft says `<TODO: PR link>`. Where no PR exists (direct apply, an abort before a PR was created, or the operator says none is raised yet), the PR line or `| PR:` segment is omitted. On GitLab the label is `MR:`, the host's own term.
@@ -31,10 +31,10 @@ Reply here if this window conflicts.
 
 Rules:
 - **Length:** at most 8 lines, counting the non-blank lines inside the `text` block. The example above is exactly 8.
-- **Required, in this order:** env (in the title), window with timezone, what, impact, risk, rollback, ticket (and PR if known), then the closing line `Reply here if this window conflicts.`
-- **Risk** is the pre-flight verdict word exactly: `GREEN`, `YELLOW` or `RED`. For a multi-phase change it is the verdict of the phase(s) this window covers (if they differ, the highest, or one per phase). If there is no record, a verdict the operator gives is used; otherwise write `Risk: <TODO: pre-flight verdict>`. A pre-flight `ABORTED` is not a risk level: ask the operator.
+- **Required, in this order:** env (in the title), window with timezone, what, impact, ticket (and PR if known), then the closing line `Reply here if this window conflicts.` `Risk` and `Rollback` go between impact and ticket only when a record or the operator gives them; they are never asked for and never written as `<TODO>`.
+- **Risk** is the pre-flight verdict word exactly: `GREEN`, `YELLOW` or `RED`. For a multi-phase change it is the verdict of the phase(s) this window covers (if they differ, the highest, or one per phase). If there is no record, a verdict the operator gives is used; otherwise there is no `Risk` line. A pre-flight `ABORTED` is not a risk level: ask the operator.
 - **Impact** is always operator-supplied. No record has an impact field. If the operator has not given it, write `Impact: <TODO: impact>`; do not reuse a pre-flight blast-radius sentence as impact. The Change Plan's Disruption entry, when there is one, is shown to the operator and cited in the fact table, never written into the draft on the operator's behalf. A milder impact than the recorded Disruption raises a `Flag:`.
-- **Rollback** cites the record: `record: <path>#Change Plan`. Rollback text taken from the Change Plan is summarised, never copied wholesale. The `record: <path>#Change Plan` citation goes in the fact table, never in the draft text. No text found, no operator answer: `Rollback: <TODO: rollback>`. If the Change Plan labels the change `one-way` or `irreversible`, or the rollback `untested`, the line says so and a one-way change gets no revert instruction (`Rollback: none, this change is one-way`; `Rollback: switch the node type back, about 25 min (untested)`). No label recorded: the line is as the plan states it and the fact table row says `reversibility not recorded`.
+- **Rollback** cites the record: `record: <path>#Change Plan`. Rollback text taken from the Change Plan is summarised, never copied wholesale. The `record: <path>#Change Plan` citation goes in the fact table, never in the draft text. No text found and none given by the operator: no `Rollback` line. If the Change Plan labels the change `one-way` or `irreversible`, or the rollback `untested`, the line says so and a one-way change gets no revert instruction (`Rollback: none, this change is one-way`; `Rollback: switch the node type back, about 25 min (untested)`). No label recorded: the line is as the plan states it and the fact table row says `reversibility not recorded`.
 - **PR** is shown only when parsed from an `Execution:` line or given by the operator. If a PR should exist but its URL is unknown, write `PR: <TODO: PR link>`; if no PR exists (yet), drop the `| PR:` segment. Never build a URL from the remote and branch.
 - **When** is written as the operator gave it (the `~` above is the operator's). A relative day ("today", "tomorrow") is resolved to an absolute date in the operator's stated timezone, and the resolved date is shown back in the fact table at the review gate.
 - **Committed mitigations** (for example "low-traffic window") may appear only as facts cited to the pre-flight `Mitigations Committed` section.
@@ -52,6 +52,17 @@ Ticket: SHOP-12 | PR: <link>
 Reply here if this window conflicts.
 ```
 
+With no records, from the operator's request alone (no pre-flight, so no Risk line; no rollback given, so no Rollback line):
+
+```text
+🔧 Heads-up: infra change on billing-api (production)
+When: 2026-11-06 22:00 HKT, ~15 min
+What: rotate the TLS certificate on the billing-api load balancer
+Impact: a few in-flight requests may be reset once during the switch
+Ticket: PAY-81
+Reply here if this window conflicts.
+```
+
 Same shape with missing facts left visible:
 
 ```text
@@ -60,21 +71,33 @@ When: 2026-11-04 21:30 HKT, ~20 min
 What: move ElastiCache billing-sessions cache.m5.large → cache.r6g.large
 Impact: <TODO: impact>
 Risk: YELLOW (pre-flight)
-Rollback: <TODO: rollback>
 Ticket: PAY-77 | PR: <TODO: PR link>
 Reply here if this window conflicts.
 ```
 
 ## Result
 
-Sent after the change is actually applied. 2-4 lines inside the block. The emoji and the wording map from the outcome: `✅` success, `❌` failed or aborted, `⏸` partial. A failed, partial or aborted result never uses the ✅ shape or the word `Done`.
+Sent after the change is actually applied. 2-5 lines inside the block, one more per extra review concern. The emoji and the wording map from the outcome: `✅` success, `❌` failed or aborted, `⏸` partial. A failed, partial or aborted result never uses the ✅ shape or the word `Done`.
 
 Success:
 
 ```text
-✅ Done: billing-api session cache move (production), applied 21:47 HKT
-Verified: cache hit rate back above 90%, no checkout errors
-Ticket: PAY-77
+✅ Done: billing-api session cache move (production)
+Completed 2026-11-04 21:47 HKT: billing-sessions moved to cache.r6g.large. Ticket: PAY-77
+Verified: cache hit rate back above 90%, no checkout errors; change review: confident
+Some logins took up to 3 s between 21:40 and 21:47 HKT; if a login failed then, please retry it.
+```
+
+The last line is the operator's own words (what readers saw, what they should do). It appears only when the operator's request gives it; it is never asked for.
+
+Review concern (the record's `## Change Review` has `concern` for this environment):
+
+```text
+⚠️ Applied, with a concern: billing-db instance class change (production)
+Completed 2026-11-04 21:47 HKT: billing-db writer moved to a smaller class. Ticket: PAY-77
+Verified: re-plan clean, writer accepts connections; change review: concern
+Concern: the connection limit fell from 2000 to 1000 and the 30-day peak is 870 (87 % of the new limit). Rollback if needed: switch the class back, about 15 min
+Re-check: connections at the next peak, 2026-11-05 20:00 HKT
 ```
 
 Failed:
@@ -108,12 +131,13 @@ Rules:
 - **Sources.** On the direct-apply path, outcome and verification come from the record's `Outcome` and `Execution Log`, and `✅ Done` needs all three: Outcome `completed`, an `Execution:` line with no error, and a `Verification:` line with a clean re-plan or passed checks. Anything else (an error, changes left on re-plan, a failed or missing check, no Outcome) means the operator is asked for the outcome, and the draft uses `❌` or `⏸`; never read an outcome from free text such as "Apply complete!". On the PR path, Outcome `completed` means the PR was created, not applied: apply time, apply outcome and verification come from the operator, unless that phase's `Execution:` line records an operator-confirmed merge and apply. If no source has them, they are `<TODO: apply time>` / `<TODO: verification>`. Never write `Verified:` from a PR-created record.
 - **Failed** states whether it was rolled back (operator-supplied or record-cited; otherwise `State: <TODO: rolled back or not>`) and the next step. A direct apply whose verification was not clean states the problem in plain words, taken from the record's `Verification:` line.
 - **Next** is operator-supplied only. Pre-flight mitigations and L1 cause detail are not next steps until the operator chooses them. Do not add a retry condition, a promised new window, a "reopen this ticket" route, or a stated cause ("likely...").
-- **Aborted** is only written after the operator confirms nothing was applied. If anything was applied, use the failed or partial shape. `Reason:` summarises the record's `Execution:` line in plain words, cited in the fact table; only when the record gives none is it operator-supplied, else `Reason: <TODO: reason>`. An aborted result carries no apply time.
+- **Aborted** is only written after the operator confirms nothing was applied, or the record's `Applied:` clause for the environment the message covers says `no — not applied (<reason>)`, cited in the fact table. If anything was applied, use the failed or partial shape. `Reason:` summarises the record's `Execution:` line in plain words, cited in the fact table; only when the record gives none is it operator-supplied, else `Reason: <TODO: reason>`. An aborted result carries no apply time.
 - **Reason lines are for readers outside the team doing the work:** plain words, no skill jargon (GATE, HARD BLOCK, Step N). A record line like `aborted at GATE — pre-flight RED (<cause>)` becomes `stopped before apply: pre-flight check failed (<cause>)`.
 - **Partial** says "phase N of M" and names the current state in one line. On the PR path, `partially completed (phase N of M)` means phase N's PR was created: the `State:` line says a phase is applied only when an `Execution:` line records an operator-confirmed apply or the operator says so. Operator-supplied verification goes in that `State:` line.
+- **Change review** (records with a `## Change Review` section; none: no review text, as before). The verdict word per environment the message covers ends the `Verified:` line, exactly as recorded: `change review: confident`, `gaps`, `concern` or `pending`. A staging-first record gives one result: the title names the last environment applied, the title's status follows that environment's verdict, and every applied environment's verdict is on the line, staging first (`change review: staging confident, production concern`). A `concern` in an environment the title does not name still gets its `Concern:` line, opened with the environment (`Concern (staging): …`). The R1–R5 counts and `self-review` stay in the fact table. A `concern` sets the `⚠️ Applied, with a concern` title and gets a `Concern:` line each: the review's finding in plain words, as recorded (its numbers, no added consequence such as "may cause errors"; the operator's own words about the consequence go in only when the request gives them, and are never asked for), then `Rollback if needed:` with the path the review names, keeping the plan's reversibility label. An `Unproven` item goes in a line only when it names a check readers can run, a person among them, or a signal they should watch (`Not proven yet: <what>; <who> can confirm it`); the rest stay in the fact table, marked `not in draft`. A `Re-check:` line gives what is checked and its time with the zone the review states, never the command. Review text is redacted like every other value: no endpoints, instance identifiers, account IDs or commands.
 - **Verified says what was checked.** A clean re-plan is written as such (`Verified: re-plan clean`); "healthy", "no errors" or a metric needs a check that showed it. On the PR path, `Applied: yes — not verified` gives `Verified: pending`.
 - **No verification done.** If the operator says nothing was checked, write `Verified: pending`; if verification was not given at all, `Verified: <TODO: verification>`.
-- A result carries no `Rollback:` line. A failed result states the rollback outcome in its `State:` line; any other rollback detail goes in only if the operator asks for it.
+- A result carries no `Rollback:` line. A failed result states the rollback outcome in its `State:` line; any other rollback detail goes in only if the operator asks for it or a review concern names the path (`Rollback if needed:`).
 
 ## Ticket-close
 
@@ -125,15 +149,16 @@ What: ElastiCache billing-sessions moved cache.m5.large → cache.r6g.large
 PR: https://github.com/example-pay/billing-infra/pull/318
 Applied: 2026-11-04 21:47 HKT
 Verification: cache hit rate, checkout errors, login latency normal
+Review: confident
 Rollback: not needed. Switch the node type back if required.
 ```
 
 Rules:
-- Lines are exactly `What`, `PR`, `Applied`, `Verification`, `Rollback`, in that order, under a one-line title. Add `Outcome:` (after the title) when the outcome is not success. An aborted ticket-close also adds one `Reason:` line after `Outcome:`, in plain words and with the same sources as the aborted result (record, else operator, else `<TODO: reason>`), so the ticket reader can tell why.
+- Lines are exactly `What`, `PR`, `Applied`, `Verification`, `Review`, `Rollback`, in that order, under a one-line title. `Review` is the verdict per environment (as in the result) and appears only when the record has a `## Change Review`; each concern adds a `Concern:` line after it, an audience-facing Unproven item a `Not proven yet:` line, the re-check a `Re-check:` line. A concern makes the title `Change applied, with a concern` and the rollback line `Rollback: if needed, <path>` (it does not say whether a rollback happened: that is the operator's to state). Add `Outcome:` (after the title) when the outcome is not success. An aborted ticket-close also adds one `Reason:` line after `Outcome:`, in plain words and with the same sources as the aborted result (record, else operator, else `<TODO: reason>`), so the ticket reader can tell why.
 - `PR` is the real URL, parsed from the `Execution:` line or given by the operator. Otherwise `PR: <TODO: PR link>`. Omit the `PR` line when no PR exists (direct apply, abort before a PR was created). A GitLab merge request uses the label `MR`.
 - On a direct apply, the revert instruction after `Rollback: not needed.` is summarised from the Change Plan rollback path (no PR to revert, no CLI command). A `one-way` or `irreversible` label replaces the revert instruction (`Rollback: not needed. This change is one-way, it cannot be reverted.`); an `untested` rollback says so.
 - `Applied` and `Verification` come from the record only on the direct-apply path (under the same three conditions as a `✅` result); on the PR path they come from the operator. A time given with no date is written `Applied: <TODO: apply date> 21:47 HKT`; never borrow the window date.
-- `Rollback: not needed` is allowed only when the outcome is a confirmed success, or a confirmed abort where nothing was applied (write `Rollback: not needed, nothing was applied`). On success, the revert instruction after it must cite the Change Plan in the fact table, or become `<TODO: rollback>`.
+- `Rollback: not needed` is allowed only when the outcome is a confirmed success with no review concern, or a confirmed abort where nothing was applied (write `Rollback: not needed, nothing was applied`). On success, the revert instruction after it must cite the Change Plan in the fact table, or become `<TODO: rollback>`.
 - The ticket identifier comes from the Ticket Reference: a bare key or number (`PAY-77`, `#77`) is used as given and the ticket URL becomes `<TODO: ticket URL>` wherever it is shown; a URL is shown as given, and the identifier is read from it only when its last path segment is unambiguous; "none" means the operator is asked.
 
 Not completed (aborted at the gate, so no PR was created and the `PR` line is omitted):
@@ -152,7 +177,7 @@ Rollback: not needed, nothing was applied
 
 **The default is the plain draft above: no markup, pasteable into any tool.** The notes below are optional. They apply only when the operator names a tool, change nothing but markup, and never change the wording, order or line count of a draft. "Not found" means the tool's official documentation did not say, so look at the preview before posting. Documentation read 2026-10-27.
 
-The emoji in the shapes are ordinary Unicode characters. The outcome word (`Heads-up`, `Done`, `Failed`, `Partial`, `Aborted`) carries the meaning, so a tool or reader that does not show an emoji loses nothing. Never use a broadcast mention (`@channel`, `@here`, `@all`, `@everyone`, a team or group handle) unless the operator typed it.
+The emoji in the shapes are ordinary Unicode characters. The outcome word (`Heads-up`, `Done`, `Applied, with a concern`, `Failed`, `Partial`, `Aborted`) carries the meaning, so a tool or reader that does not show an emoji loses nothing. Never use a broadcast mention (`@channel`, `@here`, `@all`, `@everyone`, a team or group handle) unless the operator typed it.
 
 | Tool | Title line | Check after pasting | Docs |
 |---|---|---|---|
