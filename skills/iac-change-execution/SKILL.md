@@ -394,7 +394,7 @@ Then run the tool's plan/diff command, using the environment selection found in 
 **Prod after staging.** Prod's pre-flight is its own run: a staging record never matches (rule (b)), and a RED is its own `[H5]`. Add staging's evidence to the caller block's `Evidence table:` (`lanes.md` › Staging-first): measured disruption, success-criteria outputs, and staging's S1 and S2, regressed values and any override included (`snapshot.md` › After a regression), each cited `live: <cmd> (staging, <time>)`, plus the size differences between the env var-files, cited `code:`. It is evidence, not proof: it never by itself makes a category Green.
 
 **Verdict handling.**
-- `target mismatch (live <identity> vs Target <x>)`, with no verdict → `[H1]`: stop, run nothing further.
+- `target mismatch (live <identity> vs Target <x>)` or `(plan <plan target>)`, no verdict → `[H1]`: stop, run nothing further.
 - **GREEN / YELLOW:** no stop here. Carry the verdict line and each Yellow and ⚪ finding with its mitigation to `[B]` / `[F4]`. Approving there is the acknowledgement; record it with the mitigations committed.
 - **RED:** `[H5]`: acknowledgement of each Red finding for a soft block, written justification for each hard block. Inline, pre-flight's own GATE 2 is that stop: open its prompt with `[H5]`, and do not ask again. A reused RED record gets its own `[H5]`.
 - **Operator aborts** at any stop: the skill stops and writes a partial execution record with `Outcome: aborted`. The one exception is `[H10]`: "stop", or any reply without a reason, ends the run `partially completed` (`snapshot.md` › After a regression).

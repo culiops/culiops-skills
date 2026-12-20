@@ -36,6 +36,8 @@ FIELD_CONTRACTS = [
     ("**Change review (", "iac-change-execution/review.md", ["change-comms/SKILL.md"]),
     ("**Pre-flight assessment for:**", "pre-flight/SKILL.md", ["change-comms/SKILL.md"]),
     ("**Action:**", "pre-flight/SKILL.md", ["change-comms/SKILL.md"]),
+    ("Incident=", "iac-change-execution/lanes.md", ["pre-flight/SKILL.md"]),
+    ("(plan <plan target>)", "pre-flight/SKILL.md", ["iac-change-execution/SKILL.md"]),
     ("github_repos", "sre-investigate/environment.template.md", ["iac-review/method/reads.md"]),
     ("local_clones", "sre-investigate/environment.template.md", ["iac-review/method/reads.md"]),
     ("catalog:<path:line>", "pre-flight/SKILL.md", []),

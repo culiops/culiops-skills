@@ -50,7 +50,7 @@ NO GREEN WITHOUT EVIDENCE. EVERY SCORE CITES ITS SOURCE.
 | 2 | **Reversibility** | Known rollback path, automated, and the changed attributes are reversible | Manual rollback possible but untested, or a one-way change without data loss (e.g. storage increase) | Irreversible (data migration, schema drop, backup deletion, encryption key rotation, public IP release) | Yes — irreversible data changes; public IP release with an unconfirmed external allowlist |
 | 3 | **Change velocity** | First change to this area in 7+ days | 2–3 changes in last 7 days | 4+ changes in last 7 days, or uncommitted edits, not this change's, in files the plan reads | No |
 | 4 | **Dependency impact** | Nothing consumes the changed resources (`plan` / `code` / `live`; a catalog alone gives Yellow); or every changed resource is not-app-facing and no output / export changes (nothing can depend on it) | Touches resource with downstream dependents | Touches shared infrastructure (DB, message bus, auth) used by multiple services | No |
-| 5 | **Timing context** | Someone who can respond is on hand at the expected apply time; no freeze, no incident | Nobody on hand (outside staffed hours with no on-call cover), or reduced staffing | Active incident, deploy freeze, peak traffic event, or holiday | Yes — active incident + deploy freeze |
+| 5 | **Timing context** | Someone who can respond is on hand at the expected apply time (Q3, `operator`); no freeze, no incident | Nobody on hand (outside staffed hours with no on-call cover), or reduced staffing | Active incident, deploy freeze, peak traffic event, or holiday | Yes — active incident + deploy freeze |
 | 6 | **Operator familiarity** | Changed this service/tool many times | First time with this specific service | First time with both service and tool | No |
 | 7 | **Observability readiness** | SLOs declared, alarms in place, dashboards exist | Partial — some signals missing | No alarms, no SLOs, no way to detect if this breaks something | No |
 | 8 | **Cost impact** | No new resources, no size increase, or a cost decrease that leaves nothing billing; or the only new resources are alarms, dashboards or metric filters (priced, see assessor) | New resources or size increase with predictable cost, or an S3 storage-class transition without object counts (priced: assessor) | GPU/high-memory instances, cross-region replication, usage-based services with unpredictable scale | No |
@@ -94,13 +94,13 @@ Seven structured questions, asked once before scoring:
 > **Pre-flight context check:**
 > 1. Is there an active incident affecting this service or its dependencies? (yes/no — if yes, also answer the follow-up printed below this question)
 > 2. Is there a deploy freeze or change window restriction? (yes/no)
-> 3. Will the expected apply time be in peak traffic for this service? (yes/no/unsure — for CI or GitOps delivery, the apply happens at merge, not now)
+> 3. At the expected apply time (CI or GitOps delivery: at merge, not now): is it peak traffic for this service, and will someone who can respond be on hand? (peak yes/no/unsure; on hand yes/no/unsure)
 > 4. Have you changed this service before? (many times / a few times / first time)
 > 5. Have you used this IaC tool before? (experienced / some experience / first time)
 > 6. What's the expected cost impact? (negligible / moderate / significant / unknown)
 > 7. Any other context I should know? (free text, optional)
 
-Questions 1, 2, 4 and 5 are operator-only facts — the operator's answer is the evidence (`operator`). Q4 and Q5 come from the operator profile when it has them (`$CULIOPS_HOME/operator.md`, otherwise `~/.culiops/operator.md`; a local read, tagged `operator (profile, <date>)`); not answered → recorded once as `unanswered` (category 6 ⚪) and not asked again in this run. Questions 3 and 6 are checkable: record the answer as `operator-stated`, and let L1 / L3 evidence win when they disagree.
+Questions 1, 2, 4, 5 and Q3's on-hand part are operator-only facts — the operator's answer is the evidence (`operator`). Q4 and Q5 come from the operator profile when it has them (`$CULIOPS_HOME/operator.md`, otherwise `~/.culiops/operator.md`; a local read, tagged `operator (profile, <date>)`); not answered → recorded once as `unanswered` (category 6 ⚪) and not asked again in this run. Q3's peak part and Q6 are checkable: record the answer as `operator-stated`, and let L1 / L3 evidence win when they disagree.
 
 Skip a question only when L1 holds evidence that answers it (e.g. a change-freeze calendar in the repo). Commit count in the repo is not evidence of familiarity with this service — and the git identity may be a bot.
 
@@ -108,7 +108,7 @@ Skip a question only when L1 holds evidence that answers it (e.g. a change-freez
 
 The matched assessor (from `assessors/*.md`) may add assessor-specific questions. Those are asked after the standard 7, in the same prompt. One that GATE 1 fully answered (e.g. how the change is delivered) is not asked again; one it answered in part is asked for the rest (e.g. whether the plan used `-target` or `-refresh=false`, after GATE 1 settled the workspace and var-file).
 
-Inline mode: the caller's `L2 answers:` are the operator's answers, each carrying its source tag (scored in the next paragraph). Ask only what the caller block lacks, in one batch: any of Q1–Q5 and Q7 (`Q1(alarms)` and `Q1(declared)` together answer Q1; one of the two alone does not); Q8 when L1 found an app-facing change (a caller's Q8 answer approves the same reads); Q6 unless L1 scores cost from the plan; the Incident Context follow-up when Q1 is yes, except when Q1 is yes only because `Q1(alarms)` is yes and `Q1(declared)` is no (a live read, no declared incident): then ask no follow-up, category 5 stays Red, and GATE 2 (the caller's `[H5]`) carries the operator's justification; and each assessor question that neither an `<assessor>.<n>=` answer nor evidence in the block answers (e.g. `Delivery model:` answers how the change is delivered; `Plan hash:` with its plan command and `Target:` answer how the plan was made). Nothing missing → no L2 stop.
+Inline mode: the caller's `L2 answers:` are the operator's answers, each with its source tag (scored below). Ask what the caller block lacks, in one batch: any of Q1–Q5 and Q7 (`Q1(alarms)` and `Q1(declared)` together answer Q1; one of the two alone does not); Q8 when L1 found an app-facing change (a caller's Q8 answer approves the same reads); Q6 unless L1 scores cost from the plan; the Incident Context follow-up when Q1 is yes without an `Incident=` answer, except when Q1 is yes only because `Q1(alarms)` is yes and `Q1(declared)` is no (a live read, no declared incident): then ask no follow-up, category 5 stays Red, and GATE 2 (the caller's `[H5]`) carries the operator's justification; and each assessor question that neither an `<assessor>.<n>=` answer nor evidence in the block answers (e.g. `Delivery model:` answers how the change is delivered; `Plan hash:` with its plan command and `Target:` answer how the plan was made). Q3's on-hand part is not asked: a direct apply cites it `operator (present at the caller's execution stop)`; CI or GitOps Q3 arrives `unsure`, so category 5 is not Green. Nothing missing → no L2 stop.
 
 Inline mode: scoring the tagged answers. A `live: <cmd> (caller, <time>)` or `code:` answer is evidence: cite it as `live: <cmd> (caller, <time>)` or `code:<path:line>` (Constraint 1), and it counts as live or code evidence only for the question it answers: zero firing alarms answers `Q1(alarms)` and nothing more, and is not category 10 Green evidence, which needs error rate, latency and saturation (Constraint 8). `operator (no objection at [<stop>], <time>)` and `operator (profile, <date>)` both count as `operator`, and the record keeps the full tag. An answer tagged `operator` about a checkable fact stays `operator-stated` and never scores a category Green on its own (Constraint 8). `unsure` with `UNVERIFIED — <why>` scores like `unsure`: ⚪ unknown or Yellow, never Green (Constraint 1), and the finding names what was not read and why. `Q3=unsure (apply at merge; peak hours HH–HH, live)` scores as `unsure`, and the finding or mitigation names the `peak hours: HH–HH` window. `Q1(alarms)` and `Q1(declared)` together answer Q1: either one `yes` means Q1 is yes, and the finding cites which one. `Q1(alarms)=unsure (UNVERIFIED — <why>)` has no Q1 option of its own: score Q1 from `Q1(declared)` alone, which then covers incidents in general. It carries the `operator` tag, so category 5 is never Green on it alone, and the finding names the alarm source that was not read. When Q1 is yes only because `Q1(alarms)` is yes, cite the firing alarms as `live:` in the finding. `Q8` arrives tagged `app:` or `operator`: its value is a location only, and category 11 still needs the Step 3b `app:` citations.
 
@@ -139,8 +139,6 @@ Inline mode: don't ask the opt-in question above. Cite each of the caller's `Liv
 
 | Thought | Reality |
 |---------|---------|
-| "This plan only adds resources, so it's safe" | STOP — additions can break existing resources via dependency changes, exhaust quotas, or introduce cost surprises. Score blast radius and dependency impact from the plan. |
-| "It's just a config change, not infrastructure" | STOP — config changes cause more outages than infra changes. Evaluate the same 11 categories. |
 | "It's an in-place update, so it's reversible" | STOP — many in-place updates are one-way (engine major version, backup retention to 0, lifecycle expiration, storage increase). Check the changed attribute against the assessor's one-way list. |
 | "The operator said there's no incident, so timing is Green" | STOP — also check deploy freeze and peak hours. One Green answer doesn't clear the category. |
 | "The operator says the service is healthy, so health is Green" | STOP — that's `operator-stated`, not evidence. Category 10 Green needs a live check. Without L3 it stays ⚪, and the verdict can't be GREEN. |
@@ -215,6 +213,7 @@ digraph preflight {
     detect -> static   [label="Inline mode:\ncaller confirmed scope\n(no GATE 1)", style=dashed];
     static -> human;
     human -> detect    [label="answer changes\ntarget or scope"];
+    human -> input     [label="plan is wrong,\nnew plan"];
     human -> appsrc;
     appsrc -> live;
     live -> score;
@@ -256,7 +255,7 @@ Present the detected action type, scope, target, delivery model, and matched ass
 
 **GATE 1:** Human confirms action scope. "I detected this as a [action type] change affecting [resources] in [target], delivered by [<delivery model>]. Is this correct?" The same prompt names the output root (Constraint 13) and asks what Step 1 could not settle: unknown target parts, the delivery model, which assessor applies, which root's sibling record to use. Supplying what the prompt asked for is applied as given; a correction of what was detected goes back to Step 1 and shows GATE 1 again.
 
-Inline mode: skip GATE 1; the caller has confirmed scope and target. Take the target, delivery model and plan hash (with its plan command) from the caller block, and show the detection without a stop. If the plan's target differs from the caller's `Target:`, stop and ask.
+Inline mode: skip GATE 1; the caller has confirmed scope and target. Take the target, delivery model and plan hash (with its plan command) from the caller block, and show the detection without a stop. If the plan's target differs from the caller's `Target:`, return `target mismatch (plan <plan target>)`, no verdict.
 
 ### Step 2 — L1 static analysis
 
@@ -302,14 +301,14 @@ If the read fails (no access, token not approved, repo too large for the API), o
 ### Step 4 — L3 live signals (optional)
 
 1. Build the list of read-only queries from the assessor's `## L3 — Live Query Hooks` section and `examples/aws.md` / `examples/kubernetes.md`. Leave out anything the caller's evidence table already answers.
-2. Put the **target check** first (`aws sts get-caller-identity`, region, `kubectl config current-context`). Show the full numbered list and ask for one approval (Constraint 2); standalone, that is the Step 3 prompt, and this step runs what it approved. A read found needed later (e.g. the app scan finds a second queue) gets its own approval, or its category stays ⚪ with that reason.
+2. Put the **target check** first (`aws sts get-caller-identity`; a regional read's `--region` is the plan's, per `examples/aws.md`; `kubectl config current-context`). Show the full numbered list and ask for one approval (Constraint 2); standalone, that is the Step 3 prompt, and this step runs what it approved. A read found needed later (e.g. the app scan finds a second queue) gets its own approval, or its category stays ⚪ with that reason.
 3. Run the target check. If the identity doesn't match the target recorded in Step 1, stop L3 and tell the operator.
 4. Run the rest. Fetch only the fields needed; summarize results without secret values.
 5. Record results as `live:<query #>` and use them to fill in category 10 (resource health) and refine categories 2, 3, 5, 7, 8, 11 (e.g. IAM last-accessed or send metrics as live evidence that a removed contract is or isn't used). Code ↔ live disagreements become drift rows.
 
 Inline mode: also leave out what the caller's `Live results:` cover (Layer 3). Run the target check without a stop (Constraint 2), even when no other read is needed. A live identity that differs from the caller's `Target:` is a stop: run nothing further, score nothing and give no verdict. Return `target mismatch (live <identity> vs Target <x>)` to the caller, which stops there.
 
-Inline mode: when `Target:` names a profile or credential chain (e.g. `account <id> / <region> via profile <p> (assumed-role <role>)`), run the target check and every L3 read through it, and compare the identity it returns with `Target:`. A read through any other credentials is not evidence about the target.
+Inline mode: when `Target:` names a profile or credential chain (e.g. `account <id> / <region> via profile <p> (assumed-role <role>)`), run the target check and every L3 read through it, and compare the identity it returns with `Target:`. A read through any other credentials is not evidence about the target. A `Target:` marked `unproven` has no identity to compare: no mismatch; no L3 read is evidence about it.
 
 If no, or if queries fail:
 - Score category 10 as ⚪ unknown
@@ -480,7 +479,7 @@ Evidence table: <the caller's table, with drift / unverified / code-only rows ca
 
 ### Incident Context
 
-During incident investigation, if the operator considers a mitigation action (rollback, drain, failover), pre-flight can assess it. When the operator answers "yes" to the active-incident question (L2 Q1), this follow-up applies. Standalone, it rides with Q1 in the Step 3 prompt, so a "yes" needs no second round; Inline mode: it is asked in the inline L2 batch, except when Q1 = yes comes only from `Q1(alarms)` (Layer 2, Inline mode).
+During incident investigation, if the operator considers a mitigation action (rollback, drain, failover), pre-flight can assess it. When the operator answers "yes" to the active-incident question (L2 Q1), this follow-up applies. Standalone, it rides with Q1 in the Step 3 prompt, so a "yes" needs no second round; inline, Layer 2's Inline mode rule says when it is asked.
 
 > "Is this change a mitigation for the active incident? If yes, give the incident reference, one line on how this action mitigates it, and the evidence: the failing signal (`live:`), that the change touches the failing component (`plan:`), and what the action does (`docs:`). If your freeze rules need an approver, name who approved."
 
