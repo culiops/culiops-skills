@@ -131,7 +131,7 @@ If yes, consult `examples/aws.md` and/or `examples/kubernetes.md` for:
 | Change velocity | Recent deployments in the last 24h; last successful apply. Exclude this change's earlier phases or environments, cited as in L1 |
 | Cost impact | Current spend rate on resources being changed |
 
-If any query fails (no credentials, permission denied, timeout), the skill records "L3 unavailable for [category] — scoring based on L1+L2 only" and proceeds. No hard failure.
+If any query fails (no credentials, permission denied, timeout), the skill records "L3 unavailable for [category] — scoring based on L1+L2 only" and proceeds.
 
 Inline mode: don't ask the opt-in question above. Cite each of the caller's `Live results:` as `live: <cmd> (caller, <time>)`. A caller read that ran covers the signals it asked for, even when some returned no data or the read failed: score those signals from it (no data → ⚪, with the finding naming the read), and do not propose them again. Propose only the reads they don't cover, as one batch with one approval; that batch is an extra stop. Nothing missing → no L3 stop. If the batch is declined, the categories it would have filled stay ⚪.
 
@@ -301,8 +301,8 @@ If the read fails (no access, token not approved, repo too large for the API), o
 ### Step 4 — L3 live signals (optional)
 
 1. Build the list of read-only queries from the assessor's `## L3 — Live Query Hooks` section and `examples/aws.md` / `examples/kubernetes.md`. Leave out anything the caller's evidence table already answers.
-2. Put the **target check** first (`aws sts get-caller-identity`; a regional read's `--region` is the plan's, per `examples/aws.md`; `kubectl config current-context`). Show the full numbered list and ask for one approval (Constraint 2); standalone, that is the Step 3 prompt, and this step runs what it approved. A read found needed later (e.g. the app scan finds a second queue) gets its own approval, or its category stays ⚪ with that reason.
-3. Run the target check. If the identity doesn't match the target recorded in Step 1, stop L3 and tell the operator.
+2. Only when `agentbox-env` is on PATH, read [Culibox](../../shared/culibox.md) first; otherwise never mention it. Put the **target check** first (`aws sts get-caller-identity`; a regional read's `--region` is the plan's, per `examples/aws.md`; `kubectl config current-context`). Show the full numbered list for one approval (Constraint 2); standalone, that is the Step 3 prompt, and this step runs it. A read found needed later (e.g. a second queue) gets its own approval, or its category stays ⚪ with that reason.
+3. Run the target check; a mismatch is the Red Flags stop.
 4. Run the rest. Fetch only the fields needed; summarize results without secret values.
 5. Record results as `live:<query #>` and use them to fill in category 10 (resource health) and refine categories 2, 3, 5, 7, 8, 11 (e.g. IAM last-accessed or send metrics as live evidence that a removed contract is or isn't used). Code ↔ live disagreements become drift rows.
 

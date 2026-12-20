@@ -52,10 +52,17 @@ FIELD_CONTRACTS = [
     ("external.md#tickets-and-wiki", "sre-investigate/SKILL.md", ["iac-change-execution/SKILL.md"]),
     ("## Tickets and wiki", "sre-investigate/playbooks/external.md", []),
     ("../access/culibox.md", "sre-investigate/playbooks/external.md", []),
-    ("## Mode", "sre-investigate/access/culibox.md", []),
+    ("## Mode", "../shared/culibox.md", []),
     ("## Bindings", "sre-investigate/access/culibox.md", []),
-    ("${AGENTBOX_BROKER:+x}", "sre-investigate/access/culibox.md", ["sre-investigate/access/standalone.md"]),
+    ("${AGENTBOX_BROKER:+x}", "../shared/culibox.md", ["sre-investigate/access/standalone.md"]),
+    ("## Refusals", "../shared/culibox.md", ["sre-investigate/access/culibox.md"]),
     ("tickets: agentbox-env <entry>", "sre-investigate/access/culibox.md", ["sre-investigate/environment.template.md"]),
+]
+
+# Skills that make cloud, cluster or token calls read the shared Culibox file (#38)
+CULIBOX_WIRED = [
+    "cloud-cost-investigate", "cost-optimize-plan", "iac-change-execution", "iac-review", "pre-flight",
+    "runtime-trace", "security-investigate", "service-discovery", "service-takeover", "sre-investigate",
 ]
 
 # (token, why it must not appear anywhere under skills/)
@@ -97,3 +104,10 @@ def test_forbidden_token(token, why):
 @pytest.mark.parametrize("sender,receiver", HANDOFFS, ids=[f"{s}->{r}" for s, r in HANDOFFS])
 def test_handoff_is_named_by_receiver(sender, receiver):
     assert sender in skill_text(receiver), f"{receiver} never names {sender}, which hands work to it"
+
+
+@pytest.mark.parametrize("skill", CULIBOX_WIRED)
+def test_culibox_pointer(skill):
+    assert (SKILLS.parent / "shared" / "culibox.md").is_file(), "shared/culibox.md is missing"
+    assert "../../shared/culibox.md" in (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8"), (
+        f"{skill}/SKILL.md does not link ../../shared/culibox.md")

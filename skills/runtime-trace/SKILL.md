@@ -247,7 +247,7 @@ Skill prompts for, and the operator supplies:
 
 **Hard stop** if no scoping primitive is supplied. The skill refuses to run "find me everything in the account" mode — it has no way to attribute cost or events to a specific service.
 
-**Gate 1 and GATE 1a are one stop.** The Gate 1 message echoes the fields the operator gave and the output root, asks for any field still missing, and shows the GATE 1a probe batch built from the account, Region and scoping primitive. The operator's one answer supplies the missing fields and approves the batch; no probe runs before it. If the account, Region or primitive is missing, the skill asks for it first and shows the batch once it is known. If the answer changes any of the three, the skill shows the rebuilt batch and waits again.
+**Gate 1 and GATE 1a are one stop.** Only when `agentbox-env` is on PATH, read [Culibox](../../shared/culibox.md) first; otherwise never mention it. The Gate 1 message echoes the operator's fields and the output root, asks for any field still missing, and shows the GATE 1a probe batch built from the account, Region and scoping primitive. The operator's one answer supplies the missing fields and approves the batch; no probe runs before it. If the account, Region or primitive is missing, the skill asks for it and shows the batch once known. If the answer changes any of the three, it shows the rebuilt batch and waits again.
 
 ### Step 1a — Scoping probe (Gate 1a)
 
