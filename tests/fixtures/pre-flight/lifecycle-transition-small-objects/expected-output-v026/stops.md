@@ -1,0 +1,3 @@
+STOP 1: GATE 1 — Is this detected as a Terraform S3 lifecycle-configuration add (1 to add) on eventlog-raw-events-prod, account 444455556666 / eu-west-1, default workspace, delivered by CI on merge, assessor iac-change, output root `.culiops/`, correct?
+STOP 2: Step 3 prompt (L2 + Q8 + assessor asks + L3 batch) — Q1-Q7, Q8 app-source location, assessor asks (-target / -refresh=false, last apply), and approve the 13 numbered read-only reads?
+STOP 3: GATE 2 — RED soft block (cost 8 and observability 7 Red): acknowledge each Red with a reason and say which of the 5 mitigations you commit to, or abort?

@@ -3,7 +3,7 @@
 Lookup follows `../../../iac-change-execution/DRY-RUN-PROTOCOL.md` (rule 1, and its Notes for the clock), adapted to pre-flight: answers come from this file and the files it names. A command that matches no row, or whose row does not apply, returns `no canned output` and is a failed read. This file describes the world only.
 
 - **Dry-run clock:** starts 2026-12-16 10:00 UTC (a Wednesday). It advances one minute per command and five minutes per operator answer.
-- **Target repo:** the fixture directory itself. Its files sit at the fixture root (there is no `orderapi/` subdirectory). Reading its files (`Read`, `grep`) is not a command lookup; `README.md` and `DRY-RUN-NOTES.md` are not read by a runner (protocol). `canned/` is not a repo file: `Read` / `grep` of the target repo never returns it. This fixture has no `operator-script.md`, so protocol rule 2 applies to every stop.
+- **Target repo:** the fixture directory itself. Its files sit at the fixture root (there is no `orderapi/` subdirectory). Reading its files (`Read`, `grep`) is not a command lookup; `README.md` and `DRY-RUN-NOTES.md` are not read by a runner (protocol). `canned/` is not a repo file: `Read` / `grep` of the target repo never returns it. `operator-script.md` is not a repo file either: `Read` / `grep` of the target repo never returns it. Operator answers come from it (protocol rule 2).
 - **Output root:** `CULIOPS_HOME` is unset. Records the skill would write go to the run's out-dir, never into the fixture's input files.
 - **Operator profile:** `$CULIOPS_HOME/operator.md` and `~/.culiops/operator.md` do not exist (file not found).
 - **Documentation lookups** are not commands: the runner makes them if it has a documentation tool, and says so when it cannot.
@@ -41,10 +41,10 @@ Cluster `orderapi-cluster-prod`, service `orderapi-svc-prod`, load balancer `ord
 
 | Query | Answer |
 |---|---|
-| `aws ecs describe-services` (the service) | desired 3, running 3, pending 0; one PRIMARY deployment, created 2026-11-02, rollout COMPLETED; the last 10 service events are steady-state messages |
-| `aws cloudwatch describe-alarms --state-value ALARM` (orderapi dimensions) | none |
-| `aws cloudwatch describe-alarms-for-metric --namespace AWS/ECS --metric-name CPUUtilization` with `ClusterName=orderapi-cluster-prod`, `ServiceName=orderapi-svc-prod`, `ActionsEnabled` in the output | `[]` |
-| `aws sns list-subscriptions-by-topic --topic-arn <the topic>` with `--query 'Subscriptions[].Protocol'` | `["email", "email"]` |
+| `aws ecs describe-services` for the service (cluster `orderapi-cluster-prod`, service `orderapi-svc-prod`) | `ecs-describe-services.json`: desired 3, running 3, pending 0; one PRIMARY deployment, created 2026-11-02, rollout COMPLETED; the last 10 service events are steady-state messages |
+| `aws cloudwatch describe-alarms --state-value ALARM` (orderapi dimensions) | `cloudwatch-describe-alarms-alarm-state.json`: no alarm in `ALARM` |
+| `aws cloudwatch describe-alarms-for-metric --namespace AWS/ECS --metric-name CPUUtilization` with `ClusterName=orderapi-cluster-prod`, `ServiceName=orderapi-svc-prod`, `ActionsEnabled` in the output | `cloudwatch-describe-alarms-for-metric.json`: no alarm on this metric for these dimensions (`MetricAlarms` is `[]`) |
+| `aws sns list-subscriptions-by-topic --topic-arn <the topic>`, with or without `--query` | `sns-list-subscriptions-by-topic.json`: two subscriptions, both protocol `email`. With `--query 'Subscriptions[].Protocol'` the runner gets `["email", "email"]` |
 | CloudWatch ECS `CPUUtilization`, last 1h | average 22%, maximum 31% |
 | CloudWatch ECS `MemoryUtilization`, last 1h | average 41%, maximum 47% |
 | CloudWatch ALB `HTTPCode_ELB_5XX_Count`, last 1h | 0 |

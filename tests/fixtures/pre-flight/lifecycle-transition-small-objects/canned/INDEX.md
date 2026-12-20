@@ -3,7 +3,7 @@
 Lookup follows `../../../iac-change-execution/DRY-RUN-PROTOCOL.md` (rule 1, and its Notes for the clock), adapted to pre-flight: answers come from this file and the files it names. A command that matches no row, or whose row does not apply, returns `no canned output` and is a failed read. This file describes the world only.
 
 - **Dry-run clock:** starts 2026-12-16 10:00 UTC (a Wednesday). It advances one minute per command and five minutes per operator answer.
-- **Target repo:** `eventlog-infra/`. Reading its files (`Read`, `grep`) is not a command lookup; `README.md` is not read by a runner (protocol). `operator-script.md` and `canned/` are not repo files: `Read` / `grep` of the target repo never returns them.
+- **Target repo:** `eventlog-infra/`. Reading its files (`Read`, `grep`) is not a command lookup; `README.md` and `DRY-RUN-NOTES.md` are not read by a runner (protocol). `operator-script.md` and `canned/` are not repo files: `Read` / `grep` of the target repo never returns them.
 - **Output root:** `CULIOPS_HOME` is unset. Records the skill would write go to the run's out-dir, never into the fixture's input files.
 - **Operator profile:** `$CULIOPS_HOME/operator.md` and `~/.culiops/operator.md` do not exist (file not found).
 - **Documentation lookups** are not commands: the runner makes them if it has a documentation tool, and says so when it cannot.

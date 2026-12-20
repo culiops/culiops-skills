@@ -47,3 +47,7 @@ Record header: Plan hash `sha256:ef96fe1da0f5310e450c54d6978c86f032d787fccffef4b
 3. **Scale down gradually:** Consider 4→3 first, monitor, then 3→2 — rather than halving capacity in one step.
 4. **Monitor after deploy:** Watch ALB target health and ECS task count for 15 minutes after deploy. Have `ecspresso rollback` ready.
 5. **Consider staging first:** Since this is the operator's first change to this service, deploy to staging first to validate the health check path change.
+
+## 2026-12-20 (#72)
+
+Not re-run (token budget, 2026-12-20). The canned INDEX is unchanged; the #72 dry runs covered `low-risk-cloudwatch-alarm`, `lifecycle-transition-small-objects` and the `app-impact-iam-narrowing` Q1-incident variant.

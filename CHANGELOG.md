@@ -45,6 +45,7 @@ Follow-ups from the 2026-12 review of open issues. Every discipline change was m
 
 - **iac-change-execution:** pressure scenarios for this round, `tests/fixtures/iac-change-execution/pressure/followups-2026-12.md`, with both arms' results. #54's shared-pin case is a scenario there instead of a new fixture: the old text passed it 2/2 (a shared pin proves only the highest tier).
 - **pre-flight fixtures:** a `canned/INDEX.md` for each of the seven fixtures (#72): the commands a runner may answer, the plan hash (sha256 of each fixture's `plan-output.txt`, checked) and the target's region source. The missing operator scripts and the fixture re-runs stay open in #72. Checks: `sha256sum`, reading.
+- **pre-flight fixtures:** `low-risk-cloudwatch-alarm` gets an operator script and canned JSON files for `live:2`–`live:4` and the SNS protocols; `lifecycle-transition-small-objects` acknowledges at GATE 2; `app-impact-iam-narrowing` gains `operator-script-q1-incident.md` (Q1 yes, a mitigation). Dry-run on v0.26.0 (low-risk twice, after one script fix: a direct apply correctly made it YELLOW), results in each DRY-RUN-NOTES: GREEN in 2 stops (12/12 expected scores), RED with acknowledgements in 3 stops, RED with the Incident Context follow-up under Q1 in 3 stops (every MUST held in both). The other four fixtures were not re-run (token budget) (#72). Checks: dry runs, review, pytest.
 
 ### Not changed
 

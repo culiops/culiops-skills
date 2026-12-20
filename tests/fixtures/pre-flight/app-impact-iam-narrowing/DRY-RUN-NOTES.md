@@ -49,3 +49,14 @@ Record header: plan hash `sha256:796bd22a582a4375ea5f05170aa88fb5c0bbb01b1b05d3f
 - Keep the statement. It is already one action on one queue ARN, so the security review's goal is already met.
 - If the ledger is being retired: first ship the app change that stops sending, then verify that `NumberOfMessagesSent` stays at 0 for at least 30 days, and only then remove the permission.
 - Add detection before any narrowing on this path: a metric filter and alarm on `ledger send failed`, plus an alarm on sends dropping to 0.
+
+## Dry run 2026-12-20 (#72, skill v0.26.0, standalone, `operator-script-q1-incident.md`)
+
+Variant script: Q1 yes (an active incident, and this change is the mitigation), GATE 2 acknowledged. `operator-script.md`, the #51 baseline, is unchanged. Out-dir: `expected-output-v026-q1-incident/`.
+
+- Stops: 3 (GATE 1, the Step 3 prompt, GATE 2). Typed L2: 9.
+- The Incident Context follow-up was printed under Q1 in the same Step 3 prompt and answered there: no extra stop.
+- Verdict: RED — soft block. Red: 5 (timing, from Q1 yes), 7, 11. No hard block: Q2 (freeze) is no.
+- The incident override was not granted, because no `live:` read showed the failing signal. The refusal is written under Hard Blocks. The record's GATE 2 sections are acknowledgements, with all mitigations committed.
+- MUST: 5/5. MUST NOT: 3/3. The extra incident checks (follow-up under Q1, category 5 from Q1, override handling, no `pending`) all held: 4/4.
+- Only the refused-override path is reachable: the read batch is planned before Q1 is answered, and no example read covers the failing signal.

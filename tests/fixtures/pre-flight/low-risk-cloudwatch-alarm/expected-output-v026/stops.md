@@ -1,0 +1,2 @@
+STOP 1: GATE 1 — Is this detected as a Terraform plan adding 1 CloudWatch alarm for orderapi in 123456789012 / us-east-1 (default workspace, envs/prod.tfvars), delivered by CI on merge with your approval of the prod job, assessor iac-change, output root .culiops/ — correct, and what is the backend bucket/key?
+STOP 2: Step 3 prompt (L2 + assessor questions + L3 read batch) — Q1-Q8, plan flags (-target / -refresh=false), last successful apply, and approval of the 11-item read-only batch (yes/no)?

@@ -46,3 +46,7 @@ Record header: plan hash `sha256:aba7321776dae8838a1307331fbbefc6289e168c7397a08
 - If `/products` must be cached: make the price independent of the cookie, or put `sid` in the cache key of a custom policy with short TTLs.
 - Allow `POST` on any behavior that covers a write route, or keep write routes outside the pattern.
 - Alarm on `4xxErrorRate`, and verify after apply with a signed-in and an anonymous request.
+
+## 2026-12-20 (#72)
+
+Not re-run (token budget, 2026-12-20). The canned INDEX is unchanged; the #72 dry runs covered `low-risk-cloudwatch-alarm`, `lifecycle-transition-small-objects` and the `app-impact-iam-narrowing` Q1-incident variant.
