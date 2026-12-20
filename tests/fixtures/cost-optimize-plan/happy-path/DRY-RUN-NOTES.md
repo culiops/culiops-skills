@@ -14,7 +14,7 @@
 3. **Step 3 (Execute)** — `0a` first: `sts get-caller-identity` account = `Scope`. Then `0b` for each item (owners: terraform, terraform, unmanaged — none routes to ❔). All 17 follow-up queries succeed. Empty results (`lookup-events` for the volume, `describe-alarms`, `rbin` rules) are interpreted under the Metrics rule / Constraint 12 only where applicable: `lookup-events` is a management-event source and the describe call succeeded, so empty = no attach/detach.
 
 4. **Step 4 (Triage)** — scoring, rules applied in order, first match wins:
-   - **#1:** Rev 🟢 (`code:ec2.tf:17`), Blast 🟡 (TG, no catalog), Evidence 🟢 (all required rows incl. memory: 34.5% → 69.0% < 75%), Dep 🟡 (`code:alb.tf:64`). Realizable ✓. Rule 1 no; rule 2 no (not a delete); rule 3 no; rule 4 yes → **🟡**.
+   - **#1:** Rev 🟢 (`code:ec2.tf:17`), Blast 🟢 (TG with 2 healthy targets, live:5), Evidence 🟢 (all required rows incl. memory: 34.5% → 69.0% < 75%), Dep 🟡 (`code:alb.tf:64`). Realizable ✓. Rule 1 no; rule 2 no (not a delete); rule 3 no; rule 4 yes → **🟡**.
    - **#2:** Rev 🟢 (Transition to Standard-IA, an instantly readable class; terraform with `code:s3.tf:42`), Blast 🟢, Evidence 🟢 (required rows: cost direction net +$97/mo, size within 20%; the optional access-pattern row was run and passes: 0 GETs on aged objects over 115d), Dep 🟢. Rules 1-4 do not fire (not idle-ambiguous, not a delete) → rule 5 → **🟢 Fast win**.
    - **#3:** Rev 🔴 (snapshot not provably valid), Blast 🟢, Evidence 🟢, Dep 🟢. Rule 3 first clause (Reversibility 🔴) → **🔴**. (Evidence is 🟢, so the "delete AND Evidence not 🟢" clause is not the trigger.)
    - Ordering hint: fresh final snapshot before #3.

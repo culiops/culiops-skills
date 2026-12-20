@@ -26,7 +26,7 @@ All queries executed 2026-05-28 10:18-10:21 UTC. Evidence is summarized: access-
 | # | Item | API | IAM | Status | Evidence captured (summary) |
 |---|------|-----|-----|--------|-----------------------------|
 | 0a | all | sts:GetCallerIdentity | sts:GetCallerIdentity | ok | account 123456789012 = `Scope`; region ap-southeast-1 (2026-05-28T10:18Z) |
-| 0b | Delete bucket-logs-active | s3:GetBucketTagging + IaC grep | s3:GetBucketTagging | ok | no CloudFormation / controller tag; `aws_s3_bucket` at `s3.tf:88` → owner **terraform**; one other IaC reference (`lambda.tf:140`, the export role's read policy) |
+| 0b-1 | Delete bucket-logs-active | s3:GetBucketTagging + IaC grep | s3:GetBucketTagging | ok | no CloudFormation / controller tag; `aws_s3_bucket` at `s3.tf:88` → owner **terraform**; one other IaC reference (`lambda.tf:140`, the export role's read policy) |
 | 1 | Delete bucket-logs-active | s3:GetBucketLocation | s3:GetBucketLocation | ok | `ap-southeast-1`: bucket exists in this account/region (Metrics rule precondition) |
 | 2 | Delete bucket-logs-active | s3:GetBucketVersioning + s3:GetBucketLifecycleConfiguration | s3:GetBucketVersioning, s3:GetLifecycleConfiguration | ok | versioning `Suspended`; no lifecycle rule |
 | 3 | Delete bucket-logs-active | s3:ListBucketMetricsConfigurations (source 3a) | s3:GetMetricsConfiguration | ok | none configured: CloudWatch request metrics unavailable, fall through to 3b |

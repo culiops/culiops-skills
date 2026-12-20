@@ -73,9 +73,9 @@ No items in this tier.
 
 ## 🔵 Requires owner confirmation
 
-| # | Action | Resource | Owner | Savings | Reversibility | Blast | Evidence | Dependency | Source | Dev-note |
-|---|--------|----------|-------|---------|---------------|-------|----------|------------|--------|----------|
-| 2 | Delete Kinesis stream orders-ingest | arn:aws:kinesis:ap-southeast-1:123456789012:stream/orders-ingest | terraform `code:kinesis.tf:3` | $180/mo | 🔴 re-create yields a new ARN | 🟡 live:15,16 (2 EFO consumers + 1 Lambda mapping) | 🟢 live:13,14 (0 records in/out, 0 throttles, 90d hourly) | 🟡 code:kinesis.tf:19, code:lambda.tf:55 | line-item-computation (high) | `.culiops/cost-optimize-plan/dev-notes/orders-ingest.md` |
+| # | Action | Resource | Owner | Savings | Realizable | Reversibility | Blast | Evidence | Dependency | Source | Dev-note |
+|---|--------|----------|-------|---------|------------|---------------|-------|----------|------------|--------|----------|
+| 2 | Delete Kinesis stream orders-ingest | arn:aws:kinesis:ap-southeast-1:123456789012:stream/orders-ingest | terraform `code:kinesis.tf:3` | $180/mo | ✓ | 🔴 re-create yields a new ARN | 🟡 live:15,16 (2 EFO consumers + 1 Lambda mapping) | 🟢 live:13,14 (0 records in/out, 0 throttles, 90d hourly) | 🟡 code:kinesis.tf:19, code:lambda.tf:55 | line-item-computation (high) | `.culiops/cost-optimize-plan/dev-notes/orders-ingest.md` |
 
 > **🔵 tier rationale:** Evidence is 🟢 (genuinely idle over the 90d delete window: Principle 3, hourly, no burst), but `orders-ingest` is **idle-ambiguous** — 2 registered EFO consumers and 1 enabled Lambda mapping are live wiring. Metrics cannot distinguish *decommissioned* from *paused / seasonal*; only the owner can. Tier rule 2 fires before rule 3, so Reversibility 🔴 does not reroute the item. Reversible fallback in the dev-note: reduce retention 168h → 24h, and deregister the idle EFO consumers.
 
