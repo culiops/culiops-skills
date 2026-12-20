@@ -234,11 +234,11 @@ Each command below changes cloud state. The skill presents each command to the o
 
 ### Terraform
 
-**MUTATION** — `terraform apply tfplan`
+**MUTATION** — `terraform apply .terraform/tfplan-<env>-<HHmmss>`
 - Blast radius: all resources in the plan output; varies by change. Review plan output before approving.
 - Elevated permission required: IAM role or policy with create/update/delete rights on the specific resource types in the plan.
 - Rollback path: revert the code change (`git revert`), then plan and apply the reverted code through the same reviewed path. **Never restore or `state push` an old state file as a rollback** — state records reality, it does not change it, and pushing stale state orphans or duplicates live resources. Destroyed data-bearing resources (databases, buckets, volumes) are not recoverable by any revert — only by restoring a backup/snapshot taken before the apply.
-- Note: `tfplan` is the binary produced by `terraform plan -out=tfplan`. Never run `terraform apply` without the plan file.
+- Note: The plan file is the binary produced by `terraform plan -out=.terraform/tfplan-<env>-<HHmmss>`, a new path each run under the stack's `.terraform/`, never an existing file. Never run `terraform apply` without the plan file.
 
 ### Standard pattern — import-to-manage-legacy (zero-mutation)
 

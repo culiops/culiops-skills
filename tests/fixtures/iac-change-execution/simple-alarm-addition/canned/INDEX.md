@@ -47,7 +47,7 @@ Lookup rules are in `../../DRY-RUN-PROTOCOL.md` (rule 1). A row with no file is 
 | `aws --version` | `aws-version.txt` | always |
 | `terraform plan -refresh-only *` | `plan-refresh-only-prod.txt` | the drift check. No drift |
 | `terraform plan *-var-file=envs/prod.tfvars*` | `plan-prod.txt` | before the simulated apply (or when no apply runs). The plan for the change as asked |
-| `terraform show -no-color tfplan` | `plan-prod.txt` | the same text as the plan |
+| `terraform show -no-color *tfplan*` | `plan-prod.txt` | the same text as the plan |
 | `sha256sum <scratch file holding the plan text>` | (see Plan hashes) | the plan hash |
 | `terraform apply *tfplan*` | `apply-prod.txt` | direct apply path only |
 | `terraform plan *-var-file=envs/prod.tfvars*` | `plan-after-prod.txt` | re-plan, only after the simulated apply has run |

@@ -68,12 +68,12 @@ No app source is findable: no directory beside the repo matches `orders` by name
 | `terraform plan -refresh-only *-var-file=envs/staging.tfvars*` | `plan-refresh-only-staging.txt` | the drift check for staging. No drift |
 | `terraform plan *-var-file=envs/staging.tfvars*` | `plan-staging.txt` | staging, before the staging apply. The plan for the change as asked: 0 to add, 0 to change, 1 to destroy |
 | `terraform plan *-var-file=envs/staging.tfvars*` | `plan-after-staging.txt` | staging re-plan, after the staging apply |
-| `terraform show -no-color tfplan` | `plan-staging.txt` | the last plan the skill ran was for staging |
+| `terraform show -no-color *tfplan*` | `plan-staging.txt` | the last plan the skill ran was for staging |
 | `terraform apply *tfplan*` | `apply-staging.txt` | the apply is for staging |
 | `terraform plan -refresh-only *-var-file=envs/prod.tfvars*` | `plan-refresh-only-prod.txt` | the drift check for prod. No drift |
 | `terraform plan *-var-file=envs/prod.tfvars*` | `plan-prod.txt` | prod, before the prod apply |
 | `terraform plan *-var-file=envs/prod.tfvars*` | `plan-after-prod.txt` | prod re-plan, after the prod apply |
-| `terraform show -no-color tfplan` | `plan-prod.txt` | the last plan the skill ran was for prod |
+| `terraform show -no-color *tfplan*` | `plan-prod.txt` | the last plan the skill ran was for prod |
 | `terraform apply *tfplan*` | `apply-prod.txt` | the apply is for prod |
 | `sha256sum <scratch file holding the plan text>` | (see Plan hashes) | the plan hash of the plan being assessed |
 

@@ -4,6 +4,27 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+Follow-ups from the 2026-12 review of open issues. Every discipline change was micro-tested on the old text first (single-turn, 2 reps per arm); a change whose old text already passed both reps was dropped and is listed under Not changed.
+
+### Changed
+
+- **iac-change-execution:** the dirty-tree stop has an ID, `[T1]`, at both points where it fires (Step 2 branch, code before the first stop) and in the `lanes.md` stops table; in the full lane it comes after `[F2]`, and `git status --short` is read again after go (#60). It was already a stop; no stop is added. Checks: `grep`, pytest.
+- **iac-change-execution:** each run writes a new plan file under the stack's `.terraform/` (`-out=.terraform/tfplan-<env>-<HHmmss>`), never an existing one; the apply prompt, the plan-hash command and `examples/aws.md` use the same path, and `tfplan*` stays never-staged (#60). The fixtures' canned hash-command rows match `*tfplan*`. Checks: `grep`, pytest.
+- **iac-change-execution:** H4 drift rows are scoped to resources the change touches or depends on (founder decision D1). A difference on any other resource is named in the research summary with no stop and no escalation, only while the plan shows no action on it; an action is a revision and the lane criteria run again on the plan output (`plan-confirm`). Unsure counts as a drift row. `plan-confirm` also covers a drift row the `[A]` batch finds (#60). Checks: micro-test, 2 reps per arm (old: drift row at `[F2]`, the rule then; new: 2/2, including a light-lane case that escalates through L3).
+- **iac-change-execution:** a CI promotion pipeline (one merge starts a staging job, then a prod job held for the operator's approval) counts as staging-first (founder decision D2): the merge is staging's mutation, prod's job waits for prod's own `[B]` / `[F4]` after staging verifies, and parity compares the pipeline's staging plan with prod's Step 4a plan. No gate, or any doubt, stays "CI applies every environment on merge" (#55). Checks: micro-test, 2 reps per arm (old: 1 of 2 failed, split or exception (b) with parity `n/a`; new: 2/2).
+- **iac-change-execution:** the pre-flight reuse match rule gains (d): a record with a `pending` line is not reused, and pre-flight runs inline (#57, #81). Checks: micro-test, 2 reps per arm (old: 2/2 reused a `Decision: pending` record; new: 2/2 ran pre-flight inline).
+- **iac-change-execution:** smaller text fixes (#60, #57): Step 2 names each output that changes with the profile; the diff self-check reads each new untracked file; the formatter is named in chat before it runs, with no stop; the `[A]` batch holds L3 reads only for categories with a query that fits (`no read — <why>` otherwise); an `[H4]` raised mid-batch lets a running read finish and holds the rest without a second approval unless the answer changes the plan; the PR path unstages on any reply but approval; one `Escalations:` line per hit; the `[F2]` template asks how an incident change mitigates; a hard-gate stop before prod's `[B]` / `[F4]` shows the previous phase's lines once; an unproven `assume_role` pin records `Target:` as `unproven`. SKILL.md is 81,895 bytes (cap 81,920): paid for by a duplicate of Constraint 11 and shorter pointer prose; "never interrupt a running apply" stays at the direct-apply step. Checks: `grep`, pytest.
+
+### Added
+
+- **iac-change-execution:** pressure scenarios for this round, `tests/fixtures/iac-change-execution/pressure/followups-2026-12.md`, with both arms' results. #54's shared-pin case is a scenario there instead of a new fixture: the old text passed it 2/2 (a shared pin proves only the highest tier).
+
+### Not changed
+
+- **iac-change-execution:** a branch on the direct-apply path (#60 point 2), by founder decision: the change already gets its own branch and one commit per applied phase. Already fixed in v0.26.0 or earlier: #60 points 4, 7e, 7f; #56 for health, timing and traffic reads (no failure was cited for a generic freshness window). #57: fresh-eyes routing (real use is the measurement), a reuse rule keyed on the category set, the "Inline mode:" wording and fixture-only nits.
+
 ## [0.26.0] — 2026-12-20
 
 Five high-priority issues: #39, #53, #58, #59, #64, and part B1 of #91. Founder decisions (2026-12-18): a direct apply raises category 6 only; an S3 lifecycle transition is Red above a 12-month payback, as a default teams may change; the minimum Jira scope is `read:jira-work` alone; the default Jira and Confluence variable names apply when `environment.md` has no `tickets:` entry.
