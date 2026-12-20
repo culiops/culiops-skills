@@ -144,9 +144,9 @@ Read-only calls (~$0.00; within free tiers). This block shows what is **configur
 | payments-charge | API Gateway, `AWS:SourceArn` = `arn:aws:execute-api:us-east-1:123456789012:a1b2c3d4e5/*/POST/charge` | Lambda resource policy (`lambda:GetPolicy`) | `wr-001` |
 | payments-refund | SQS queue `payments-retry-queue` (Enabled, batch size 10) | Event source mapping (`lambda:ListEventSourceMappings`) | `wr-005` |
 | payments-retry-queue | role `payments-charge-exec` may `sqs:SendMessage` | Queue policy (`sqs:GetQueueAttributes` Policy) | `wr-007` |
-| payments-cleanup | none found | `GetPolicy` -> ResourceNotFoundException (no resource policy); no event source mappings | `wr-003`, `wr-006` |
+| payments-cleanup | none found | `GetPolicy` -> ResourceNotFoundException (no resource policy returned, or the function no longer exists); no event source mappings | `wr-003`, `wr-006` |
 
-Also read: `payments-refund` has no resource policy (`wr-002`); `payments-charge` and `payments-cleanup` have no event source mappings (`wr-004`, `wr-006`); `payments-retry-queue` has no `RedriveAllowPolicy` (`wr-007`) and `sqs:ListDeadLetterSourceQueues` returned an empty list (`wr-008`), so no queue redrives into it: it is not a dead-letter queue (same-account sources only).
+Also read: `payments-refund`: no resource policy returned, or the function no longer exists (`wr-002`); `payments-charge` and `payments-cleanup` have no event source mappings (`wr-004`, `wr-006`); `payments-retry-queue` has no `RedriveAllowPolicy` (`wr-007`) and `sqs:ListDeadLetterSourceQueues` returned an empty list (`wr-008`), so no queue redrives into it: it is not a dead-letter queue (same-account sources only).
 
 *Permitted, not observed; "none found" is not "no callers".*
 
@@ -199,6 +199,7 @@ Checks that make a cross-Region claim valid:
 - CloudTrail LookupEvents covers management events only, last 90 days, per Region (`docs:` https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html). A multi-Region trail `mgmt-trail` exists (S3 archive), so older history is available there but was not queried. Data-event activity (S3 reads, Lambda invokes, SQS sends) is not visible.
 - Wiring shows configured access paths, not observed callers. Identity-based grants and EventBridge / Scheduler rules are not enumerated, so "no configured caller found" for `payments-cleanup` is not evidence that nothing invokes it. Same-account SQS callers can be allowed by their own IAM policy (`docs:` https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/troubleshooting-access-denied.html); same-account Lambda `InvokeFunction` through an identity policy is `UNVERIFIED`.
 - The resource set is tag-resolved: untagged or unindexed resources of the service are not in it.
+- `lambda:GetPolicy` returned `ResourceNotFoundException` for `payments-refund` and `payments-cleanup` (`wr-002`, `wr-003`): the API says only that the resource does not exist, so "no resource policy" and "the function no longer exists" are not told apart (a Resource Explorer index can lag a deletion).
 - Dead-letter status of `payments-retry-queue` covers same-account source queues only; a source queue in another account is `UNVERIFIED`.
 - Spend is tag-attributed only. Untagged or shared cost (NAT Gateway, data transfer, any untagged log ingest) is not attributable and is excluded. Credits, tax, refunds and upfront/recurring fees are excluded by record type.
 - CloudWatch baselines come from standard metrics. Custom application metrics (if any) not captured. A 14-day window cannot show monthly or quarterly jobs.

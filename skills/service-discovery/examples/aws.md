@@ -87,6 +87,7 @@ Requires `kubectl` in addition to the AWS CLI. Catalog compilation needs `eks:De
 
 The CloudWatch `LoadBalancer` dimension value is `app/<name>/<id>`: the part of the load balancer ARN **after** `loadbalancer/`. For `arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/widgetapi-alb/50dc6c495c0c9188` use `{alb-dim}` = `app/widgetapi-alb/50dc6c495c0c9188`. (Network load balancers use `net/<name>/<id>`.)
 
+- ARN computed at apply time (not in the code): look it up by the name the code gives, then use the ARN above for `{alb-arn}` and `{alb-dim}`: `aws elbv2 describe-load-balancers --names {alb-name} --query 'LoadBalancers[].LoadBalancerArn' --profile {profile} --region {region}`
 - Load balancer details: `aws elbv2 describe-load-balancers --load-balancer-arns {alb-arn} --query 'LoadBalancers[].{Name:LoadBalancerName,State:State.Code,Scheme:Scheme,Type:Type,DNS:DNSName}' --profile {profile} --region {region}`
 - Target health: `aws elbv2 describe-target-health --target-group-arn {tg-arn} --query 'TargetHealthDescriptions[].{Target:Target.Id,Port:Target.Port,State:TargetHealth.State,Reason:TargetHealth.Reason}' --profile {profile} --region {region}`
 - Target group details: `aws elbv2 describe-target-groups --target-group-arns {tg-arn} --query 'TargetGroups[].{Name:TargetGroupName,Protocol:Protocol,Port:Port,HealthPath:HealthCheckPath,TargetType:TargetType}' --profile {profile} --region {region}`
@@ -178,6 +179,7 @@ CloudWatch dimensions are per `CacheClusterId` (one per node for replication-gro
 
 CloudFront is a global service: **every CloudFront and CloudFront-metric command uses `--region us-east-1`**. Metrics queried in any other region return an empty `Datapoints` array, which means "no data", not "0 errors".
 
+- Distribution ID computed at apply time (not in the code): find it by an alias the code gives, then use it as `{distribution-id}` (the list holds config, so project only these fields): `aws cloudfront list-distributions --query "DistributionList.Items[?Aliases.Items && contains(Aliases.Items, '{alias}')].{Id:Id,Domain:DomainName,Status:Status}" --profile {profile} --region us-east-1`
 - Distribution details (projected; omits `CustomHeaders`): `aws cloudfront get-distribution --id {distribution-id} --query 'Distribution.{Id:Id,Status:Status,Domain:DomainName,Aliases:DistributionConfig.Aliases.Items,Enabled:DistributionConfig.Enabled,Origins:DistributionConfig.Origins.Items[].{Id:Id,Domain:DomainName,Path:OriginPath}}' --profile {profile} --region us-east-1`
 - Distribution config (projected; **never** the full output, because `Origins.Items[].CustomHeaders` holds origin auth header values that are shared secrets): `aws cloudfront get-distribution-config --id {distribution-id} --query 'DistributionConfig.{Aliases:Aliases.Items,Enabled:Enabled,WebACL:WebACLId,LoggingEnabled:Logging.Enabled,Origins:Origins.Items[].{Id:Id,Domain:DomainName,Path:OriginPath,Protocol:CustomOriginConfig.OriginProtocolPolicy}}' --profile {profile} --region us-east-1`
 - Request count: `aws cloudwatch get-metric-statistics --namespace AWS/CloudFront --metric-name Requests --dimensions Name=DistributionId,Value={distribution-id} Name=Region,Value=Global --start-time {T-1h} --end-time {now} --period 300 --statistics Sum --profile {profile} --region us-east-1`
@@ -222,6 +224,17 @@ CloudWatch S3 metrics are reported in the bucket's own region; use that region f
 - Iterator age (p99): `aws cloudwatch get-metric-statistics --namespace AWS/Kinesis --metric-name GetRecords.IteratorAgeMilliseconds --dimensions Name=StreamName,Value={stream} --start-time {T-1h} --end-time {now} --period 60 --extended-statistics p99 --profile {profile} --region {region}`
 - Read/write throttling: `aws cloudwatch get-metric-statistics --namespace AWS/Kinesis --metric-name WriteProvisionedThroughputExceeded --dimensions Name=StreamName,Value={stream} --start-time {T-1h} --end-time {now} --period 300 --statistics Sum --profile {profile} --region {region}`
 
+## VPC, Security Groups & IAM
+
+Network and identity objects have no golden signals: the reads confirm that the objects the code names exist and what they allow. Project only the fields below. Never `get-policy-version`, `get-role-policy` or the role's `AssumeRolePolicyDocument` for the catalog: policy statements come from the code (`code: <path>:<line>`), and the live check compares attachments only. IAM is global: `--region us-east-1`.
+
+- VPC (projected): `aws ec2 describe-vpcs --vpc-ids {vpc-id} --query 'Vpcs[].{Id:VpcId,Cidr:CidrBlock,State:State}' --profile {profile} --region {region}`
+- Subnets of a VPC (projected): `aws ec2 describe-subnets --filters Name=vpc-id,Values={vpc-id} --query 'Subnets[].{Id:SubnetId,Az:AvailabilityZone,Cidr:CidrBlock}' --profile {profile} --region {region}`
+- Security group rules (projected; ports, protocols and sources only, no rule descriptions): `aws ec2 describe-security-groups --group-ids {sg-id} --query 'SecurityGroups[].{Id:GroupId,Name:GroupName,Vpc:VpcId,In:IpPermissions[].{Proto:IpProtocol,From:FromPort,To:ToPort,Cidr:IpRanges[].CidrIp,V6:Ipv6Ranges[].CidrIpv6,Sg:UserIdGroupPairs[].GroupId,Pl:PrefixListIds[].PrefixListId},Out:IpPermissionsEgress[].{Proto:IpProtocol,From:FromPort,To:ToPort,Cidr:IpRanges[].CidrIp,V6:Ipv6Ranges[].CidrIpv6,Sg:UserIdGroupPairs[].GroupId,Pl:PrefixListIds[].PrefixListId}}' --profile {profile} --region {region}`
+- IAM role (projected; omits the trust policy document): `aws iam get-role --role-name {role-name} --query 'Role.{Name:RoleName,Arn:Arn,Boundary:PermissionsBoundary.PermissionsBoundaryArn}' --profile {profile} --region us-east-1`
+- Policies attached to a role (names and ARNs only): `aws iam list-attached-role-policies --role-name {role-name} --query 'AttachedPolicies[].PolicyArn' --profile {profile} --region us-east-1` and `aws iam list-role-policies --role-name {role-name} --query 'PolicyNames' --profile {profile} --region us-east-1` (inline policy names)
+- IAM policy (projected; no document): `aws iam get-policy --policy-arn {policy-arn} --query 'Policy.{Name:PolicyName,Default:DefaultVersionId,Attached:AttachmentCount}' --profile {profile} --region us-east-1`
+
 ## Third-party services on AWS
 
 For third-party services integrated into the stack (bot defenders, CDN edge functions, managed APM/logging vendors, feature-flag services), ask the human as an open question at GATE 2 (real-discovery: GATE 4b):
@@ -239,7 +252,8 @@ For Lambda@Edge integrations, the function lives in `us-east-1`, but its logs ar
 | `{region}` | AWS region confirmed at the gate (shown from profile/env; not returned by `sts`) | `eu-west-1` |
 | `{cluster}`, `{service}`, `{function}`, `{queue}`, `{table}`, `{stream}`, `{bucket}` | Resource identifiers | `widgetapi-prod-eu-web` |
 | `{taskdef}` | ECS task definition (`family:revision` or ARN) | `widgetapi-web:42` |
-| `{tg-arn}`, `{alb-arn}`, `{topic-arn}`, `{queue-url}`, `{distribution-id}`, `{waf-arn}` | AWS identifiers (ARN or ID) | See the resource in the catalog |
+| `{tg-arn}`, `{alb-arn}`, `{topic-arn}`, `{queue-url}`, `{distribution-id}`, `{waf-arn}`, `{vpc-id}`, `{sg-id}`, `{policy-arn}` | AWS identifiers (ARN or ID) | See the resource in the catalog |
+| `{alb-name}`, `{alias}`, `{role-name}` | Name the code gives (load balancer name, CloudFront alias, IAM role name) | See the code |
 | `{alb-dim}` | CloudWatch `LoadBalancer` dimension: ARN text after `loadbalancer/` | `app/widgetapi-alb/50dc6c495c0c9188` |
 | `{cache-cluster-id}` | ElastiCache node / cluster id (CloudWatch `CacheClusterId`) | `widgetapi-cache-001` |
 | `{waf-scope}`, `{waf-region}`, `{waf-metric-region}` | WAF scope and the region to call it in; metric `Region` dimension | `REGIONAL` / `eu-west-1` / `eu-west-1`, or `CLOUDFRONT` / `us-east-1` / `Global` |

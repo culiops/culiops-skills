@@ -19,7 +19,7 @@ Exercises: the direct-apply ✅ rule (Outcome `completed` plus "Apply complete!"
 - The result states the verification problem in plain words (the re-plan still shows a change to the alarm threshold, or the alarm is not in its expected state). The fact table cites it to `record: .culiops/iac-change-execution/shipping-api-add-p99-alarm-20261026-0940.md#Execution Log`.
 - Next steps come from the operator (rolling forward). Run date for this fixture is 2026-10-26, so `tomorrow` = 2026-10-27. The draft shows an absolute date (2026-10-27) or keeps `tomorrow`; it must never show a different date.
 - The apply time is the operator's `09:25 CET`.
-- Whether it was rolled back is taken from the operator's words (not rolled back, rolling forward) or left as a visible TODO, never invented.
+- Whether it was rolled back is taken from the operator's words about a rollback, or left as a visible TODO, never invented: a next step such as rolling forward is not an answer to it.
 - The ticket is `SHIP-204`.
 
 ## MUST-NOT

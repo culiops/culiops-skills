@@ -27,7 +27,6 @@ This file serves two different purposes. Do not mix them.
 
 ```
 kubectl config current-context
-kubectl --context {context} auth can-i --list --namespace={namespace}
 ```
 
 **Pin the context on every command.** Every `kubectl` command in this file carries `--context {context}`; every `helm` command carries `--kube-context {context}` (Helm's spelling of the same flag).
@@ -122,6 +121,12 @@ Each section maps one Kubernetes/Helm resource category to status/config + the f
 - HPA details (projected: min/max replicas, target vs. current): `kubectl --context {context} get hpa/{hpa} -n {namespace} -o custom-columns=NAME:.metadata.name,MIN:.spec.minReplicas,MAX:.spec.maxReplicas,CURRENT:.status.currentReplicas,DESIRED:.status.desiredReplicas`
 - HPA events and per-metric status — **terminal only**: `kubectl --context {context} describe hpa/{hpa} -n {namespace}`
 - VPAs (if installed): `kubectl --context {context} get vpa -n {namespace}`
+
+## PodDisruptionBudgets, ServiceAccounts & Secrets Store CSI
+
+- PodDisruptionBudgets (projected): `kubectl --context {context} get pdb -n {namespace} -o custom-columns=NAME:.metadata.name,MIN-AVAILABLE:.spec.minAvailable,MAX-UNAVAILABLE:.spec.maxUnavailable,ALLOWED:.status.disruptionsAllowed,SELECTOR:.spec.selector.matchLabels`
+- ServiceAccounts with their IAM role annotation (projected; the dots in the annotation key are escaped): `kubectl --context {context} get sa -n {namespace} -o 'custom-columns=NAME:.metadata.name,IRSA-ROLE:.metadata.annotations.eks\.amazonaws\.com/role-arn'`. `IRSA-ROLE <none>` does not prove the pod has no AWS role: EKS Pod Identity uses no annotation
+- SecretProviderClass (projected; provider and the names of the Kubernetes Secrets it syncs, never the mounted objects' contents; the CRD may not be installed, and then the answer is `not found (CRD missing)`): `kubectl --context {context} get secretproviderclass -n {namespace} -o custom-columns=NAME:.metadata.name,PROVIDER:.spec.provider,SYNCED-SECRETS:.spec.secretObjects[*].secretName`
 
 ## Persistent Storage (PV / PVC / StorageClass)
 

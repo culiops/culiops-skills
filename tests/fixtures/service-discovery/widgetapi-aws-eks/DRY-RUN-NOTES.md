@@ -68,7 +68,7 @@ The earlier notes said nothing declared an SLO. `docs/oncall.md:22` declares ava
 - **Membership** is not asked here (single prefix, proven from code). A repo where `infra/` also held another service's tables or queues would trigger the question.
 - **Terraform order.** Both stacks use `-var-file` only, so the precedence list in `tool-detectors/terraform.md` does not decide any value. No value is recorded `default / source unconfirmed`.
 - **Conditional resources** (RDS `deletion_protection`, CloudFront `price_class`, cache failover) are marked present or not from confirmed prod values, not `present?`.
-- **`helm template`** is not run: the skill has no need to render, and if it did it would treat `lookup`-dependent fields as unresolved.
+- **`helm template`** is offered at GATE 1; the operator words do not say `render`, so static extraction applies. A render would fail anyway: the chart's `datadog` dependency is not vendored in `charts/`.
 
 ## Inventory row count (prod): 29, per stack
 

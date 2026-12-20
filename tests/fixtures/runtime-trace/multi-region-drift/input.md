@@ -6,6 +6,10 @@ Two variants share one scenario. Variant A (aggregator index) is the original ca
 
 Same payments service as `basic-lambda-service` but with one Lambda (`payments-archive`) deployed in us-west-2 that nobody on the receiving team knew about.
 
+## Mocks
+
+The mocks not listed in this folder are those of `basic-lambda-service`; a runner reuses them.
+
 ## Scoping primitive
 
 Tag-based: `service=payments`.

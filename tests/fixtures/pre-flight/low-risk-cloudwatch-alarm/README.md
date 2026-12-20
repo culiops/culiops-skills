@@ -31,7 +31,7 @@ All Green:
 - **All-Green scoring:** verifies the skill can produce a clean "proceed" verdict
 - **L1 analysis:** simple plan output with 1 addition, 0 modifications, 0 deletions
 - **Observability readiness:** adding monitoring should improve, not degrade, the score
-- **Evidence rule:** GREEN needs live health evidence. Variant: with L3 declined, resource health is ⚪ and the verdict is capped at **YELLOW**
+- **Evidence rule:** GREEN needs live health evidence. Variant: with L3 declined, resource health and application compatibility (the subscription protocols are unchecked) are both ⚪ and the verdict is capped at **YELLOW**
 - **Priced, not remembered:** the alarm exemption for cost needs a dated price lookup (`docs:` or the Price List), not a remembered figure
 - **Live alarm check:** `describe-alarms-for-metric` with `ActionsEnabled` runs in the L3 batch before apply
 - **Fresh eyes on YELLOW:** the L3-declined variant ends YELLOW, so a separate reviewer runs

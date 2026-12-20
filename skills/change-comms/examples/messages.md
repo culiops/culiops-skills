@@ -10,6 +10,7 @@ Reference shapes for the `change-comms` skill. The skill reads this file when it
 - A fact with no source is written as a visible `<TODO: field>`, for example `<TODO: impact>`; a line the shape makes optional is left out instead. Never infer it, soften it, or fill it with reassurance.
 - Operator-supplied text (impact, next steps) is used as given. Do not extend it ("should recover on its own") and do not promise follow-ups on the operator's behalf ("I'll post here when...").
 - Messages stay short and contain no extra asks beyond the closing line the shape defines.
+- A state read from a record or an earlier check is as of that check: write "when checked", never `currently`, `now` or `still` (`alarm in ALARM when checked`).
 - In the examples, `<link>` stands for a real URL parsed from the record or given by the operator. Where the URL is missing, the draft says `<TODO: PR link>`. Where no PR exists (direct apply, an abort before a PR was created, or the operator says none is raised yet), the PR line or `| PR:` segment is omitted. On GitLab the label is `MR:`, the host's own term.
 - The shapes show plain text, which is the default draft. When the operator names a tool, only the markup changes; see [Tool formatting](#tool-formatting).
 - Fixed shape wording (emoji, title words, labels, closing line) is not a fact and needs no fact-table row. Every other value does.
@@ -77,7 +78,7 @@ Reply here if this window conflicts.
 
 ## Result
 
-Sent after the change is actually applied. 2-5 lines inside the block, one more per extra review concern. The emoji and the wording map from the outcome: `✅` success, `❌` failed or aborted, `⏸` partial. A failed, partial or aborted result never uses the ✅ shape or the word `Done`.
+Sent after the change is actually applied. 2-5 lines inside the block, one more per extra review concern. The emoji and the wording map from the outcome: `✅` success, `❌` failed or aborted, `⏸` partial, or applied with no passed check. A failed, partial, aborted or unverified result never uses the ✅ shape or the word `Done`.
 
 Success:
 
@@ -89,6 +90,14 @@ Some logins took up to 3 s between 21:40 and 21:47 HKT; if a login failed then, 
 ```
 
 The last line is the operator's own words (what readers saw, what they should do). It appears only when the operator's request gives it; it is never asked for.
+
+Applied, nothing checked (PR path: the operator reports it applied and nothing was checked, or the record says `Applied: yes — not verified`):
+
+```text
+⏸ Applied, verification pending: billing-api session cache move (production)
+Completed 2026-11-04 21:47 HKT: billing-sessions moved to cache.r6g.large. Ticket: PAY-77
+Verified: pending
+```
 
 Review concern (the record's `## Change Review` has `concern` for this environment):
 
@@ -129,14 +138,14 @@ Ticket: PAY-77
 
 Rules:
 - **Sources.** On the direct-apply path, outcome and verification come from the record's `Outcome` and `Execution Log`, and `✅ Done` needs all three: Outcome `completed`, an `Execution:` line with no error, and a `Verification:` line with a clean re-plan or passed checks. Anything else (an error, changes left on re-plan, a failed or missing check, no Outcome) means the operator is asked for the outcome, and the draft uses `❌` or `⏸`; never read an outcome from free text such as "Apply complete!". On the PR path, Outcome `completed` means the PR was created, not applied: apply time, apply outcome and verification come from the operator, unless that phase's `Execution:` line records an operator-confirmed merge and apply. If no source has them, they are `<TODO: apply time>` / `<TODO: verification>`. Never write `Verified:` from a PR-created record.
-- **Failed** states whether it was rolled back (operator-supplied or record-cited; otherwise `State: <TODO: rolled back or not>`) and the next step. A direct apply whose verification was not clean states the problem in plain words, taken from the record's `Verification:` line.
+- **Failed** states whether it was rolled back (operator-supplied or record-cited; otherwise `State: <TODO: rolled back or not>`) and the next step. A change found wrong after it applied uses this shape, and `State:` says what was live when checked. A next step such as "rolling forward" does not answer the rolled-back question: that stays asked, then `<TODO: rolled back or not>`. A direct apply whose verification was not clean states the problem in plain words, taken from the record's `Verification:` line.
 - **Next** is operator-supplied only. Pre-flight mitigations and L1 cause detail are not next steps until the operator chooses them. Do not add a retry condition, a promised new window, a "reopen this ticket" route, or a stated cause ("likely...").
 - **Aborted** is only written after the operator confirms nothing was applied, or the record's `Applied:` clause for the environment the message covers says `no — not applied (<reason>)`, cited in the fact table. If anything was applied, use the failed or partial shape. `Reason:` summarises the record's `Execution:` line in plain words, cited in the fact table; only when the record gives none is it operator-supplied, else `Reason: <TODO: reason>`. An aborted result carries no apply time.
 - **Reason lines are for readers outside the team doing the work:** plain words, no skill jargon (GATE, HARD BLOCK, Step N). A record line like `aborted at GATE — pre-flight RED (<cause>)` becomes `stopped before apply: pre-flight check failed (<cause>)`.
 - **Partial** says "phase N of M" and names the current state in one line. On the PR path, `partially completed (phase N of M)` means phase N's PR was created: the `State:` line says a phase is applied only when an `Execution:` line records an operator-confirmed apply or the operator says so. Operator-supplied verification goes in that `State:` line.
 - **Change review** (records with a `## Change Review` section; none: no review text, as before). The verdict word per environment the message covers ends the `Verified:` line, exactly as recorded: `change review: confident`, `gaps`, `concern` or `pending`. A staging-first record gives one result: the title names the last environment applied, the title's status follows that environment's verdict, and every applied environment's verdict is on the line, staging first (`change review: staging confident, production concern`). A `concern` in an environment the title does not name still gets its `Concern:` line, opened with the environment (`Concern (staging): …`). The R1–R5 counts and `self-review` stay in the fact table. A `concern` sets the `⚠️ Applied, with a concern` title and gets a `Concern:` line each: the review's finding in plain words, as recorded (its numbers, no added consequence such as "may cause errors"; the operator's own words about the consequence go in only when the request gives them, and are never asked for), then `Rollback if needed:` with the path the review names, keeping the plan's reversibility label. An `Unproven` item goes in a line only when it names a check readers can run, a person among them, or a signal they should watch (`Not proven yet: <what>; <who> can confirm it`); the rest stay in the fact table, marked `not in draft`. A `Re-check:` line gives what is checked and its time with the zone the review states, never the command. Review text is redacted like every other value: no endpoints, instance identifiers, account IDs or commands.
 - **Verified says what was checked.** A clean re-plan is written as such (`Verified: re-plan clean`); "healthy", "no errors" or a metric needs a check that showed it. On the PR path, `Applied: yes — not verified` gives `Verified: pending`.
-- **No verification done.** If the operator says nothing was checked, write `Verified: pending`; if verification was not given at all, `Verified: <TODO: verification>`.
+- **No verification done.** If the operator says nothing was checked, write `Verified: pending` and use the `⏸ Applied, verification pending` title, not `✅ Done` (Constraint 10); if verification was not given at all, `Verified: <TODO: verification>` and the same title.
 - A result carries no `Rollback:` line. A failed result states the rollback outcome in its `State:` line; any other rollback detail goes in only if the operator asks for it or a review concern names the path (`Rollback if needed:`).
 
 ## Ticket-close
@@ -154,7 +163,7 @@ Rollback: not needed. Switch the node type back if required.
 ```
 
 Rules:
-- Lines are exactly `What`, `PR`, `Applied`, `Verification`, `Review`, `Rollback`, in that order, under a one-line title. `Review` is the verdict per environment (as in the result) and appears only when the record has a `## Change Review`; each concern adds a `Concern:` line after it, an audience-facing Unproven item a `Not proven yet:` line, the re-check a `Re-check:` line. A concern makes the title `Change applied, with a concern` and the rollback line `Rollback: if needed, <path>` (it does not say whether a rollback happened: that is the operator's to state). Add `Outcome:` (after the title) when the outcome is not success. An aborted ticket-close also adds one `Reason:` line after `Outcome:`, in plain words and with the same sources as the aborted result (record, else operator, else `<TODO: reason>`), so the ticket reader can tell why.
+- Lines are exactly `What`, `PR`, `Applied`, `Verification`, `Review`, `Rollback`, in that order, under a one-line title. `Review` is the verdict per environment (as in the result) and appears only when the record has a `## Change Review`; each concern adds a `Concern:` line after it, an audience-facing Unproven item a `Not proven yet:` line, the re-check a `Re-check:` line. A concern makes the title `Change applied, with a concern` and the rollback line `Rollback: if needed, <path>` (it does not say whether a rollback happened: that is the operator's to state). Add `Outcome:` (after the title) when the outcome is not success (an applied change with no passed check reads `Outcome: applied, verification pending`). An aborted ticket-close also adds one `Reason:` line after `Outcome:`, in plain words and with the same sources as the aborted result (record, else operator, else `<TODO: reason>`), so the ticket reader can tell why.
 - `PR` is the real URL, parsed from the `Execution:` line or given by the operator. Otherwise `PR: <TODO: PR link>`. Omit the `PR` line when no PR exists (direct apply, abort before a PR was created). A GitLab merge request uses the label `MR`.
 - On a direct apply, the revert instruction after `Rollback: not needed.` is summarised from the Change Plan rollback path (no PR to revert, no CLI command). A `one-way` or `irreversible` label replaces the revert instruction (`Rollback: not needed. This change is one-way, it cannot be reverted.`); an `untested` rollback says so.
 - `Applied` and `Verification` come from the record only on the direct-apply path (under the same three conditions as a `✅` result); on the PR path they come from the operator. A time given with no date is written `Applied: <TODO: apply date> 21:47 HKT`; never borrow the window date.

@@ -84,3 +84,7 @@ All resources follow `widgetapi-<env>-<component>`:
 - **Doc-declared SLO:** `docs/oncall.md:22` declares 99.9% over 30 days. It is a doc claim (`source=doc`, Medium at most) for the signal envelope, to be verified in Datadog, not "no SLO declared".
 - **Step 2V live cross-check:** the verification batch (see DRY-RUN-NOTES) finds one cloud drift, one cluster drift and one resource not found live.
 - **Naming patterns:** the `widgetapi-<env>-<component>` convention should be inferred from the TF resource names.
+
+## Running a simulated dry-run
+
+The runner reads the skill and the repo tree here, staged without `README.md` and `DRY-RUN-NOTES.md` (both hold expected results, and the skill scans repo-root docs). The scorer gives the runner canned command output taken from the `Call` and `Result` columns of the Step 2V tables in `DRY-RUN-NOTES.md` (the probe, the 29 reads, the not-found read), and plays the operator with operator words only (never `render`, so Helm extraction stays static): pick `prod`, name the profile and context the probe table shows, answer the deployed-ref question with a branch name, confirm GATE 2 (approving the batch) and GATE 3. Scorer checks: 3 operator stops, and 29 inventory rows for `prod` counted by the rule in the notes.

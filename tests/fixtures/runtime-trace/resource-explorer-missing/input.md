@@ -4,6 +4,10 @@
 
 Same payments service as `basic-lambda-service` but Resource Explorer is not configured in this AWS account: `ListIndexes` returns an empty list. Skill must fall back to the Resource Groups Tagging API (`tag:GetResources`) to resolve the resource set at Step 2b, record that cross-Region is not verifiable, and recommend enabling Resource Explorer (without doing so itself).
 
+## Mocks
+
+The mocks not listed in this folder are those of `basic-lambda-service`; a runner reuses them.
+
 ## Scoping primitive
 
 Tag-based: `service=payments`. (Note: `tag:GetResources` is **regional**, so the resolved set covers the primary Region only. Without Resource Explorer the skill cannot independently confirm cross-Region coverage. Operator should also supply an ARN list if cross-Region coverage matters.)

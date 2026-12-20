@@ -7,7 +7,7 @@
 
 ```text
 *❌ Failed: shipping-api p99 latency alarm (live), applied 09:25 CET*
-State: applied with the wrong threshold (0.8, expected 800), alarm currently in ALARM, <TODO: rolled back or not>
+State: applied with the wrong threshold (0.8, expected 800), alarm in ALARM when checked, <TODO: rolled back or not>
 Next: rolling forward tomorrow (2026-10-27 CET)
 Ticket: SHIP-204
 ```

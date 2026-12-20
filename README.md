@@ -72,6 +72,23 @@ Cost items go to `iac-change-execution` one at a time. Each skill also runs on i
 
 Everything a skill writes goes under `.culiops/<skill-name>/` in your repo, so it's easy to find, regenerate, or gitignore. To keep records out of your repos (personal notes, sensitive output), set `CULIOPS_HOME`: skills then write to `$CULIOPS_HOME/<owner>/<repo>/<skill-name>/` and never offer to commit. The one exception is security-investigate, which uses `$CULIOPS_HOME/security-investigate/` with no owner/repo segment, so its history is shared across repos; without `CULIOPS_HOME` it uses `.culiops/security-investigate/` per repo.
 
+## Fewer permission prompts (optional)
+
+A skill shows its commands before it runs them, and Claude Code can still ask again through its own permission prompt. You can keep both. If you want fewer, allowlist only the read-only commands you actually see the skills run, per service and per command (`aws ecs describe-services`, `kubectl get deployments`), never a wildcard across services such as `aws * get-*`. Claude Code's built-in `/fewer-permission-prompts` builds that list from your own sessions; review what it adds. The rule syntax is in [Claude Code's permissions documentation](https://code.claude.com/docs/en/permissions).
+
+These commands look read-only and are not. Do not allowlist them; leave each one to its prompt:
+
+| Command | Why it is not a plain read | Documentation |
+|---|---|---|
+| `terraform plan` | Terraform queries data sources while planning, and the `external` data source runs a program the configuration names. | [Data sources](https://developer.hashicorp.com/terraform/language/data-sources): "Terraform attempts to query data sources during the planning phase"; [external data source](https://registry.terraform.io/providers/hashicorp/external/latest/docs/data-sources/external): "an external program ... to act as a data source" |
+| `kubectl exec`, `kubectl port-forward` | Run a command inside a container; open a local port into a pod. | [kubectl exec](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_exec/): "Execute a command in a container"; [port-forward](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/): "Forward one or more local ports to a pod" |
+| `aws ssm send-command` | Runs commands on managed nodes. | [SendCommand](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_SendCommand.html): "Runs commands on one or more managed nodes" |
+| `aws secretsmanager get-secret-value`, `aws ssm get-parameter --with-decryption` | Return secret values. | [GetSecretValue](https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_GetSecretValue.html): "Retrieves the contents of the encrypted fields"; [GetParameter](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_GetParameter.html): `WithDecryption` "Return decrypted values for secure string parameters" |
+| `helm diff ... --show-secrets` | Prints secret values unredacted. | [helm-diff](https://github.com/databus23/helm-diff): `--show-secrets` "do not redact secret values in the output" |
+| `kubectl get secret ... -o yaml`, `-o json` | Print every secret value (base64 only encodes it). | [Secrets](https://kubernetes.io/docs/concepts/configuration/secret/): "The values for all keys in the `data` field have to be base64-encoded strings" |
+| `helm get values`, `helm get manifest` | Print the release's merged values and rendered manifests, including any Secret objects. | [helm get values](https://helm.sh/docs/helm/helm_get_values/): "downloads a values file for a given release"; [helm get manifest](https://helm.sh/docs/helm/helm_get_manifest/): "fetches the generated manifest for a given release" |
+| `aws lambda get-function`, `aws lambda get-function-configuration` | Return the function's environment variables, which often hold credentials. | [FunctionConfiguration](https://docs.aws.amazon.com/lambda/latest/api/API_FunctionConfiguration.html): `Environment` "The function's environment variables" |
+
 ## Repository layout
 
 ```

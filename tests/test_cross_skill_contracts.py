@@ -29,6 +29,8 @@ FIELD_CONTRACTS = [
     ("**Date:**", "cloud-cost-investigate/SKILL.md", ["cost-optimize-plan/SKILL.md"]),
     ("runtime-profile-schema", "runtime-trace/SKILL.md", ["service-takeover/SKILL.md"]),
     ("Wiring (configured callers)", "runtime-trace/SKILL.md", ["iac-change-execution/snapshot.md"]),
+    ("Notable change events", "runtime-trace/SKILL.md", ["service-takeover/templates/readiness-scorecard-baseline.md"]),
+    ("Principals touching this service", "runtime-trace/SKILL.md", ["service-takeover/templates/readiness-scorecard-baseline.md"]),
     ("**IaC change execution for:**", "iac-change-execution/SKILL.md", ["change-comms/SKILL.md"]),
     ("**Execution path:**", "iac-change-execution/SKILL.md", ["change-comms/SKILL.md"]),
     ("**Applied:**", "iac-change-execution/SKILL.md", ["change-comms/SKILL.md"]),

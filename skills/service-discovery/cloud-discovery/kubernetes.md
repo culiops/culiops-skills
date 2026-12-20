@@ -1,6 +1,6 @@
 ---
 name: kubernetes
-identity-command: "kubectl config current-context && kubectl --context {context} auth can-i get pods --all-namespaces"
+identity-command: "kubectl config current-context"
 ---
 
 ## Prerequisites
@@ -13,7 +13,6 @@ identity-command: "kubectl config current-context && kubectl --context {context}
 
 ```
 kubectl config current-context
-kubectl --context {context} auth can-i get pods --all-namespaces
 ```
 
 **Pin the context on every command.** Every `kubectl` command below carries `--context {context}`; every `helm` command carries `--kube-context {context}` (Helm's spelling of the same flag).

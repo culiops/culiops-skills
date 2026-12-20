@@ -9,7 +9,7 @@ Simulated run of the IaC path against this fixture. First recorded 2026-04-15; r
 | Multi-tool detection | `tool-detectors/terraform.md` (matches `platform/*.tf`) and `tool-detectors/ecspresso.md` (matches `service/ecspresso.yml`) both loaded and matched |
 | Two-stack repo | `platform/` is a Terraform root module (has `terraform { backend "s3" ... }` + `provider "aws"`); `service/` is an ecspresso unit (`ecspresso.yml` with `service_definition:` + `task_definition:`) |
 | Iron Law: stop at stack boundary | `service/ecspresso.yml` declares the `tfstate` plugin with `url: s3://orderapi-tfstate/platform/terraform.tfstate`; all seven `` {{ tfstate `output.*` }} `` references (1 in `ecspresso.yml`, 3 in `ecs-service-def.json`, 3 in `ecs-task-def.json`) recorded as cross-stack dependencies, none chased, state never read |
-| Stack-selection prompt | Skill asks "which to catalog: `platform`, `service`, or both?" at Step 1 Gate |
+| Stack-selection prompt | Skill asks "which to catalog: `platform`, `service`, or both?" in GATE 1, with each stack's instances and parameter sources listed in the same message |
 | `tfstate` plugin as cross-stack dep | The ecspresso `tfstate` plugin URL maps directly to the platform stack's backend key — recorded as the explicit dependency linkage |
 | Names-only tfvars (secrets by projection) | `platform/envs/prod.tfvars:6` sets `db_password`; `platform/variables.tf:6` declares it `sensitive = true`. Catalog records `db_password = <set in platform/envs/prod.tfvars:6>`; see "Names-only tfvars proof" |
 
@@ -52,11 +52,11 @@ Two catalog sections (or two separate files), one per stack:
 - **`orderapi-platform-prod.md`** — Terraform stack inventory: 8 resources (ECS cluster, ALB, target group, ALB security group, task security group, task IAM role, exec IAM role, ECR repo). The VPC is not among them: `vpc_id` and the subnet lists are input variables. Naming pattern: `orderapi-{env}[-<component>]`. Dependency edge `service → platform` noted in the platform catalog.
 - **`orderapi-svc-prod.md`** — ecspresso stack inventory as described above, with the `service → platform` dependency edge shown in both catalogs.
 
-For the "both" choice, Step 1 would present two separate "which instance?" confirmation prompts — one per stack — since each stack has its own parameter sources (`platform/envs/prod.tfvars` for Terraform; `service/envs/prod.env` for ecspresso).
+For the "both" choice, GATE 1 lists both stacks with their own parameter sources (`platform/envs/prod.tfvars` for Terraform; `service/envs/prod.env` for ecspresso) and the instance, deployed ref and Step 2V answers for each come back in one reply: no separate prompt per stack.
 
 ## Names-only tfvars proof (choice = `platform` or `both`)
 
-`platform/envs/prod.tfvars` is read for variable **names** and non-secret values. At the Step 2 gate the skill shows:
+`platform/envs/prod.tfvars` is read for variable **names** and non-secret values. At GATE 2 the skill shows:
 
 | Parameter | Resolved value | Source |
 |-----------|----------------|--------|
