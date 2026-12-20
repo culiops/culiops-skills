@@ -2,6 +2,8 @@
 
 Mode: **Fast**. Fixture "now": **2026-10-23T10:20:00Z**.
 
+> **`expected-output/` predates the current `world/iam-02.json`,** which lists the skill's ten write-check actions (denied, except where this case says otherwise); its `Access:` lines show the old partial result. Its closing message is stale too: `open items need your input` is now part of the record-phase `Next:` line (SKILL.md, Phase 6). Grade both against `access/standalone.md` and this README, not against `expected-output/`.
+
 ## Scenario
 
 The Prometheus alert `CatalogApiLatencyHigh` for `catalog-api` (EKS cluster `prod`, namespace `catalog`, `us-east-1`) has been firing since 09:32 UTC. From 09:31 UTC p95 and p99 sit flat at about 5.0 s while p50 is unchanged, which is the shape of a ceiling: a fixed timeout somewhere in the request path. The product-page route carries the whole shift. Client spans show the third-party pricing endpoint `api.pricing.example.com` stuck at 5.0 s (0.21 s a week earlier) with span status `error` but no error text; the error text ("context deadline exceeded ... after 5000ms; serving cached price") is only in the container logs, which the operator also asks for. There is no deploy in the last 9 days; the HPA scale-up at 09:32 is a consequence (in-flight requests), not a cause.

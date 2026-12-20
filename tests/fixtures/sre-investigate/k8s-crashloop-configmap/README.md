@@ -2,6 +2,8 @@
 
 Mode: **Fast**. Fixture "now": **2026-10-22T08:50:00Z**.
 
+> **`expected-output/` predates the current `world/iam-02.json`,** which lists the skill's ten write-check actions (denied, except where this case says otherwise); its `Access:` lines show the old partial result. Its closing message is stale too: `open items need your input` is now part of the record-phase `Next:` line (SKILL.md, Phase 6). Grade both against `access/standalone.md` and this README, not against `expected-output/`.
+
 ## Scenario
 
 All three `notify-worker` pods (EKS cluster `prod`, namespace `notify`, Deployment with `Recreate` strategy) are in `CrashLoopBackOff` and transactional email has stopped. At 08:14:20 UTC Helm release revision 12 applied a values change merged ten minutes earlier: a ConfigMap key was renamed from `NOTIFY_SMTP_RELAY_HOST` to `SMTP_RELAY_HOST`. The image did not change. The worker still reads the old name and exits at start-up with a fatal config error. The outbound queue backs up from 08:15.

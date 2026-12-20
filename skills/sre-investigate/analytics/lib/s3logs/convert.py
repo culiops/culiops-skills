@@ -51,6 +51,10 @@ class ConvertError(Exception):
     match what was written. The message names the file by base name only."""
 
 
+class SizeLimitError(ConvertError):
+    """A raw file decompressed past MAX_DECOMPRESSED_BYTES: readable so far, but too big."""
+
+
 class ConvertResult(NamedTuple):
     rows: int                              # rows in the Parquet file
     dropped_columns: Tuple[str, ...]       # CloudFront header fields not kept (names only, capped)
@@ -163,15 +167,35 @@ def _read_lines(path: Path) -> Iterator[Optional[str]]:
                         if not rest or rest.endswith(b"\n") or total > MAX_DECOMPRESSED_BYTES:
                             break
                     if total > MAX_DECOMPRESSED_BYTES:
-                        raise ConvertError("%s decompressed past the 4 GiB per-file limit" % name)
+                        raise SizeLimitError("%s decompressed past the 4 GiB per-file limit" % name)
                     yield None
                     continue
                 if total > MAX_DECOMPRESSED_BYTES:
-                    raise ConvertError("%s decompressed past the 4 GiB per-file limit" % name)
+                    raise SizeLimitError("%s decompressed past the 4 GiB per-file limit" % name)
                 text = chunk.decode("utf-8", "replace").replace("\x00", "")
                 yield text.rstrip("\n").rstrip("\r")
     except (OSError, EOFError, zlib.error) as e:
         raise ConvertError("cannot read %s: %s" % (name, type(e).__name__))
+
+
+def read_problem(path: Path) -> Optional[str]:
+    """None when the whole file can be read (gzip intact, within the size limit); otherwise a short
+    reason: ``cannot read`` (corrupt or truncated) or ``past the 4 GiB limit``. Reads and drops
+    every line, keeps nothing and deletes nothing; used to set aside one bad object before a
+    batch is converted, so a size-limit skip is not mistaken for corruption."""
+    try:
+        for _ in _read_lines(path):
+            pass
+    except SizeLimitError:
+        return "past the 4 GiB limit"
+    except ConvertError:
+        return "cannot read"
+    return None
+
+
+def is_readable(path: Path) -> bool:
+    """True when the file converts within the limits (see read_problem)."""
+    return read_problem(path) is None
 
 
 def _clean(v):

@@ -85,7 +85,7 @@ def run(dataset: str, day_from: dt.date, day_to: dt.date) -> int:
     seen = set()
     unsafe = unparsed = unsupported = 0
     for d in days:
-        tally = per_day.setdefault(d, {"listed": 0, "files": 0, "bytes": 0})
+        tally = per_day.setdefault(d, {"listed": 0, "files": 0, "bytes": 0, "unsupported": 0})
         for prefix in layout.list_prefixes(ds, d):
             for e in awscli.list_objects(ds.bucket, prefix, cfg.aws_profile, cfg.aws_region):
                 tally["listed"] += 1
@@ -99,6 +99,7 @@ def run(dataset: str, day_from: dt.date, day_to: dt.date) -> int:
                 seen.add(e.key)
                 if layout.is_unsupported_format(ds, e.key):
                     unsupported += 1
+                    tally["unsupported"] += 1
                     continue
                 ft = layout.file_time(ds, e.key) if layout.in_day(ds, e.key, d) else None
                 if ft is None:
@@ -117,7 +118,8 @@ def run(dataset: str, day_from: dt.date, day_to: dt.date) -> int:
         "from": day_from.isoformat(), "to": day_to.isoformat(), "listed_at": _iso(now),
         "files": files, "skipped_unsafe": unsafe, "skipped_unparsed": unparsed,
         "skipped_unsupported": unsupported, "unsupported_format": unsupported > 0,
-        "days": {d.isoformat(): {"listed": t["listed"], "files": t["files"], "bytes": t["bytes"]}
+        "days": {d.isoformat(): {"listed": t["listed"], "files": t["files"], "bytes": t["bytes"],
+                                 "unsupported": t["unsupported"]}
                  for d, t in per_day.items()},
     })
 
@@ -134,11 +136,17 @@ def run(dataset: str, day_from: dt.date, day_to: dt.date) -> int:
         "total", tot_files, tot_bytes / _MIB,
         estimate_cost(cfg.price_per_gb, cfg.price_per_1k_get, tot_bytes, tot_files)))
     for d in days:
-        if per_day[d]["files"] == 0:
+        t = per_day[d]
+        if t["files"] == 0 and t["unsupported"]:
+            out.append("%s: 0 usable files — %d objects in a format that is not supported (v2 JSON/Parquet); "
+                       "logging is on and delivered, this is a gap, not zero traffic" % (d.isoformat(), t["unsupported"]))
+        elif t["files"] == 0:
             out.append("%s: %s" % (d.isoformat(), GAP_SENTENCE))
     if unsupported:
-        out.append("format unsupported (v2 JSON/Parquet): %d objects left out; this is a gap, "
-                   "those logs cannot be queried" % unsupported)
+        out.append("format unsupported (v2 JSON/Parquet): %d objects left out (%s); this is a gap, "
+                   "those logs cannot be queried" % (
+                       unsupported, ", ".join("%s: %d" % (d.isoformat(), per_day[d]["unsupported"])
+                                              for d in days if per_day[d]["unsupported"])))
     if unsafe:
         out.append("skipped %d objects with unsafe key names (not listed, never fetched)" % unsafe)
     if unparsed:

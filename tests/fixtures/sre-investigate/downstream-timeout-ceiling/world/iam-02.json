@@ -22,7 +22,7 @@
             "MissingContextValues": []
         },
         {
-            "EvalActionName": "ec2:ModifyInstanceAttribute",
+            "EvalActionName": "ec2:AuthorizeSecurityGroupIngress",
             "EvalResourceName": "*",
             "EvalDecision": "implicitDeny",
             "MatchedStatements": [],
@@ -36,13 +36,6 @@
             "MissingContextValues": []
         },
         {
-            "EvalActionName": "ecs:StopTask",
-            "EvalResourceName": "*",
-            "EvalDecision": "implicitDeny",
-            "MatchedStatements": [],
-            "MissingContextValues": []
-        },
-        {
             "EvalActionName": "iam:PutRolePolicy",
             "EvalResourceName": "*",
             "EvalDecision": "implicitDeny",
@@ -50,7 +43,7 @@
             "MissingContextValues": []
         },
         {
-            "EvalActionName": "iam:AttachRolePolicy",
+            "EvalActionName": "iam:CreateAccessKey",
             "EvalResourceName": "*",
             "EvalDecision": "implicitDeny",
             "MatchedStatements": [],
@@ -65,6 +58,13 @@
         },
         {
             "EvalActionName": "lambda:UpdateFunctionCode",
+            "EvalResourceName": "*",
+            "EvalDecision": "implicitDeny",
+            "MatchedStatements": [],
+            "MissingContextValues": []
+        },
+        {
+            "EvalActionName": "cloudformation:DeleteStack",
             "EvalResourceName": "*",
             "EvalDecision": "implicitDeny",
             "MatchedStatements": [],

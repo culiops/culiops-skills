@@ -562,3 +562,18 @@ def test_alb_trailing_tolerance_boundary(work):
     too_many = base + ' "-"' * (convert._ALB_TRAILING_TOLERANCE + 1)
     res, out = alb_out(work, [ok, too_many])
     assert (res.rows, res.skipped_lines) == (1, 1)
+
+
+def test_is_readable_tells_a_corrupt_file_from_a_good_one(work):
+    good = gz_file(work / "in" / "good.gz", "a b c\nd e f\n")
+    cut = work / "in" / "cut.gz"
+    cut.write_bytes(good.read_bytes()[:-6])                  # truncated gzip
+    junk = work / "in" / "junk.gz"
+    junk.write_bytes(b"\x1f\x8b" + b"not a gzip stream" * 20)
+    plain = work / "in" / "plain.log"
+    plain.write_text("plain text lines\n")                   # not gzip: read as it is
+    assert convert.is_readable(good) is True
+    assert convert.is_readable(plain) is True
+    assert convert.is_readable(cut) is False
+    assert convert.is_readable(junk) is False
+    assert good.exists() and cut.exists()                    # the probe deletes nothing

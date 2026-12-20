@@ -346,6 +346,31 @@ def test_concurrent_charges_not_lost(home):
     assert budget.headroom(Config(), RUN, NOW).run_mb_used == pytest.approx(700 / MIB)
 
 
+def test_charge_waits_for_the_ledger_lock(home):
+    """The flock is what serialises charges: while another holder has it, charge() must block."""
+    import fcntl
+    import threading
+    paths.ensure_private_dirs()
+    fd = os.open(str(budget._lock_path()), os.O_RDWR | os.O_CREAT, 0o600)
+    fcntl.flock(fd, fcntl.LOCK_EX)
+    done = threading.Event()
+
+    def charge():
+        budget.charge(RUN, "ds", 7, NOW)
+        done.set()
+
+    t = threading.Thread(target=charge, daemon=True)
+    t.start()
+    try:
+        assert not done.wait(0.5), "charge() did not wait for the lock"
+        assert not ledger_path().exists() or ledger_path().read_text() == ""
+    finally:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        os.close(fd)
+    assert done.wait(10) and ledger_path().read_text().count("\n") == 1
+    t.join()
+
+
 # ---- write failures and the documented limitation --------------------------
 
 def test_charge_write_failure_is_refused_naming_the_ledger(home, monkeypatch):

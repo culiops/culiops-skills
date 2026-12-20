@@ -16,7 +16,11 @@ hit. Only `--yes --run <run-id>` downloads, and that spends money, so every step
   objects whose local size equals the manifest size are then converted to redacted Parquet
   (convert.to_parquet, which deletes the raw files) and recorded in fetched.jsonl. A file larger
   than listed means the object changed since the inventory: the batch is charged and the whole
-  fetch stops (exit 3). A re-run skips recorded keys;
+  fetch stops (exit 3). A re-run skips recorded keys. An object of the right size that cannot be
+  read (corrupt or truncated gzip, or decompressing past the 4 GiB limit) is set aside, not fatal: it
+  stays charged and is recorded in fetched.jsonl with "unreadable": true and a "reason" (`cannot read`
+  or `past the 4 GiB limit`), so a re-run neither downloads nor charges it again, and the summary
+  says `skipped <n> unreadable` and lists the keys under each reason;
 * the dataset dir data/<run>/<dataset>/ is kept 0555 (Parquet 0444) and made 0700 only while a
   batch is written; SIGINT/SIGTERM/SIGHUP clean up like `finally` (staging batch dir removed,
   dataset dir back to 0555) and exit 130/143/129. A signal that arrives while a batch is being
@@ -495,6 +499,7 @@ class _Totals:
         self.skipped_lines = 0
         self.dropped = []   # type: List[str]
         self.bad = []       # type: List[Entry]
+        self.unreadable = []  # type: List[Tuple[Entry, str]]   # (object, reason)
 
 
 def _batches(entries: List[Entry]) -> List[List[Entry]]:
@@ -512,13 +517,24 @@ def _batches(entries: List[Entry]) -> List[List[Entry]]:
     return out
 
 
+_PARTIAL_LINE = "ended with an error (reported after these lines); the totals below are partial:"
+
+
 def _summary(plan: Plan, d: Path, t: _Totals, skipped_present: int) -> List[str]:
-    return [
-        "fetched %d files %s MB verified; charged %s MB; skipped %d present; data: %s; sample: 1/%d" % (
-            t.files, _mb(t.verified), _mb(t.charged), skipped_present, d, plan.every),
+    lines = [
+        "fetched %d files %s MB verified; charged %s MB; skipped %d present%s; data: %s; sample: 1/%d" % (
+            t.files, _mb(t.verified), _mb(t.charged), skipped_present,
+            "; skipped %d unreadable" % len(t.unreadable) if t.unreadable else "", d, plan.every),
         "converted: rows %d; skipped lines %d; dropped columns %s" % (
             t.rows, t.skipped_lines, ",".join(t.dropped) if t.dropped else "none"),
     ]
+    if t.unreadable:
+        for why in sorted({w for _e, w in t.unreadable}):
+            keys = [e.key for e, w in t.unreadable if w == why]
+            more = " (and %d more)" % (len(keys) - 10) if len(keys) > 10 else ""
+            lines.append("unreadable, %s (charged and recorded, not converted; a re-run skips them): %s%s" % (
+                why, ", ".join(keys[:10]), more))
+    return lines
 
 
 def _slice_key(plan: Plan) -> str:
@@ -538,6 +554,7 @@ def _real(plan: Plan, run_id: str, force: bool, sigs: _Signals) -> int:
         if swept:
             _out("swept %d stale staging dirs" % len(swept))
         d = _existing_ds_dir(ds, run_id)
+        made_ds_dir = d is None                  # a dataset dir that exists already is never removed
         present = {}  # type: Dict[str, int]
         if d is not None:
             meta = _read_meta(d)
@@ -572,9 +589,12 @@ def _real(plan: Plan, run_id: str, force: bool, sigs: _Signals) -> int:
             try:
                 _fetch_batches(plan, todo, run_id, force, sigs, salt, d, batchdir, totals)
             except (Refused, AwsError, convert.ConvertError, duck.DuckError):
+                _out(_PARTIAL_LINE)
                 for line in _summary(plan, d, totals, skipped):
                     _out(line)
                 raise
+            if totals.bad:
+                _out(_PARTIAL_LINE)
             for line in _summary(plan, d, totals, skipped):
                 _out(line)
             if totals.bad:
@@ -591,6 +611,19 @@ def _real(plan: Plan, run_id: str, force: bool, sigs: _Signals) -> int:
                     paths.rmtree_force(batchdir)
                 finally:
                     _seal(d)
+                    if made_ds_dir:
+                        _drop_if_empty(d, run_dir)
+
+
+def _drop_if_empty(d: Path, run_dir: Path) -> None:
+    """A fetch that stored nothing leaves no empty dataset dir (or run dir) behind. Only a dir this
+    fetch created: one that already held data from an earlier fetch is never touched."""
+    for p in (d, run_dir):
+        try:
+            if stat.S_ISDIR(os.lstat(str(p)).st_mode) and not os.listdir(str(p)):
+                os.rmdir(str(p))
+        except OSError:
+            return
 
 
 def _seal(d: Path) -> None:
@@ -670,25 +703,37 @@ def _fetch_batches(plan: Plan, todo: List[Entry], run_id: str, force: bool, sigs
                         oversize.append(e)
             totals.bad.extend(bad)
             arrived = sum(received.values())
-            verified = sum(e.size for e, _p in good)
             # Every byte that arrived is charged, verified or not (verification only decides
-            # what is converted and recorded), so a re-run can never re-download for free.
+            # what is converted and recorded), so a re-run can never re-download for free. The
+            # charge comes before the readability probe: that decompresses every file, and a
+            # second signal inside it acts at once.
             if arrived:
                 budget.charge(run_id, ds.name, arrived, _now())
                 totals.charged += arrived
-            if good:
+            unreadable = [(e, p, w) for e, p in good for w in [convert.read_problem(p)] if w]
+            if unreadable:
+                skip = {e.key for e, _p, _w in unreadable}
+                good = [(e, p) for e, p in good if e.key not in skip]
+            verified = sum(e.size for e, _p in good)
+            if good or unreadable:
                 with _writable(d):
-                    part = "part-%06d.parquet" % _next_part(d)
-                    res = convert.to_parquet(ds.type, [p for _e, p in good], d / part, cfg, salt)
+                    part = None
+                    if good:
+                        part = "part-%06d.parquet" % _next_part(d)
+                        res = convert.to_parquet(ds.type, [p for _e, p in good], d / part, cfg, salt)
                     ts = _iso(_now())
                     try:
                         _append_fetched(d, [{"key": e.key, "size": e.size, "part": part, "ts": ts}
-                                            for e, _p in good])
+                                            for e, _p in good]
+                                           + [{"key": e.key, "size": e.size, "unreadable": True,
+                                               "reason": w, "ts": ts}
+                                              for e, _p, w in unreadable])
                     except BaseException:
-                        try:
-                            os.unlink(str(d / part))     # rows without recorded keys would be duplicated
-                        except OSError:
-                            pass
+                        if part is not None:
+                            try:
+                                os.unlink(str(d / part))     # rows without recorded keys would be duplicated
+                            except OSError:
+                                pass
                         raise
                     meta = _read_meta(d) or {"sample_every": plan.every, "dataset": ds.name, "type": ds.type,
                                              "day_slices": []}
@@ -697,16 +742,19 @@ def _fetch_batches(plan: Plan, todo: List[Entry], run_id: str, force: bool, sigs
                         meta["day_slices"].append(key)
                     meta.update({"sample_every": plan.every, "dataset": ds.name, "type": ds.type})
                     _write_meta(d, meta)
-                totals.files += len(good)
-                totals.verified += verified
-                totals.rows += res.rows
-                totals.skipped_lines += res.skipped_lines
-                for name in res.dropped_columns:
-                    if name not in totals.dropped:
-                        totals.dropped.append(name)
+                totals.unreadable.extend((e, w) for e, _p, w in unreadable)
+                if res is not None:
+                    totals.files += len(good)
+                    totals.verified += verified
+                    totals.rows += res.rows
+                    totals.skipped_lines += res.skipped_lines
+                    for name in res.dropped_columns:
+                        if name not in totals.dropped:
+                            totals.dropped.append(name)
         _out("batch %d/%d: %d files %s MB verified, %s MB received; rows %d%s" % (
             bi, len(batches), len(good), _mb(verified), _mb(arrived), res.rows if res else 0,
-            "; %d failed size verification" % len(bad) if bad else ""))
+            ("; %d failed size verification" % len(bad) if bad else "")
+            + ("; %d unreadable" % len(unreadable) if unreadable else "")))
         _clear_dir(batchdir)
         if oversize:
             shown = ", ".join(e.key for e in oversize[:5])

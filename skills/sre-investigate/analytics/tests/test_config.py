@@ -154,6 +154,7 @@ def test_scheme_separator_in_template_refused(tmp_path):
 def test_bad_values(tmp_path):
     for line in ["MAX_MB=0", "MAX_MB=-5", "MAX_MB=1.5", "MAX_MB=", "MARKER_TTL_S=abc",
                  "PRICE_PER_GB=abc", "PRICE_PER_GB=-1", "PRICE_PER_GB=NaN", "PRICE_PER_GB=Infinity",
+                 "PRICE_PER_GB=1e999", "PRICE_PER_1K_GET=1e+999", "PRICE_PER_GB=1000001",
                  "AWS_REGION=nowhere", "AWS_PROFILE=-x",
                  "WAF_IDENTITY_COOKIES=", "WAF_IDENTITY_COOKIES=a,,b", "SENSITIVE_PARAMS=a:b"]:
         with pytest.raises(ConfigError) as ei:

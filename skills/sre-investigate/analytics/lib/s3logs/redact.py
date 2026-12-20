@@ -66,7 +66,8 @@ def mask_query(qs: str, sensitive: "frozenset") -> str:
 
     Names are compared after one percent-decode (strict UTF-8) and normalisation (see
     ``_name_candidates``). ``&`` and ``;`` both separate pairs. A piece with no ``=`` that
-    decodes to something containing ``=`` is masked whole. If decoding fails, or the decoded
+    decodes to something containing ``=`` is masked whole; so is a ``;`` piece with no ``=`` that
+    follows a masked pair (the tail of a secret that held a raw ``;``). If decoding fails, or the decoded
     text still holds a ``%XX`` escape (double encoding), the whole string becomes ``***``.
 
     Nested queries, one level: the value of a non-sensitive pair is decoded once; if it holds
@@ -161,19 +162,29 @@ def _mask_query(qs: str, names: "frozenset", nested: bool) -> str:
         return MASK
     parts = _SEP_RE.split(qs)
     out = []  # type: List[str]
+    tail = False   # the previous piece was masked and `;` joined it to this one: a raw `;` inside a value
     for i, piece in enumerate(parts):
         if i % 2 == 1:
+            tail = tail and piece == ";"
             out.append(piece)
             continue
         try:
             if "=" not in piece:
-                out.append(MASK if "=" in unquote_plus(piece, errors="strict") else piece)
+                if tail and piece:
+                    out.append(MASK)         # the rest of a masked value that held a `;`: stays masked
+                elif piece:
+                    tail = "=" in unquote_plus(piece, errors="strict")
+                    out.append(MASK if tail else piece)   # masked: a `;` tail joins the same value
+                else:
+                    out.append(piece)        # an empty piece between separators changes nothing
                 continue
             raw_name, _, raw_value = piece.partition("=")
             if _is_sensitive(raw_name, names) or _value_leaks(raw_value, names, nested):
                 out.append(raw_name + "=" + MASK)
+                tail = True
             else:
                 out.append(piece)
+                tail = False
         except (UnicodeError, ValueError):
             return MASK
     return prefix + "".join(out)
