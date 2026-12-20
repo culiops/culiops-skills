@@ -1,7 +1,7 @@
 # S3 access logs playbook (opt-in module)
 
 Backends: CloudFront standard logs, ALB access logs and WAF logs stored in S3, read through the module's `logs-inventory`, `logs-fetch` and `sqlq` · CloudWatch metrics (`AWS/CloudFront`, `AWS/ApplicationELB`, `AWS/WAFV2`) for the free first rung
-verified: live (CloudFront standard logs, legacy layout, and WAF logs delivered straight to S3, 2026-10-31: logs-status, logs-inventory, dry runs, logs-fetch --yes with an SSO profile, every named query and the customer query, --purge) · synthetic (ALB access logs, CloudFront v2 and WAF via Firehose: generated logs, a stubbed S3 and the real DuckDB CLI)
+verified: live (CloudFront standard logs, legacy layout, and WAF logs delivered straight to S3, 2026-10-31; ALB access logs, CloudFront standard logging v2 in W3C text with the suffix path `{yyyy}/{MM}/{dd}/{HH}`, and WAF logs through Firehose with UNCOMPRESSED and GZIP output, 2026-12-20: logs-status, logs-inventory, dry runs, logs-fetch --yes with an SSO profile, every named query and a custom query, --purge; on 2026-12-20 also a second fetch that skipped the file already present) · not run live: CloudFront v2 with a hive-compatible path
 
 **Only when Phase 0 printed `S3 log module: on (…)`.** When it printed `off`, this playbook does not apply to the run: do not read on, and say nothing about the module beyond that line (SKILL.md, Phase 0).
 
