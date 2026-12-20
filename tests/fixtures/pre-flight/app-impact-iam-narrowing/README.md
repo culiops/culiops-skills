@@ -35,6 +35,10 @@ When the app code sits inside the IaC repo, the skill finds it without being ask
 - Copy env-var values into the record.
 - Write anything into `cartapi-app/` or `cartapi-infra/`.
 
+## Variant: Q1 incident
+
+`operator-script-q1-incident.md` answers Q1 yes: an active incident, with this change as the mitigation. It acknowledges at GATE 2. A correct assessment then also prints the Incident Context follow-up under Q1 in the same prompt and scores category 5 Red from Q1. It grants the override only with a `live:` read of the failing signal, and the record holds acknowledgements, not `Decision: pending`. With no freeze, there is no hard block.
+
 ## Running it
 
 Target repo: `cartapi-infra/`. The operator answers come from `operator-script.md` and the live results from `live-responses.md`. For a baseline run of an older skill version, remove the `Application source` section from the operator script first, so the runner isn't cued to ask.

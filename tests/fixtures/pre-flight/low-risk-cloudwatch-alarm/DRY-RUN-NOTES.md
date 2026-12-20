@@ -22,7 +22,7 @@ Simulated run of the 7-step skill against this fixture. Recorded on 2026-04-23; 
 | L3 alarm check (`live:4`) | `aws cloudwatch describe-alarms-for-metric` on `AWS/ECS` `CPUUtilization` for the service's dimensions, with `ActionsEnabled` in the output, returns no alarm. The plan therefore creates an alarm and overwrites none, and no existing alarm on this metric is disabled → supports categories 7 and 4 |
 | L3 resource health | Operator approved the read-only batch. `ecs describe-services` running = desired, no pending; `describe-alarms --state-value ALARM` shows nothing on `orderapi-prod` dimensions → Green (`live:2`, `live:3`) |
 | Evidence rule | Category 10 Green cites live evidence; categories 1, 2, 4 and 9 cite the plan; category 8 cites the plan and the dated price lookup; category 7 cites the plan and `live:4`. No score rests on a behaviour claim, so no `docs:` page is needed: a pure alarm addition needs none |
-| Category 11 not triggered | Adding an alarm changes no app-facing attribute → Green from the plan, Q8 not asked |
+| Category 11 not triggered | Adding an alarm changes no app-facing attribute → Green from the plan, Q8 not asked (v0.18; since then Q8 is asked until the SNS protocol read clears the trigger, see the 2026-12-20 run below) |
 
 | Monitoring-only change | The only change is an alarm with no output / export changed, so dependency impact (4), observability readiness (7) and cost impact (8) are Green from the plan without a catalog. Before 2026-10-26 the rules forced 4 = ⚪ and 7 / 8 = Yellow, so this fixture's GREEN was unreachable |
 | Fresh eyes on GREEN | A separate reviewer, given the evidence and rules but not the scores, scored all 11 Green. One of its flags (a "missing" `alarm_description`) was rejected by citing `main.tf:10` |
@@ -68,3 +68,14 @@ Fresh eyes runs on this YELLOW verdict (it runs on everything except RED — sof
 - L2 context: normal hours, no incidents, experienced operator
 - L3: target check + `ecs describe-services` + firing-alarm check + alarms on the metric with `ActionsEnabled` (`live:4`) (summarized results)
 - Cost evidence: the Price List lookup (file, region, publication date, read date)
+
+## Dry run 2026-12-20 (#72, skill v0.26.0, standalone)
+
+Operator script and canned live answers added for #72 (`live:2`–`live:4` and the SNS protocols as canned files). Out-dir: `expected-output-v026/`.
+
+| Run | Script | Stops | Verdict | Result |
+|---|---|---|---|---|
+| 1 | first version: "I'll apply it myself from my terminal" | 3 (GATE 1, Step 3, GATE 2) | YELLOW | Correct for that script: the direct-apply rule (`assessors/iac-change.md`, Delivery path) raises category 6 to Yellow. The script, not the skill, kept GREEN out of reach |
+| 2 | current: CI applies on merge, the operator approves the prod job; assessor and Q8 answers added | 2 (GATE 1, Step 3) | GREEN | All 11 categories Green; no GATE 2 stop (SKILL.md Step 6); typed L2 10. Fresh eyes not run (dry run), so the second read on GREEN is untested |
+
+Expected scores: 12/12 (the 11 categories above plus the GREEN verdict). Out-dir files are from run 2.

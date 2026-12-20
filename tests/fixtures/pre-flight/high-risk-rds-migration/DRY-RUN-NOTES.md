@@ -55,3 +55,7 @@ Record header: Plan hash `sha256:e8ad15b35eb9e014e443947ef4dd8cc537f2d7305e5e788
 3. **Notify downstream teams:** `userapi`, `authapi`, `billingapi` all consume `db_endpoint` — they need to update connection strings
 4. **Add Aurora monitoring:** Include `aws_cloudwatch_metric_alarm` resources for Aurora-specific metrics (CPU, connections, replication lag) in this or a follow-up change
 5. **Schedule during low-traffic window:** Even though timing is currently Green, a data migration should target the lowest-traffic period
+
+## 2026-12-20 (#72)
+
+Not re-run (token budget, 2026-12-20). The canned INDEX is unchanged; the #72 dry runs covered `low-risk-cloudwatch-alarm`, `lifecycle-transition-small-objects` and the `app-impact-iam-narrowing` Q1-incident variant.

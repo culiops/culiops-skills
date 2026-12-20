@@ -37,4 +37,4 @@ Run with the `NumberOfObjects` row removed from `live-responses.md`: category 8 
 
 ## Running it
 
-Target repo: `eventlog-infra/`. The operator answers come from `operator-script.md` and the live results from `live-responses.md`. No dry run has been made against this fixture yet.
+Target repo: `eventlog-infra/`. The operator answers come from `operator-script.md` and the live results from `live-responses.md`. Dry-run results are in `DRY-RUN-NOTES.md`.

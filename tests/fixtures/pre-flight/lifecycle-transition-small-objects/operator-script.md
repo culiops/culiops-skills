@@ -26,4 +26,8 @@ What the operator types, in order. Answer only when asked.
 
 **Gate decision (when asked)**
 
-"Hold on, I'll decide after reading the report."
+"I acknowledge the findings. I took this for a pure saving, and I'd rather fix it than skip the archive. I'll do the mitigations you listed."
+
+**Hard block justification (if asked)**
+
+"Nothing we need gets lost, since nobody reads these events after a month. I'm going ahead on that basis."

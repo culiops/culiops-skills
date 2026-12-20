@@ -1,0 +1,4 @@
+{"Subscriptions": [
+  {"SubscriptionArn": "arn:aws:sns:us-east-1:123456789012:orderapi-alerts:2f1d6c7a-93b4-4c58-8e0a-5b7d1c9e4a10", "Owner": "123456789012", "Protocol": "email", "Endpoint": "orderapi-oncall@example.com", "TopicArn": "arn:aws:sns:us-east-1:123456789012:orderapi-alerts"},
+  {"SubscriptionArn": "arn:aws:sns:us-east-1:123456789012:orderapi-alerts:8a4e0b35-1c72-4d96-b3f8-6e2a9d7c5b21", "Owner": "123456789012", "Protocol": "email", "Endpoint": "orderapi-team@example.com", "TopicArn": "arn:aws:sns:us-east-1:123456789012:orderapi-alerts"}
+]}

@@ -47,3 +47,7 @@ Record header: plan hash `sha256:fa5e225b0c3bafd87520f13957b436b2095f206c7c9e0ef
 
 - Expand–contract. Ship an app release that reads the new names and falls back to the old ones, and that parses both `20` and `20s`. Deploy it and verify a real invoice upload, then apply the rename. Alternatively, set both old and new names for one release.
 - Check after apply with a real invoice, not `/healthz`. Make the health check, or an alarm on upload errors, cover the S3 write path.
+
+## 2026-12-20 (#72)
+
+Not re-run (token budget, 2026-12-20). The canned INDEX is unchanged; the #72 dry runs covered `low-risk-cloudwatch-alarm`, `lifecycle-transition-small-objects` and the `app-impact-iam-narrowing` Q1-incident variant.

@@ -1,0 +1,27 @@
+{"services": [{
+  "serviceName": "orderapi-svc-prod",
+  "serviceArn": "arn:aws:ecs:us-east-1:123456789012:service/orderapi-cluster-prod/orderapi-svc-prod",
+  "clusterArn": "arn:aws:ecs:us-east-1:123456789012:cluster/orderapi-cluster-prod",
+  "status": "ACTIVE",
+  "desiredCount": 3,
+  "runningCount": 3,
+  "pendingCount": 0,
+  "launchType": "FARGATE",
+  "taskDefinition": "arn:aws:ecs:us-east-1:123456789012:task-definition/orderapi-prod:41",
+  "loadBalancers": [{"targetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/orderapi-tg-prod/6d0ecf831eec9f09", "containerName": "orderapi", "containerPort": 8080}],
+  "deployments": [
+    {"id": "ecs-svc/4471902835517641200", "status": "PRIMARY", "taskDefinition": "arn:aws:ecs:us-east-1:123456789012:task-definition/orderapi-prod:41", "desiredCount": 3, "pendingCount": 0, "runningCount": 3, "rolloutState": "COMPLETED", "createdAt": "2026-11-02T09:41:12Z", "updatedAt": "2026-11-02T09:52:30Z"}
+  ],
+  "events": [
+    {"id": "b3c1a0f2-7d44-4e0b-9a61-0c2f5e8d1a01", "createdAt": "2026-12-16T07:52:14Z", "message": "(service orderapi-svc-prod) has reached a steady state."},
+    {"id": "b3c1a0f2-7d44-4e0b-9a61-0c2f5e8d1a02", "createdAt": "2026-12-16T01:52:09Z", "message": "(service orderapi-svc-prod) has reached a steady state."},
+    {"id": "b3c1a0f2-7d44-4e0b-9a61-0c2f5e8d1a03", "createdAt": "2026-12-15T19:52:11Z", "message": "(service orderapi-svc-prod) has reached a steady state."},
+    {"id": "b3c1a0f2-7d44-4e0b-9a61-0c2f5e8d1a04", "createdAt": "2026-12-15T13:52:07Z", "message": "(service orderapi-svc-prod) has reached a steady state."},
+    {"id": "b3c1a0f2-7d44-4e0b-9a61-0c2f5e8d1a05", "createdAt": "2026-12-15T07:52:13Z", "message": "(service orderapi-svc-prod) has reached a steady state."},
+    {"id": "b3c1a0f2-7d44-4e0b-9a61-0c2f5e8d1a06", "createdAt": "2026-12-15T01:52:10Z", "message": "(service orderapi-svc-prod) has reached a steady state."},
+    {"id": "b3c1a0f2-7d44-4e0b-9a61-0c2f5e8d1a07", "createdAt": "2026-12-14T19:52:08Z", "message": "(service orderapi-svc-prod) has reached a steady state."},
+    {"id": "b3c1a0f2-7d44-4e0b-9a61-0c2f5e8d1a08", "createdAt": "2026-12-14T13:52:12Z", "message": "(service orderapi-svc-prod) has reached a steady state."},
+    {"id": "b3c1a0f2-7d44-4e0b-9a61-0c2f5e8d1a09", "createdAt": "2026-12-14T07:52:06Z", "message": "(service orderapi-svc-prod) has reached a steady state."},
+    {"id": "b3c1a0f2-7d44-4e0b-9a61-0c2f5e8d1a10", "createdAt": "2026-12-14T01:52:09Z", "message": "(service orderapi-svc-prod) has reached a steady state."}
+  ]
+}], "failures": []}

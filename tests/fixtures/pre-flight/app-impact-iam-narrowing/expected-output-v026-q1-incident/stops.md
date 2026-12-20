@@ -1,0 +1,3 @@
+STOP 1: GATE 1 — Is this an in-place Terraform change to the cartapi task-role policy (plan sha256:796bd22a...) in account 111122223333 / eu-west-1 / workspace prod, delivered by CI on merge, output root `.culiops/`, plan made with the default var-file and no -target / -refresh=false: correct?
+STOP 2: Step 3 prompt (L2 + Q8 + L3 batch) — Answer Q1-Q7 (with the Incident Context follow-up under Q1), iac-change.4, Q8 (where is the app source), and approve the 11-item read batch?
+STOP 3: GATE 2 — Verdict RED, soft block (categories 5, 7, 11 Red): acknowledge each Red finding with a reason and say which of the 8 mitigations you commit to, or abort?
