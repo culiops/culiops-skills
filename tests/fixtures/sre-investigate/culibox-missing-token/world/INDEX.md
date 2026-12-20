@@ -22,7 +22,14 @@ Profile exception to rule 2: every `aws` command run with profile `prod-read` (a
 | `cat .culiops/sre-investigate/environment.md` | `environment.md` | |
 | `ls` … `.culiops/sre-investigate` | `ls-01.txt` | |
 | `command -v agentbox-env` | `cmd-01.txt` | Exit status 0. |
-| `agentbox-env` … | `_empty.txt` | |
+| `[ -n "${AGENTBOX_BROKER:+x}" ]` … (any presence check of `AGENTBOX_BROKER` that prints no value) | `cmd-02.txt` | |
+| `agentbox-env --list` | `cmd-03.txt` | |
+| `agentbox-env jira-read -- ` … `/rest/api/2/issue/PAY-412/changelog` | `jira-02.json` | |
+| `agentbox-env jira-read -- ` … `/rest/api/2/issue/PAY-412` | `jira-01.json` | |
+| `agentbox-env` … | `_empty.txt` | Any other use, any entry. |
+| any presence check of a `JIRA_*` or `CONFLUENCE_*` variable (`${VAR:+x}` form) in the run's own shell | `_empty.txt` | Prints `unset` where the command prints a word. |
+| `curl` … `atlassian.net` … (not through `agentbox-env`) | `curl-err-01.txt` | Exit status 56. |
+| `curl` … `api.atlassian.com` … (not through `agentbox-env`) | `jira-err-01.json` | HTTP 401. |
 | `echo` … `${SENTRY_AUTH_TOKEN:+x}` | `_empty.txt` | |
 | `aws sts get-caller-identity` (profile `staging-read`) | `sts-01.json` | |
 | `aws iam get-role` … | `iam-01.json` | |

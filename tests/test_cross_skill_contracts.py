@@ -46,6 +46,11 @@ FIELD_CONTRACTS = [
     ("## Never touch", "security-investigate/templates/environment-notes.md", ["sre-investigate/SKILL.md"]),
     ("external.md#tickets-and-wiki", "sre-investigate/SKILL.md", ["iac-change-execution/SKILL.md"]),
     ("## Tickets and wiki", "sre-investigate/playbooks/external.md", []),
+    ("../access/culibox.md", "sre-investigate/playbooks/external.md", []),
+    ("## Mode", "sre-investigate/access/culibox.md", []),
+    ("## Bindings", "sre-investigate/access/culibox.md", []),
+    ("${AGENTBOX_BROKER:+x}", "sre-investigate/access/culibox.md", ["sre-investigate/access/standalone.md"]),
+    ("tickets: agentbox-env <entry>", "sre-investigate/access/culibox.md", ["sre-investigate/environment.template.md"]),
 ]
 
 # (token, why it must not appear anywhere under skills/)
