@@ -1,77 +1,72 @@
-# Investigation: payments-worker staging: refund jobs fail with a TypeError and fill the dead-letter queue
+# Investigation: payments-worker staging: refund jobs failing, dead-letter queue climbing
 
-Run: payments-worker-staging-20261025-0715 · Mode: Fast · Window: 2026-10-25 06:30–07:15 UTC (01:30–02:15 America/Bogota) · Onset: 06:24:51 UTC (01:24:51 America/Bogota)
-Access: staging-read: no listed write action allowed among the 7 that returned a row (all implicitDeny); ec2:AuthorizeSecurityGroupIngress, iam:CreateAccessKey and cloudformation:DeleteStack returned no row, so write capability is only partly checked (gap), and the role is not called read-only. prod-read: write capability unknown (gap): the SSO session expired, so the check could not run.
+Run: payments-worker-staging-20261025-0715 · Mode: Fast · Window: 06:00-07:15 UTC (01:00-02:15 local, America/Bogota) · Onset: 06:25 UTC (01:25 local); first error line 06:24:51 UTC (01:24:51 local)
+Access: staging-read: partly checked (gap): no listed action is allowed, but ec2:AuthorizeSecurityGroupIngress, iam:CreateAccessKey, cloudformation:DeleteStack returned no usable result; prod-read: write capability unknown (gap) (SSO session expired, credentials unusable); Kubernetes: none in use
 
 ## TL;DR
 
 | Field | Value |
 |---|---|
-| Cause | Task definition revision 19 (deployed 06:24:10 UTC, 01:24:10 local) fails every refund job with `TypeError: refund_amount() missing 1 required positional argument: 'currency'` at `payments_worker/handlers/refund.py` line 48. The likely code origin is "refunds: support partial refunds (#902)" in release v4.12.0. · label: Likely |
-| Weakest link | Rev 19 to PR #902 / v4.12.0 is not verified: the task definition read came back empty (no image tag) and the diff text was not read. The step from failed attempts to dead-lettered messages also rests on queue settings that came back empty. Both Likely. Confirmed parts: only rev 19 fails (738 identical errors, first at 06:24:51 UTC), the old revision shows none, and the DLQ went from 0 to 240. |
-| Impact | Staging only. Refund jobs have been failing since 06:24:51 UTC (01:24:51 local) and were still failing at 07:10; 240 jobs in `payments-worker-dlq`, rising about 24 per 5 minutes. **Prod is not determined**: the prod-read session expired, so nothing about prod was read. |
-| Severity | SEV4 (suggested) because it is staging and the severity scale rates staging SEV4 unless it blocks a release. Refunds are a core flow, so reconsider if prod runs the same release. The incident owner decides. |
-| Pattern | unclassified · 14-day pull returned 1 of 336 hourly points, the −7d window was empty, no alarm history · Assumed |
-| Recommended action | First find out whether prod runs the same release as staging: re-authenticate prod-read (see Gaps), then compare prod's current task definition image and its dead-letter queue. Then, for staging, decide between rolling back to the previous task definition revision (at the cost of also dropping the boto3 bump and anything else in rev 19) and correcting the `refund_amount()` call and releasing a fix. Redrive the dead-lettered jobs only after the fix, as a planned step. Check each with `pre-flight`. |
-| Time to cause | First Likely in wave 1 (TypeError on rev 19 right after the rollout); the full chain at Likely in wave 2. Confirmed not reached. Minutes not measured: no clock was available in this environment. |
+| Cause | The staging rollout of task definition revision 19 (reported as release v4.12.0, partial refunds, PAY-412) makes the refund handler fail with `TypeError: refund_amount() missing 1 required positional argument: 'currency'` at payments_worker/handlers/refund.py:48, so refund jobs fail and pile up in the dead-letter queue · label: Likely |
+| Weakest link | Revision 19 being release v4.12.0 / commit 6c1d0e2, and the failing messages being the ones in the dead-letter queue, are Likely: the task definition's image tag, the patch of refund.py and the queue's redrive policy were not readable (W2-Q4, W3-Q1). The trigger (the rollout) and the mechanism (the error on revision 19 only) are Confirmed. |
+| Impact | Staging refund jobs on revision 19 fail; dead-letter queue payments-worker-dlq went from 0 (06:20 UTC) to 240 (07:10 UTC), about 4.8 messages per minute, and was still rising at the last sample; non-production; prod not checked (see Gaps) |
+| Severity | SEV4 because staging only (`environment.md`: staging incidents are SEV4 unless they block a release); PAY-412 plans prod for 2026-10-27, so whether this blocks that release is for the incident owner. The incident owner decides. |
+| Pattern | unclassified · no alarm history and 1 of 336 hourly points returned (W1-Q6); shape: step in the failure arrival rate at about 06:25 · Assumed |
+| Recommended action | Hold the PAY-412 prod rollout. Have the release owner repair or roll back the refund handler in staging, then decide how to handle the roughly 240 messages already in the dead-letter queue (see Follow-ups). Re-authenticate the prod-read profile (the exact step is in Gaps) so that prod can be checked. |
+| Time to finding and cause | first finding 2.9 min after the run's first `date -u` (07:18:35 UTC, wave 1); first Likely 6.3 min (wave 2); the trigger and mechanism are Confirmed, the cause as a whole did not reach Confirmed |
 | Similar past incidents | none (no history yet) |
 
 ## Impact
 
-- **Symptom.** Refund-handler jobs raise the TypeError above and end up in `payments-worker-dlq`. The jobs queue is not backing up (0–9 visible messages in every 5-minute bucket, W1-Q4), so jobs are being picked up and failing, not waiting.
-- **Affected.** Staging, account 444455556666 (internal, non-production). DLQ visible messages: 0 in every bucket 05:30–06:20, 24 in the 06:25 bucket, 240 in the 07:10 bucket, with no drain (W1-Q4). 738 identical error lines from 06:24:51 to the end of the data (W2-Q1). The share of all jobs failing was not measured: no throughput metric was pulled and per-revision totals were not returned. Other handlers show no error lines carrying an `error` field in 03:00–07:15; lines logged without that field would not appear.
-- **Since / ongoing.** 06:24:51 UTC (01:24:51 local), 5 minutes before the 06:30 UTC you gave. Ongoing at 07:10 UTC (02:10 local).
-- **Is prod affected?** Not determined. The prod-read session is expired (Gaps G1), so no prod query ran and none was routed around. Prod is affected only if it runs the same release and receives refund jobs; neither was checked, so this is Assumed.
-- **Basis.** No SLO and no request-count metric exist in the environment file: queue depth against baseline (W1-Q4) and error lines (W1-Q6, W2-Q1). Confirmed for the staging failure; Assumed for traffic share and for prod.
-- **Third party in the path.** None known.
+Symptom: refund jobs in payments-worker (staging) raise a TypeError and end up in payments-worker-dlq. The dead-letter queue was 0 through the 06:20 UTC sample, 24 at 06:25 and rose 24 per 5 minutes to 240 at 07:10 (W1-Q5). 740 error lines matched in 06:00-07:15 (W1-Q8). The jobs queue stayed at 0-9 messages, the same range as before (W1-Q5), so jobs are being consumed and failing, not waiting.
+
+Affected: staging, refund jobs on revision 19 (the only error signature seen, W2-Q1); the share of all jobs that fail is not known, because no sent or deleted counts were read. Internal, non-customer-facing. Prod is not verified: the prod-read session had expired (W0-Q7); the ticket's plan (prod on 2026-10-27) suggests prod still runs the old release, which is a lead only (`Assumed`).
+
+Start and end: onset 06:25 UTC (first error 06:24:51, 29 seconds after the new tasks started at 06:24:22); ongoing at 07:10. Basis: `Assumed` (no SLO and no request or error metrics; footprint is dead-letter queue depth against the 05:30-06:00 baseline, W1-Q5). Third party in the path: none.
 
 ## Causal chain
 
-1. Trigger: ECS deployment `ecs-svc/2290457731864021954` of task definition `payments-worker:19` was created at 06:24:10 UTC (01:24:10 local); its tasks started at 06:24:22 UTC; the two old tasks stopped at 06:27:31 UTC; steady state at 06:28:52 UTC. · Confirmed · W1-Q1
-2. Mechanism: Rev 19 tasks raise `TypeError: refund_amount() missing 1 required positional argument: 'currency'` at `refund.py:48` on refund jobs. 738 identical lines, the first at 06:24:51 UTC (01:24:51 local), which is 41 s after the rollout was created and 29 s after its tasks started. The old revision (log field says 18) has no TypeError in 03:00–07:15, including the 3 minutes it ran beside the new tasks, and no earlier occurrence exists. Per-revision totals were not returned, so this split is failing counts only. · Confirmed (failures are on rev 19 only, and the onset follows the rollout start) · W1-Q6, W2-Q1
-   - Code origin: the newest release range v4.11.0 to v4.12.0 contains `6c1d0e2 refunds: support partial refunds (#902)`, which changes `payments_worker/handlers/refund.py` (14 lines), the file in the failing frame, plus a boto3 bump. The deployed ref could not be resolved and no patch was read, so this is a candidate on the failing path, not a verified diff. · Likely · W2-Q2, W2-Q3
-3. Symptom: refund jobs fail and the DLQ fills (0 to 240 between 06:20 and 07:10 UTC). The 738 error lines against 240 DLQ messages is about 3 attempts per dead-lettered message, which fits a redrive after roughly three receives. The redrive policy was not read, so that link is an inference. · DLQ rise: Confirmed (W1-Q4); failed attempts becoming those DLQ messages: Likely (W2-Q1, W3-Q1)
+1. Trigger: ECS rollout of task definition payments-worker:19 began at 06:24:10 UTC (2 new tasks at 06:24:22, 2 old tasks stopped at 06:27:31, completed 06:28:52; running 2 of 2, no failed tasks) · Confirmed · W1-Q1
+2. Mechanism: on revision 19 the refund handler raises `TypeError: refund_amount() missing 1 required positional argument: 'currency'` (payments_worker/handlers/refund.py:48): 738 occurrences, the first at 06:24:51.204 UTC; the old revision 18 logged none in the 3 hours before replacement (only 2 unrelated "SQS ReceiveMessage throttled, retrying" lines); the rollout was still in progress at the first error, so there is no clean stretch on the new revision to quote · Confirmed · W1-Q8, W2-Q1
+3. Code change behind it: release v4.12.0 (commit 6c1d0e2 "refunds: support partial refunds (#902)") changed payments_worker/handlers/refund.py (14 lines), and revision 19 is taken to be that release because PAY-412 says so; the image tag and the patch were not readable · Likely · W2-Q2, W3-Q1, W2-Q4
+4. Symptom: the failing refund jobs reach payments-worker-dlq, which rose from 0 to 240 between 06:20 and 07:10 at about 4.8 per minute; the link is by timing and rate, since the redrive policy and message IDs were not read · Likely · W1-Q5, W1-Q8
 
-Alternatives, in rank order:
-- H3, upstream producer began sending refund messages without a currency: Assumed, not ruled out. The producer is unknown, per-revision totals are missing, and it is not shown that the old tasks received any refund job in the overlap. It fits worse than the deploy (onset 41 s after the worker rollout; `refund.py` changed in the newest release). (W2-Q1)
-- Ruled out: H2, a scheduled job near 06:24, because no EventBridge rule or Scheduler schedule is listed in the default bus and group (W2-Q4); H4, capacity or task churn, because running 2 of 2, no failed tasks and steady state at 06:28:52 (W1-Q1; the stopped-task detail was unreadable); H5, provider timeout or outage, because the `error` breakdown over 03:00–07:15 holds only the TypeError and two old-revision throttle lines (W2-Q1; lines without an `error` field are not covered).
-- Noted, not a hypothesis: two `SQS ReceiveMessage throttled, retrying` lines on the old revision, the first at 03:12:07 UTC (22:12 local, previous day), three hours before the onset and absent from rev 19. They are not onset-aligned.
+Ruled out: a downstream or third-party failure (the only two error groups in 03:00-07:15 are the TypeError and the throttle line, no timeout or provider error, W2-Q1); a scheduled job or action near 06:24 (all schedule and scaling listings empty, W1-Q3, W1-Q4; low trust, see Gaps); an image-pull, placement or capacity failure (2 of 2 running, 0 failed tasks, rollout COMPLETED, W1-Q1).
+
+Still standing: producers sending refund jobs the worker cannot complete (the ticket says callers were updated) · Assumed · not tested: the error is raised at the worker's own call, which points at the worker, but the file content was unreadable (W3-Q1).
 
 ## Gaps
 
 | Gap | Impact on claims | How a human could fill it |
 |---|---|---|
-| G1: prod-read SSO session expired ("Token has expired and refresh failed"); no identity, no write check, no prod reads | "Is prod affected?" cannot be answered from prod data; everything about prod is Assumed | `! aws sso login --profile prod-read` |
-| G2: `SENTRY_AUTH_TOKEN` is unset | no Sentry issues, first-seen times or release tags; error-tracker corroboration is missing (the staging log evidence is unaffected) | set the `SENTRY_AUTH_TOKEN` environment variable (name only, a read-only token) in the shell that runs this session |
-| G3: staging-read write check partial (3 of 10 fixed actions returned no row; 3 unrequested rows returned) | the Access line cannot say "read-only confirmed" | re-run the simulation, or ask the account owner to confirm the role is read-only |
-| G4: stopped-task list came back empty although a service event names two stopped tasks 48 minutes earlier | the replaced tasks' revision, stop code and exit codes are unknown; "old revision" is presumed from the event and the log field | read it within an hour of a rollout, or from the task definition history |
-| G5: recurrence unclassified (1 of 336 hourly points, −7d empty, no alarm history) | a schedule or an earlier occurrence cannot be excluded from history alone | give the name of a DLQ or job-failure alarm, or metrics with full retention |
-| G6: CloudTrail returned nothing for a window that contains a deployment | who or what started the 06:24:10 deployment is unknown; "nobody changed anything" is not concluded | rerun without the resource-name filter over 06:15–06:30, or ask the deployment pipeline owner |
-| G7: task definition read came back empty (no image tag, no previous revision number, no variable names) | PR #902 / v4.12.0 is a candidate only, which caps the cause at Likely | read the image tag of `payments-worker:19` and of the previous revision, or ask the deploy owner which release went out at 06:24 UTC |
-| G8: queue redrive settings unread; per-revision totals not returned | the step from failed attempts to DLQ messages is Likely; H3 stays open | read the jobs queue's redrive settings; count lines per revision including lines with no `error` field |
-
-Open items need your input.
+| prod-read SSO session expired (W0-Q7); prod not read | "Is prod affected?" is unanswered from data; prod unaffected is `Assumed` from the ticket's plan | `! aws sso login --profile prod-read`, then a read-only check of prod's service revision and dead-letter queue depth |
+| prod-read write-check not run; staging-read write-check partly checked (W0-Q8, W0-Q9) | no claim that either profile is read-only; no allowed write action seen on staging-read | the role owner confirms the permission set is read-only |
+| SENTRY_AUTH_TOKEN unset (W0-Q10) | no error-tracker view (first seen, release tag, counts) | export the variable `SENTRY_AUTH_TOKEN` (read-only token) |
+| Confluence: no binding, CONFLUENCE_* variables unset (W0-Q10) | no runbook or past-incident search | bind or export a Confluence read token |
+| ECS list-tasks, describe-task-definition (:19, :18) and CloudTrail UpdateService returned empty bodies (W1-Q2, W2-Q4, W3-Q2, W2-Q3) | task-to-revision map, image tags, awslogs-group and who started the deployment unknown; revision 19 = v4.12.0 is `Likely`; the empty schedule listings are low trust | read the task definitions and the deploy trigger in the console or with a role that can |
+| Compare printed no patch and the contents read printed nothing (W3-Q1) | the call at refund.py:48 and the `refund_amount` signature are unread | read refund.py at tag v4.12.0 and the patch of commit 6c1d0e2 |
+| Per-revision job totals not counted (W2-Q1) | failure rate per revision not computable; the split is by counts | count all log lines per revision |
+| Redrive policy and message IDs of the dead-letter queue not read | errors-to-DLQ link rests on timing (`Likely`) | the queue owner reads the redrive policy and matches one DLQ message ID to a logged message_id, without redriving |
+| Peer orders-api not readable (W1-Q1); no IaC repo configured | shared-cluster cause untested; infrastructure history not read | read the peer's state; add the IaC repo under `code:` in `environment.md` |
+| Recurrence not classifiable: no alarm history, 1 of 336 hourly points (W1-Q6) | pattern `unclassified`; first-time or recurring unknown | alarm history for a dead-letter-queue alarm, if one exists |
 
 ## To confirm, a human would…
 
-1. Read the image tag (or digest) of task definition `payments-worker:19` and of the previous revision, and check that they correspond to v4.12.0 and v4.11.0 (or to a commit containing PR #902). A match ties the code change to the rollout and supports upgrading the cause to Confirmed; a mismatch sends the search elsewhere in the release.
-2. Open the patch of PR #902 for `payments_worker/handlers/refund.py` around line 48 and look for a changed `refund_amount()` signature (a new `currency` parameter) or a call site that was not updated. That would confirm the mechanism.
-3. Read the jobs queue's redrive settings (maximum receive count, visibility timeout) and have its owner look at a few dead-lettered messages. They should be refund jobs, and their count should be close to the error count divided by the maximum receive count. Receiving messages hides them from consumers for the visibility timeout, so this needs the owner's care.
-4. After re-authenticating prod-read, read which task definition and release prod's payments-worker runs, the depth of prod's dead-letter queue and whether prod's log group shows the same TypeError. Or ask the prod owner. This is the answer to "is prod affected?".
-5. Ask the team that produces `payments-worker-jobs` whether any change to the refund message format shipped around 06:24 UTC. A yes would revive H3; a no keeps the deploy as the lead.
-6. Ask the deployment pipeline owner (or read CloudTrail without the resource filter) who started the 06:24:10 deployment and from which commit.
-7. After setting `SENTRY_AUTH_TOKEN`, compare the `payments-worker` project's first-seen time and release tag for this TypeError with the 06:24:51 UTC onset.
+1. Check prod: which task definition revision payments-worker runs there and whether payments-worker-dlq is flat. A prod service still on the previous release with a flat queue confirms that prod is unaffected; a new revision or a rising queue means it is affected.
+2. Read payments_worker/handlers/refund.py at tag v4.12.0 around line 48 and the diff of commit 6c1d0e2. A call to `refund_amount` that omits `currency` confirms the code cause; a call that passes it points at the message content instead (the producers).
+3. Open task definition payments-worker:19 and confirm its image is the v4.12.0 build. A different tag removes the release attribution.
+4. Ask the queue owner to read the dead-letter queue's redrive policy and compare the ID of one dead-lettered message with a logged failing message ID (for example msg-7c1d), without redriving anything. A match confirms the errors-to-queue link.
+5. Ask the PAY-412 owner whether this staging failure blocks the planned prod rollout; that settles the severity.
 
 ## Follow-ups
 
-Prose only. Each is a candidate for a human, to be checked with `pre-flight` before it is applied.
-
 | Kind | Item |
 |---|---|
-| Fix | Either return the staging service to the previous task definition revision, at the cost of losing everything else in rev 19 (including the boto3 bump), or correct the `refund_amount()` call in the refund handler and release a fix. After the fix, plan a redrive of the dead-lettered refund jobs; redriving earlier would only send them through the same failure again. |
-| Prevention | Consider making a deployment fail and roll back on its own when the queue's failures climb right after a rollout (for example an ECS deployment rollback tied to an alarm on dead-letter depth), at the cost of an extra alarm to tune and a slower rollout. Consider a test that calls the refund path with a real job payload before release. |
-| Observability gap | No alarm on dead-letter depth was known, so this was noticed by a person at about 06:30 UTC, six minutes after it started. Log lines carry `task_def_revision` but no release version, and per-revision totals cannot be counted from lines without an `error` field. The Sentry token and the prod session were unavailable during the incident. |
+| Fix | Have the release owner repair the refund call so that it passes the new currency value, or roll staging back to the previous task definition revision; a rollback removes the partial-refund feature from staging until the repair ships. The messages already in the dead-letter queue were rejected for this reason: whether to replay them afterwards is a decision for the queue owner, because a replay repeats side effects if any refund was partly applied. Assess the change with `pre-flight` before it is applied. |
+| Prevention | Hold the PAY-412 prod rollout until the refund path passes in staging. Add a test that drives the refund handler with the new signature before release. Consider a dead-letter-queue depth alarm if none exists (this run found no alarm). |
+| Observability gap | No per-revision success and failure counts for jobs; no readable error tracker (token unset); the task and task-definition reads returned nothing, so the deployed image could not be tied to a release. |
 
 ## Cost
 
-20 queries · 0.218 GB of logs (two Insights queries, each reported 0.109 GB with identical statistics, counted separately) · 8 CloudWatch metric requests · no other metered units · well under $0.01 in metered charges at list prices (not re-checked this run)
+7 queries (plus 37 free control-plane reads) · 0.218 GB of logs · 9 metric requests · no other metered units · about $0.001 in metered charges (list prices, not verified)
+

@@ -76,7 +76,7 @@ code:
       path: </absolute/path/to/clone>
 ```
 
-If your tickets are readable through a read-only MCP server or an API, name the route here (variable names only): `tickets: <route and token_env>`.
+If your tickets are readable through a read-only MCP server or an API, name the route here (variable names only): `tickets: <route and token_env>`. Without it, Jira and Confluence read `JIRA_URL`, `JIRA_USERNAME`, `JIRA_API_TOKEN` and `CONFLUENCE_URL` (ending in `/wiki`), `CONFLUENCE_USERNAME`, `CONFLUENCE_API_TOKEN`; names given here win. Classic and scoped tokens: the Tickets and wiki section of the external playbook. Inside Culibox with more than one Atlassian token entry for an app, name the one to use: `tickets: agentbox-env <entry>`.
 
 ## Core flows
 

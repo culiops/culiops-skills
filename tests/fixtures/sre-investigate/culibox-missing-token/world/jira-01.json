@@ -1,0 +1,23 @@
+{
+ "id": "48211",
+ "key": "PAY-412",
+ "fields": {
+  "summary": "Roll out payments-worker v4.12.0 (partial refunds)",
+  "status": {
+   "name": "In Progress"
+  },
+  "resolution": null,
+  "resolutiondate": null,
+  "created": "2026-10-20T09:12:44.000+0000",
+  "updated": "2026-10-25T06:20:03.000+0000",
+  "labels": [
+   "release"
+  ],
+  "components": [
+   {
+    "name": "payments-worker"
+   }
+  ],
+  "description": "Roll out payments-worker v4.12.0, which adds partial refunds.\n\nPlan: staging on 2026-10-25, prod on 2026-10-27 after a two-day soak.\n\nThe refund handler now takes a currency argument; callers were updated in the same release."
+ }
+}

@@ -159,7 +159,7 @@ Rules for all lanes:
   - A failed success criterion stops the run, as today.
   - In the dev lane, each phase gets its own `[D1]` (H2).
 - **Observation window** (staging → prod): no stop of its own. Light lane: prod's `[B]` comes once staging's success criteria pass. Full lane: see Staging-first.
-- **No other stops**, except hard-gate stops and H2 approval of a further mutation (for example a merge the skill would do). GATE 5 and the standalone offers are removed. `[B]` / `[F4]` may carry one optional heads-up line (change-comms). The final message ends with one `Next:` line: commit the record, and draft the result or ticket-close message with change-comms.
+- **No other stops**, except hard-gate stops and H2 approval of a further mutation (for example a merge the skill would do). GATE 5 and the standalone offers are removed. `[B]` / `[F4]` may carry one optional heads-up line (change-comms). The final message ends with one `Next:` line: commit the record, and draft the result or ticket-close message with change-comms; after a direct apply, also push the applied commit and merge it to the default branch (SKILL.md Step 5b, Final message).
 - **Soft stops: `[F1]` and `[F3]` only.** The operator may waive one explicitly; the LLM never waives a stop. Record each waiver under `Waived:`. The waiver procedure is in SKILL.md.
   - Waived `[F1]`: run the read batch without asking.
   - Waived `[F3]`: show the diff, the target and the plan command at `[F4]` instead. The recorded waiver is the opt-in for the plan command, so the plan runs without a stop. One waiver covers every phase of the run unless the operator says otherwise. H1 still stops a target mismatch.

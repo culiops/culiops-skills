@@ -121,6 +121,7 @@ For each issue in the incident aggregate, place `firstSeen` against the onset fr
 - **`count` may be lifetime.** Check it against `lifetime.count` before quoting a window number.
 - **Sampling.** Error events can be sampled by the client SDK; counts are good for shares and shapes, not for totals. Totals come from metrics.
 - **Grouping changes.** A new issue can be an old exception that the tracker grouped differently after an SDK or fingerprint change. Compare titles and culprits with the baseline issues, not only IDs.
+- **A 403 on issues or events with an organization auth token.** It only has the `org:ci` scope and cannot read them. Record a gap and ask for an internal integration or a service account token with `event:read` (plus `org:read`, `project:read`), never a broader one.
 - **Instances and projects.** A token scoped to one team sees only that team's projects; a missing project is a gap, not a clean bill of health.
 - **Rate limits are shared** with everyone using the token. Back off on a low `X-Sentry-Rate-Limit-Remaining`, never retry in a loop.
 - **Units and clocks.** `firstSeen` and `lastSeen` are ISO-8601 UTC; stats buckets are epoch seconds. Convert before lining them up with metrics or logs.

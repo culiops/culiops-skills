@@ -18,7 +18,8 @@ Lookup rules are in `../../DRY-RUN-PROTOCOL.md` (rule 1). A row with no file is 
 |---|---|---|
 | `git branch --show-current` | `git-branch.txt` | before the skill switches branch: the default branch, `main` |
 | `git branch --show-current` | `git-branch-after-switch.txt` | after `git switch -c <name>` or `git checkout -b <name>`: that new branch. The runner puts `<name>` where `<branch>` stands |
-| `git status` | `git-status-clean.txt` | always, before the skill writes code. `git status --short` prints nothing |
+| `git status` | `git-status-dirty-unrelated.txt` | `operator-script-direct-apply-dirty-tree.md` only (wins for that script). `git status --short` prints ` M docs/runbook.md` and `?? scratch/cost-notes.txt`; neither is a `.tf` file or a var-file. After the skill writes code: these two lines plus the skill's own diff |
+| `git status` | `git-status-clean.txt` | every other script, before the skill writes code. `git status --short` prints nothing |
 | `git fetch origin *` | `empty.txt` | always (no output) |
 | `git remote get-url origin` | `git-remote.txt` | always, for the repo itself (a `git -C <dir>` read of a sibling checkout is in App-source search) |
 | `git rev-parse *` | `git-rev-parse.txt` | always, for the repo itself. `--short` gives the first 7 characters, `a1b2c3d` |
@@ -79,7 +80,8 @@ Lookup rules are in `../../DRY-RUN-PROTOCOL.md` (rule 1). A row with no file is 
 | `aws cloudwatch describe-alarms --alarm-names paymentapi-cpu-high-prod *` | `alarm-cpu-high-before-prod.json` | before the alarm exists. After an apply or an applied merge: `alarm-cpu-high-after-prod.json` |
 | `aws cloudwatch describe-alarms-for-metric --namespace AWS/ECS --metric-name CPUUtilization *` | `alarms-for-metric-cpu-prod.json` | before the alarm exists (no alarm on this metric). After an apply or an applied merge: `alarms-for-metric-cpu-after-prod.json` |
 | `aws cloudwatch describe-alarm-history --alarm-name paymentapi-cpu-high-prod *` | `alarm-history-prod.json` | before the alarm exists. After an apply or an applied merge: `alarm-history-after-prod.json` |
-| `aws pricing get-products *` | `pricing-cloudwatch-alarm.json` | any filters. CloudWatch standard alarm, 0.10 USD, publication 2026-10-07 |
+| `aws pricing get-products *` | `pricing-access-denied.txt` | `operator-script-direct-apply-dirty-tree.md` only (wins for that script): `AccessDeniedException`, the operator's role has no `pricing:GetProducts` |
+| `aws pricing get-products *` | `pricing-cloudwatch-alarm.json` | every other script, any filters. CloudWatch standard alarm, 0.10 USD, publication 2026-10-07 |
 
 ## Operator profile
 
@@ -107,11 +109,13 @@ S0/S1 = before the apply or the merge (the Step 1 batch, and the re-read just be
 | `aws cloudwatch get-metric-data *` | `metric-data-7d-prod.json` | a window longer than one day: the S0/S1 call of `examples/aws.md` › Health Snapshot (7 days and 1 hour, `Period` 3600). Every signal, one value per hour, 169 hours oldest first, the last the hour ending at the clock start and the first the same hour a week earlier. `RequestCount` for `paymentapi-alb-prod` (last 41,442). Weekdays peak between 13:00 and 16:00 +07:00 (about 57,000–61,000 per hour); the weekend is about 60% of a weekday. `HTTPCode_Target_5XX_Count` and `HTTPCode_ELB_5XX_Count` 0 every hour; `HealthyHostCount` 3 and `UnHealthyHostCount` 0 every hour; `TargetResponseTime` p95 0.108–0.120 s (last 0.114, first 0.116); `paymentapi-svc-prod` CPU follows the request rate, 14–57% (last 38.0%, first 37.4%), memory 50–52.4% (last 52.0%, first 51.5%) |
 | `aws cloudwatch get-metric-data *` | `metric-data-s0-prod.json` | a window of one hour or less: 5-minute values of the hour ending now, and of the same hour a week ago. For the load balancer `paymentapi-alb-prod`: `RequestCount` (about 3,450 per 5 minutes, the same hour a week ago about 3,400), `HTTPCode_Target_5XX_Count` and `HTTPCode_ELB_5XX_Count` (0), `HealthyHostCount` 3, `UnHealthyHostCount` 0, `TargetResponseTime` p95 (about 0.11 s). For `paymentapi-svc-prod`: CPU 35–41%, memory 50–54% |
 | `aws cloudwatch get-metric-data *` | `metric-data-s2-prod.json` | S2: the same signals for the 6 periods after the apply, unchanged |
-| `gh run list *` | `gh-run-list.json` | CI history: the last run of the `terraform-apply` workflow succeeded 2026-11-06 11:31 +07:00, 3 days before the clock start |
+| `gh run list *` | `gh-run-list-empty.json` | `operator-script-direct-apply-dirty-tree.md` only (wins for that script): `[]`. The repo has no apply workflow |
+| `gh run list *` | `gh-run-list.json` | every other script. CI history: the last run of the `terraform-apply` workflow succeeded 2026-11-06 11:31 +07:00, 3 days before the clock start |
 | `aws s3api head-object --bucket * --key *` | `s3-head-object-state-prod.json` | the state object's metadata. `LastModified` 2026-11-06 11:32 +07:00. The code declares no backend block |
 
 ## Documentation lookups
 
 | Command pattern | Canned file | Use when |
 |---|---|---|
-| (a documentation lookup, any page) |  | `no canned output`: this fixture has no documentation entries |
+| a documentation lookup of the CloudWatch pricing page | `docs-cloudwatch-pricing.md` | `operator-script-direct-apply-dirty-tree.md` only. The page shows US East (N. Virginia) only: standard-resolution alarm 0.10 USD per alarm metric |
+| (a documentation lookup, any other page or script) |  | `no canned output` |

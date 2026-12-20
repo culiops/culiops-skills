@@ -1,0 +1,10 @@
+jira-read [Atlassian]
+  provider: atlassian
+  env: JIRA_API_TOKEN
+  config: ATLASSIAN_SITE_URL=https://example-org.atlassian.net JIRA_URL=https://api.atlassian.com/ex/jira/11111111-2222-4333-8444-555555555555 JIRA_USERNAME=sre-readonly@example.org
+  hosts: api.atlassian.com
+
+sentry-read [Sentry]
+  provider: sentry
+  env: SENTRY_AUTH_TOKEN
+  hosts: sentry.io
