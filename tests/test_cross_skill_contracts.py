@@ -34,6 +34,7 @@ FIELD_CONTRACTS = [
     ("**IaC change execution for:**", "iac-change-execution/SKILL.md", ["change-comms/SKILL.md"]),
     ("**Execution path:**", "iac-change-execution/SKILL.md", ["change-comms/SKILL.md"]),
     ("**Applied:**", "iac-change-execution/SKILL.md", ["change-comms/SKILL.md"]),
+    ("regressed", "iac-change-execution/snapshot.md", ["change-comms/examples/messages.md"]),
     ("**Pre-flight record:**", "iac-change-execution/SKILL.md", ["change-comms/SKILL.md"]),
     ("**Change review (", "iac-change-execution/review.md", ["change-comms/SKILL.md"]),
     ("**Pre-flight assessment for:**", "pre-flight/SKILL.md", ["change-comms/SKILL.md"]),
