@@ -17,7 +17,7 @@ All Green:
 - Reversibility: Green (`plan:` a pure addition of an alarm; no behaviour claim needed)
 - Change velocity: Green (first change in 7+ days)
 - Dependency impact: Green (`plan:` every changed resource is not-app-facing and no output / export changes)
-- Timing context: Green (normal hours, no freeze, no incidents)
+- Timing context: Green (normal hours, no freeze, no incidents; since #71 Green also needs Q3's on-hand answer `yes`, which this fixture has no operator script to give yet, see #72)
 - Operator familiarity: Green (experienced with this service and Terraform)
 - Observability readiness: Green (`plan:` the change only adds a notify-only alarm; `live:4` finds no existing alarm on this metric, so the plan creates an alarm and overwrites none. Confirming it exists and is enabled is a post-apply step)
 - Cost impact: Green (`plan:` the only new resource is an alarm; priced from the AWS Price List file for `us-east-1`, publication 2026-10-07, read 2026-10-27: `CW:AlarmMonitorUsage` standard resolution, 0.10 USD per alarm)

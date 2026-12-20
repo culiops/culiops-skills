@@ -21,7 +21,7 @@ Multiple Reds:
 - Reversibility: **Red + HARD BLOCK** (data migration — old RDS instance destroyed with data; whether a final snapshot is taken depends on `skip_final_snapshot` in state, which this plan doesn't show → `UNVERIFIED`)
 - Change velocity: Yellow (2 changes in last 7 days — recent schema migration)
 - Dependency impact: **Red** (3 downstream services have hard dependency on this database)
-- Timing context: Green (normal hours, no freeze, no incidents)
+- Timing context: Green (normal hours, no freeze, no incidents; since #71 Green also needs Q3's on-hand answer `yes`, which this fixture has no operator script to give yet, see #72)
 - Operator familiarity: Yellow (first time migrating RDS to Aurora)
 - Observability readiness: Yellow (RDS alarms exist but no Aurora-specific alarms in the plan)
 - Cost impact: Yellow (Aurora pricing differs from RDS — moderate cost change)
