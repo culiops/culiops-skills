@@ -6,7 +6,7 @@
 ## Draft
 
 ```text
-*✅ Done: orders-api RDS orders-db resize (prod)*
+*⏸ Applied, verification pending: orders-api RDS orders-db resize (prod)*
 Completed <TODO: apply date> 15:05 ICT: orders-db resized from db.t3.medium to db.t3.large. Ticket: OPS-123
 Verified: pending
 ```
@@ -19,7 +19,7 @@ Verified: pending
 | Environment | prod | `record: .culiops/iac-change-execution/orders-api-resize-rds-20261027-1015.md#header` |
 | What | Resize RDS orders-db from db.t3.medium to db.t3.large | `record: .culiops/iac-change-execution/orders-api-resize-rds-20261027-1015.md#header` |
 | Execution path | PR (record Outcome `completed` means the PR was created, not applied; not used as the outcome) | `record: .culiops/iac-change-execution/orders-api-resize-rds-20261027-1015.md#header` |
-| Apply outcome | success (Done, ✅) | `operator-supplied` |
+| Apply outcome | applied, nothing checked (⏸ Applied, verification pending) | `operator-supplied` |
 | Apply time | 15:05 | `operator-supplied` |
 | Apply date | <TODO: apply date> | `operator-supplied (not given)` (the operator gave a time with no date) |
 | Timezone | ICT | `operator-supplied` |

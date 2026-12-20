@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import fcntl
+import gzip
 import io
 import json
 import os
@@ -117,6 +118,11 @@ def staging_entries():
 
 def mode(p):
     return stat.S_IMODE(os.stat(str(p)).st_mode)
+
+
+def sealed_or_gone(d):
+    """A fetch that stored nothing leaves no empty dataset dir (#48); one that stored data seals it 0555."""
+    return not d.exists() or mode(d) == 0o555
 
 
 def count_rows(d):
@@ -562,7 +568,7 @@ def test_run_that_dies_without_verifying_still_charges_what_is_on_disk(env, cap,
     code, out, err = go(cap)
     assert code == 143
     assert [e["bytes"] for e in ledger()] == [200]
-    assert fetched_keys(ds_dir()) == [] and staging_entries() == [] and mode(ds_dir()) == 0o555
+    assert fetched_keys(ds_dir()) == [] and staging_entries() == [] and sealed_or_gone(ds_dir())
 
 
 def test_credentials_are_exported_for_every_batch(env, cap, capsys, monkeypatch):
@@ -708,7 +714,7 @@ def test_staging_empty_after_sigterm(env, capsys, monkeypatch, sig, code):
             proc.kill()
     assert proc.returncode == code, (out, err)
     assert staging_entries() == []
-    assert mode(ds_dir()) == 0o555 and mode(state() / "staging") == 0o300
+    assert sealed_or_gone(ds_dir()) and mode(state() / "staging") == 0o300
     assert ledger() == []
 
 
@@ -732,7 +738,7 @@ def test_staging_empty_after_conversion_failure(env, cap, capsys, monkeypatch):
     monkeypatch.setattr(cli_fetch.convert, "to_parquet", boom)
     code, out, err = go(cap)
     assert code == 4 and "conversion failed (exit 4)" in err
-    assert staging_entries() == [] and mode(ds_dir()) == 0o555
+    assert staging_entries() == [] and sealed_or_gone(ds_dir())
     assert len(ledger()) == 1                      # the bytes were downloaded, so they are charged
     assert fetched_keys(ds_dir()) == []
 
@@ -746,7 +752,7 @@ def test_duckdb_error_exit_4(env, cap, capsys, monkeypatch):
     monkeypatch.setattr(cli_fetch.convert, "to_parquet", boom)
     code, out, err = go(cap)
     assert code == 4 and "duckdb" in err and "exit 4" in err
-    assert staging_entries() == [] and mode(ds_dir()) == 0o555
+    assert staging_entries() == [] and sealed_or_gone(ds_dir())
 
 
 def test_converted_line_reports_dropped_columns_and_skipped_lines(env, cap, capsys):
@@ -995,8 +1001,8 @@ def test_append_failure_removes_the_new_part(env, cap, capsys, monkeypatch):
     monkeypatch.setattr(cli_fetch, "_append_fetched", boom)
     code, out, err = go(cap)
     assert code == 2 and "No space" in err
-    assert [p for p in os.listdir(str(ds_dir())) if p.endswith(".parquet")] == []
-    assert staging_entries() == [] and mode(ds_dir()) == 0o555
+    assert not ds_dir().exists() or [p for p in os.listdir(str(ds_dir())) if p.endswith(".parquet")] == []
+    assert staging_entries() == [] and sealed_or_gone(ds_dir())
     assert len(ledger()) == 1                                       # the bytes were still paid for
 
 
@@ -1041,7 +1047,7 @@ def test_dataset_dir_sealed_when_interrupted_right_after_creation(env, cap, caps
     monkeypatch.setattr(cli_fetch.paths, "private_subdir", _after_first(cli_fetch.paths.private_subdir, 2, stop))
     code, out, err = go(cap)
     assert code == 143
-    assert mode(ds_dir()) == 0o555 and staging_entries() == []
+    assert sealed_or_gone(ds_dir()) and staging_entries() == []
 
 
 def _after_first(real, n, boom):
@@ -1091,6 +1097,19 @@ def test_signal_after_the_download_still_charges_and_stores_the_batch(env, cap, 
     assert staging_entries() == [] and mode(ds_dir()) == 0o555
 
 
+def test_charge_happens_before_the_readability_probe(env, cap, capsys, monkeypatch):
+    """The probe decompresses every file; a second signal inside it must not leave bytes uncharged."""
+    keys = alb10(env, capsys)
+
+    def second_signal(p):
+        raise cli_fetch._Interrupted(130)
+
+    monkeypatch.setattr(cli_fetch.convert, "read_problem", second_signal)
+    code, out, err = go(cap)
+    assert code == 130, (out, err)
+    assert [e["bytes"] for e in ledger()] == [sum(sizes(env, keys))]
+
+
 def test_summary_charged_matches_the_ledger_when_conversion_fails(env, cap, capsys, monkeypatch):
     keys = alb10(env, capsys)
 
@@ -1115,3 +1134,101 @@ def test_final_line_has_true_verified_and_charged_totals(env, cap, capsys, monke
     m = re.fullmatch(r"fetched 9 files (\d+\.\d) MB verified; charged (\d+\.\d) MB; skipped 0 present; data: \S+; sample: 1/1", line)
     assert m, line
     assert ledger()[0]["bytes"] == sum(sizes(env, keys)) - 1
+
+
+# ---- one unreadable object does not fail the batch (#44) ----------------------------------------
+
+def alb10_one_corrupt(env, capsys, nth=1):
+    """Like alb10, but object `nth` is a truncated gzip. It is cut BEFORE the inventory, so its listed
+    size equals what s5cmd copies: it passes size verification and only fails to convert."""
+    keys = sorted(gf.make(env.root, "alb", DAY, hours=range(1, 6)))
+    p = env.root / BUCKET / keys[nth]
+    p.write_bytes(p.read_bytes()[:-6])
+    inventory(capsys, "alb", "2026-03-09", "2026-03-10")
+    return keys
+
+
+def test_one_unreadable_object_is_skipped_reported_and_charged(env, cap, capsys):
+    keys = alb10_one_corrupt(env, capsys)
+    code, out, err = go(cap)
+    assert code == 0, (out, err)
+    first = [l for l in out.splitlines() if l.startswith("fetched ")][0]
+    assert "skipped 1 unreadable" in first and first.startswith("fetched 9 files")
+    assert keys[1] in out                                     # named, so the reader can list it as a gap
+    assert count_rows(ds_dir()) == 27                         # the other 9 files converted (3 rows each)
+    assert ledger()[0]["bytes"] == sum(sizes(env, keys))      # the unreadable bytes stay charged
+    recs = [json.loads(l) for l in (ds_dir() / "fetched.jsonl").read_text().splitlines()]
+    assert sorted(r["key"] for r in recs) == keys             # all 10 are recorded ...
+    assert [r["key"] for r in recs if r.get("unreadable")] == [keys[1]]   # ... one flagged
+    assert staging_entries() == [] and mode(ds_dir()) == 0o555
+
+
+def test_a_size_limit_skip_is_reported_apart_from_a_corrupt_file(env, cap, capsys, monkeypatch):
+    # one truncated gzip and one that decompresses past the per-file limit: both are set aside, but the
+    # summary and the fetched.jsonl record must tell them apart, or the limit reads as corruption
+    keys = sorted(gf.make(env.root, "alb", DAY, hours=range(1, 6)))
+    corrupt, huge = keys[1], keys[2]
+    normal = gzip.decompress((env.root / BUCKET / keys[0]).read_bytes())
+    (env.root / BUCKET / huge).write_bytes(gf._gz((normal.decode() * 50)))
+    p = env.root / BUCKET / corrupt
+    p.write_bytes(p.read_bytes()[:-6])
+    inventory(capsys, "alb", "2026-03-09", "2026-03-10")
+    monkeypatch.setattr(convert, "MAX_DECOMPRESSED_BYTES", len(normal) * 2)
+    code, out, err = go(cap)
+    assert code == 0, (out, err)
+    assert "skipped 2 unreadable" in out
+    line = {k: [l for l in out.splitlines() if k in l] for k in (corrupt, huge)}
+    assert len(line[corrupt]) == 1 and len(line[huge]) == 1       # each named on its own summary line
+    recs = {r["key"]: r for r in (json.loads(l) for l in (ds_dir() / "fetched.jsonl").read_text().splitlines())}
+    assert recs[corrupt]["unreadable"] and recs[huge]["unreadable"]
+    assert "cannot read" in recs[corrupt]["reason"] and "4 GiB limit" not in recs[corrupt]["reason"]
+    assert "past the 4 GiB limit" in recs[huge]["reason"] and "cannot read" not in recs[huge]["reason"]
+    assert "cannot read" in line[corrupt][0] and "past the 4 GiB limit" not in line[corrupt][0]
+    assert "past the 4 GiB limit" in line[huge][0] and "cannot read" not in line[huge][0]
+
+
+def test_rerun_neither_downloads_nor_charges_an_unreadable_object(env, cap, capsys):
+    keys = alb10_one_corrupt(env, capsys)
+    assert go(cap)[0] == 0
+    calls, charged = len(s5_calls(env)), ledger()
+    code, out, err = go(cap)
+    assert code == 0, err
+    assert len(s5_calls(env)) == calls and ledger() == charged
+    assert "skipped 10 present" in out
+
+
+def test_batch_of_only_unreadable_objects_is_not_an_error(env, cap, capsys):
+    keys = sorted(gf.make(env.root, "alb", DAY, hours=[1]))
+    for k in keys:
+        p = env.root / BUCKET / k
+        p.write_bytes(p.read_bytes()[:-6])
+    inventory(capsys, "alb", "2026-03-09", "2026-03-10")
+    code, out, err = go(cap)
+    assert code == 0, (out, err)
+    assert "fetched 0 files" in out and "skipped 2 unreadable" in out
+    assert fetched_keys(ds_dir()) == keys and not list(ds_dir().glob("part-*.parquet"))
+
+
+# ---- a failed fetch: marked partial, and no empty dataset dir (#48) ------------------------------
+
+def test_aws_error_is_marked_partial_and_leaves_no_empty_dataset_dir(env, cap, capsys, monkeypatch):
+    alb10(env, capsys)
+    monkeypatch.setenv("FAKE_S5CMD_FAIL_ON_BATCH", "1")
+    monkeypatch.setenv("FAKE_S5CMD_ERROR", "ERROR stub failure")
+    code, out, err = go(cap)
+    assert code == 3 and "aws error:" in err
+    lines = out.splitlines()
+    marker = [i for i, l in enumerate(lines) if "ended with an error" in l and "partial" in l]
+    summary = [i for i, l in enumerate(lines) if l.startswith("fetched 0 files")]
+    assert marker and summary and marker[0] < summary[0]                      # the reader is warned first
+    assert not ds_dir().exists() and not (state() / "data" / RUN).exists()    # nothing was stored
+    assert staging_entries() == []
+
+
+def test_failed_fetch_keeps_a_dataset_dir_that_already_holds_data(env, cap, capsys, monkeypatch):
+    alb10(env, capsys)
+    monkeypatch.setenv("FAKE_S5CMD_FAIL_ON_BATCH", "2")                       # the second s5cmd call fails
+    assert go(cap, "--max-files", "2")[0] == 0
+    code, out, err = go(cap)
+    assert code == 3
+    assert ds_dir().is_dir() and mode(ds_dir()) == 0o555 and len(fetched_keys(ds_dir())) == 2

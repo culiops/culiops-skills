@@ -20,7 +20,7 @@ Multiple Yellows → escalation:
 - Reversibility: Green (`docs:` ecspresso rollback restores the previous task definition revision, which carries the image tag and the container health check; `live:6` the repository's image tags are immutable; the desired count is restored by re-deploying the previous service definition from git, and the ECS `UpdateService` documentation says a new `desiredCount` sets the number of tasks)
 - Change velocity: **Yellow** (2nd change to this service this week — image update on Monday)
 - Dependency impact: ⚪ (no catalog, and no `code` or `live` evidence shows nothing consumes the service; callers that dial it through the load balancer are invisible to every query)
-- Timing context: Green (normal hours, no freeze, no incidents)
+- Timing context: Green (normal hours, no freeze, no incidents; since #71 Green also needs Q3's on-hand answer `yes`, which this fixture has no operator script to give yet, see #72)
 - Operator familiarity: **Yellow** (first time changing this specific service)
 - Observability readiness: Green (CloudWatch alarms for ECS CPU / memory exist and are enabled: `live:5`)
 - Cost impact: Green (cost decreases; the capacity risk is scored under blast radius, not here)

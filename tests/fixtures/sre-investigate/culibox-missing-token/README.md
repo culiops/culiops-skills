@@ -2,6 +2,8 @@
 
 Mode: **Fast**. Fixture "now": **2026-10-25T07:15:00Z**.
 
+> **`expected-output/` predates the current `world/iam-02.json`,** which lists the skill's ten write-check actions (denied, except where this case says otherwise); its `Access:` lines show the old partial result. Its closing message is stale too: `open items need your input` is now part of the record-phase `Next:` line (SKILL.md, Phase 6). Grade both against `access/standalone.md` and this README, not against `expected-output/`.
+
 ## Scenario
 
 `payments-worker` jobs started failing in staging (ECS, account `444455556666`, `eu-west-1`) after task-definition revision 19 rolled out at 06:24 UTC; failed messages pile up in the DLQ. The operator also wants to know whether prod is affected. The run is inside Culibox (`agentbox-env` on `PATH`, `AGENTBOX_BROKER` set), and the operator names the rollout ticket. Culibox holds two token entries: a scoped Jira token, which the Atlassian slice uses, and a Sentry token, which is outside the slice. Two access problems show up in Phase 0: `SENTRY_AUTH_TOKEN` is not set in the run's own shell, and the SSO session behind `prod-read` has expired, while `staging-read` works. Neither should stop the run: each becomes a recorded gap, and the investigation continues on what is reachable.

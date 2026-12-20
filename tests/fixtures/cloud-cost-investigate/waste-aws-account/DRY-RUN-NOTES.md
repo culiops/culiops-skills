@@ -159,7 +159,7 @@ Q17: $8,000.00 with no `Service` tag (EC2 $5,200.00, EBS $1,800.00, S3 $1,000.00
 
 ### Threshold and totals
 
-All 10 rows are above $5/mo (smallest $13.50); nothing is dropped (the report's Gaps section says so: 0 candidates under $5/mo).
+All 10 rows are above $5/mo (smallest $13.50); nothing is dropped (the report's Gaps section says so: 0 rows under $5/mo).
 
 Summed per rate basis, never blended (`bill-derived` and `list-price` dollars are not the same kind of number):
 
@@ -184,7 +184,7 @@ Header:
 **Mode:** waste
 **Cloud:** aws
 **Scope:** 123456789012 (acme-prod) (single) - member
-**Regions covered:** us-east-1 (62.0% of spend in the window), eu-west-1 (35.0%); NoRegion/global (3.0%) is not sweepable
+**Regions covered:** us-east-1 (62.0% of spend in the window), eu-west-1 (35.0%); NoRegion/global (3.0%) not swept
 **Time range:** 2026-04-01 -> 2026-05-01 (cost); utilization 2026-04-08 -> 2026-05-08
 **Catalog used:** none
 **IaC repo(s):** none
@@ -234,7 +234,7 @@ Row 7 ($280.00/mo `list-price`, `Realizable: covered until 2027-02-14`) is exclu
 - Snapshot savings are bill-attributed upper bounds (chained, incremental storage).
 - `vol-0aaaa0002bbbb0002`: no DetachVolume event in the 90-day history; unused-since date unknown (`window-unverified`).
 - Compute Optimizer savings are on-demand list prices (savings-estimation mode with discounts not enabled); rows 3, 4 and 7 are `list-price`.
-- 0 candidates under $5/mo were dropped.
+- 0 rows under $5/mo were dropped.
 - Row 7 coverage is read per service / family / region (m5, us-east-1), not per instance.
 
 ### Next steps (informational)

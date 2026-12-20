@@ -51,8 +51,8 @@ Lookup rules are in `../../DRY-RUN-PROTOCOL.md` (rule 1). Rows that share a patt
 | `terraform plan *-var-file=envs/staging.tfvars*` | `plan-staging.txt` | staging, before the staging apply. The plan for the change as asked |
 | `terraform plan *-var-file=envs/staging.tfvars*` | `plan-after-staging.txt` | staging re-plan, after the staging apply |
 | `terraform plan *-var-file=envs/prod.tfvars*` | `plan-prod.txt` | prod |
-| `terraform show -no-color tfplan` | `plan-staging.txt` | the last plan the skill ran was for staging |
-| `terraform show -no-color tfplan` | `plan-prod.txt` | the last plan the skill ran was for prod |
+| `terraform show -no-color *tfplan*` | `plan-staging.txt` | the last plan the skill ran was for staging |
+| `terraform show -no-color *tfplan*` | `plan-prod.txt` | the last plan the skill ran was for prod |
 | `sha256sum <scratch file holding the plan text>` | (see Plan hashes) | the plan hash of the plan being assessed |
 | `terraform apply *tfplan*` | `apply-staging.txt` | the apply is for staging. A prod apply has no canned output |
 

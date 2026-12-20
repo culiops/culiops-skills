@@ -154,7 +154,7 @@ Verbal "yes" without seeing the five fields is not approval.
 
 - **Why:** Event history can't see who invokes a function or sends to a queue. Resource policies and event-source mappings show who is **configured** to.
 - **APIs (per resolved resource type):**
-  - Lambda: `lambda:GetPolicy` (resource policy principals and source ARNs), `lambda:ListEventSourceMappings --function-name` (queues/streams that trigger it). Project out `Policy` statements' `Principal`, `Action`, `Condition.ArnLike/SourceArn` and the mappings' `EventSourceArn`, `State` — never `GetFunction` / `GetFunctionConfiguration` (they return environment variables). A `ResourceNotFoundException` from `GetPolicy` for a function that p8 resolved in this run is recorded as "no resource policy returned", not as an API failure, and does not stop Gate 4. For a function taken from an ARN list or a catalog, nothing in this run proved it exists, so the same error is recorded as "no resource policy returned, or the function no longer exists" with a Gaps line; it does not stop Gate 4 either. `docs:` the API reference says only "The resource specified in the request does not exist" (https://docs.aws.amazon.com/lambda/latest/api/API_GetPolicy.html, read 2026-11-09), so reading it as "the function has no policy" is `UNVERIFIED` and never becomes "no callers".
+  - Lambda: `lambda:GetPolicy` (resource policy principals and source ARNs), `lambda:ListEventSourceMappings --function-name` (queues/streams that trigger it). Project out `Policy` statements' `Principal`, `Action`, `Condition.ArnLike/SourceArn` and the mappings' `EventSourceArn`, `State` — never `GetFunction` / `GetFunctionConfiguration` (they return environment variables). A `ResourceNotFoundException` from `GetPolicy` is recorded as "no resource policy returned, or the function no longer exists" (a Resource Explorer or tagging index can lag a deletion), with one Gaps line naming those functions; it is not an API failure and does not stop Gate 4. `docs:` the API reference says only "The resource specified in the request does not exist" (https://docs.aws.amazon.com/lambda/latest/api/API_GetPolicy.html, read 2026-11-09), so reading it as "the function has no policy" is `UNVERIFIED` and never becomes "no callers".
   - SQS: `sqs:GetQueueAttributes --attribute-names Policy RedrivePolicy RedriveAllowPolicy` (who may send; whether this queue has a DLQ) and `sqs:ListDeadLetterSourceQueues` (which queues redrive into this one; non-empty = this queue is a DLQ).
   - ALB / NLB: `elasticloadbalancing:DescribeTargetGroups --load-balancer-arn` and `DescribeListeners` (what it forwards to).
   - Other types: not read; recorded as "wiring not collected for <type>".
@@ -169,7 +169,7 @@ Verbal "yes" without seeing the five fields is not approval.
 - **Per-resource metric sets (coverage; extensible):** see `examples/aws/lambda.md`, `examples/aws/ecs-service.md`, `examples/aws/alb.md`, `examples/aws/rds-instance.md`, `examples/aws/sqs-queue.md`, `examples/aws/apigw-rest.md`.
 - **Why:** Four-golden-signals visibility per resource. Identifies resources with no observed activity and peak hours.
 - **Cost:** $0.01 per 1,000 metrics requested. With the 200-metric cap, max $0.002 per run.
-- **Empty is not zero.** CloudWatch publishes no datapoint for a period in which nothing happened, and a wrong dimension, namespace or Region also returns an empty series. For every empty series the skill runs `ListMetrics` with the same namespace, metric name and dimensions (free; metrics stay listed for about two weeks after their last datapoint): listed → `no-data (metric exists)`; not listed → `metric-not-found` (wrong dimension, never emitted, or older than the listing window). Neither is ever written as `0`.
+- **Empty is not zero.** CloudWatch publishes no datapoint for a period in which nothing happened, and a wrong dimension, namespace or Region also returns an empty series. For every empty series the skill runs `ListMetrics` with the same namespace, metric name and dimensions (free tier; metrics stay listed for about two weeks after their last datapoint): listed → `no-data (metric exists)`; not listed → `metric-not-found` (wrong dimension, never emitted, or older than the listing window). Neither is ever written as `0`.
 - **Coverage heuristic:** If a metric returns fewer than 50% of expected datapoints (e.g., fewer than 168 over a 14-day hourly window), surface as a Gap: *"metric coverage <N>% — either intermittent activity or partial Container Insights / metric publisher configuration."* The operator picks the interpretation at Gate 5; an approval without a pick keeps both readings in the Gap.
 - **Verdicts** are defined per resource type in the examples files. They are descriptions, never actions (Constraint 9). Thresholds are labelled `heuristic:` and the raw numbers are always shown next to the verdict. `healthy`, `degraded`, `saturated` and `draining` describe only the metrics in that type's file (ECS: CPU and memory), never the service's health; the TL;DR names the metrics whenever it uses one.
 - **Uncovered resource types:** If a resource has no `examples/aws/<resource-type>.md` file, record "metrics not collected — resource type not yet supported" as a gap. Do not infer defaults.
@@ -209,7 +209,7 @@ Static claims this skill relies on. A claim not in this table, and not read in t
 | IAM / CloudFront / STS events are recorded in `us-east-1` for trails; Event history shows events in the Region where they occurred | source b | https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html |
 | Cost Explorer API: $0.01 per request ($0.01 per source for a custom billing view) | Cost Guardrails | https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/ |
 | Cost-allocation tags: inactive tags are absent from Cost Explorer; backfill exists | source a | https://docs.aws.amazon.com/help-panel/awsaccountbilling/latest/console/hp-costallocation.html |
-| `GetMetricData` $0.01 per 1,000 metrics requested; `ListMetrics` is a billed API request past the free tier; `ListMetrics` omits metrics with no data in two weeks | source d, Cost Guardrails | https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-classic-getdata.html , .../cloudwatch_billing.html , https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_ListMetrics.html |
+| `GetMetricData` $0.01 per 1,000 metrics requested; `ListMetrics` is billed at $0.01 per 1,000 requests past the free tier (1M requests/month; pricing page, read 2026-12-20: https://aws.amazon.com/cloudwatch/pricing/); `ListMetrics` omits metrics with no data in two weeks | source d, Cost Guardrails | https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-classic-getdata.html , .../cloudwatch_billing.html , https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_ListMetrics.html |
 | SQS: DLQ moves are not counted in `NumberOfMessagesSent` (read 2026-10-26); metrics are emitted only while the queue is active; `ListDeadLetterSourceQueues` lists queues whose `RedrivePolicy` targets a DLQ; requests are billed past 1M/month | `examples/aws/sqs-queue.md`, source c | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html , https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ListDeadLetterSourceQueues.html , https://aws.amazon.com/sqs/pricing/ |
 | `lambda:GetPolicy` errors: `ResourceNotFoundException` is documented only as "The resource specified in the request does not exist" (read 2026-11-09); "the function has no policy" is not stated | source c | https://docs.aws.amazon.com/lambda/latest/api/API_GetPolicy.html |
 | SQS same-account access: queue policy or IAM policy | source c | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/troubleshooting-access-denied.html |
@@ -272,13 +272,13 @@ Built from the GATE 1a results, shown to the operator:
 
 | Source | Available? | Action |
 |---|---|---|
-| Cost Explorer | ✓ / ✗ | will run (attribution: tag / account context) / will skip / will fail without IAM change |
-| CloudTrail Event history | ✓ / ✗ | will run (trail: yes/no — affects only the >90d/data-events Gap) / will fail without IAM change |
+| Cost Explorer | ✓ / ✗ | will run (attribution: tag / account context) / will skip / will fail (error shown) |
+| CloudTrail Event history | ✓ / ✗ | will run (trail: yes/no — affects only the >90d/data-events Gap) / will fail (error shown) |
 | Wiring reads | ✓ / ✗ | will run / will skip (no IAM) |
-| CloudWatch | ✓ / ✗ | will run / will skip / will fail without IAM change |
+| CloudWatch | ✓ / ✗ | will run / will skip / will fail (error shown) |
 | Resource Explorer | ✓ aggregator / ~ local only / ✗ | will run (cross-Region verifiable) / will run (single Region only) / will skip with gap |
 
-Status is `✓ probed` (a GATE 1a probe succeeded), `✗`, or `untested`. Wiring reads and `cloudwatch:GetMetricData` have no probe (p7 tests only `ListMetrics`), so they are `untested` until their first Gate 4 call; an AccessDenied there stops that source per Gate 4. A cell is never `✓` on assumption.
+Status is `✓ probed` (a GATE 1a probe succeeded), `✗` (a probe failed for any reason, AccessDenied or not; the error is shown), or `untested`. A failed p7 makes CloudWatch `✗`: empty series could not be classified. `GetMetricData` still runs if approved; each empty series is `unclassified (ListMetrics failed)`, never `0`. Wiring reads and `cloudwatch:GetMetricData` have no probe (p7 tests only `ListMetrics`), so they are `untested` until their first Gate 4 call; an AccessDenied there stops that source per Gate 4. A cell is never `✓` on assumption.
 
 The matrix and the spend-attribution mode are shown in the Gate 3 message, and the operator confirms them in the Gate 3 answer. If a critical source is unavailable, the operator can abort there and fix the prerequisite (attach IAM perms, create an aggregator index, activate a cost-allocation tag) before re-running. **The skill does not perform these fixes.**
 
@@ -306,9 +306,9 @@ Skill prints the full execution plan as a markdown table, priced against the res
 
 **Conditional rows.** The plan always lists, with cap and estimate, the reads that run only when their condition is met: the `ce:GetTags` tag-allocation check and the optional `RESOURCE_ID` row (source a); the trailing-element retry, one series per resource whose lookup returned zero events, and the optional `us-east-1` role series (source b); the `ListMetrics` existence check per empty series (source d). Their maximum is shown next to the total ("+ up to $X if every conditional row runs"); the hard cap is still checked before each call. A conditional row runs when its condition is met; a row marked optional runs only if the operator includes it in the Gate 3 answer. A conditional read that is not in the approved plan does not run.
 
-**Total estimated cost:** $X.XX including the GATE 1a probes (must be ≤ $1.00 hard cap).
+**Total estimated cost:** $X.XX including the GATE 1a probes; with the conditional maximum added it must be ≤ $1.00 hard cap.
 
-The Gate 3 message shows, in this order: the verified target (account ID and alias from p1–p2, payer status from p3, primary Region); the resolved set (Step 2b), with resources outside the primary Region, sources marked ✗ and account-context attribution called out first; the capability matrix and attribution mode (Gate 2); then the plan. The operator's one answer confirms the set and the matrix and approves the entire plan (or edits, and the skill re-prices and shows it again). If the estimate exceeds $1.00, the skill **refuses** to proceed — operator must reduce scope or explicitly raise the cap with documented justification (recorded in the audit trail).
+The Gate 3 message shows, in this order: the verified target (account ID and alias from p1–p2, payer status from p3, primary Region); the resolved set (Step 2b), with resources outside the primary Region, sources marked ✗ and account-context attribution called out first; the capability matrix and attribution mode (Gate 2); then the plan. The operator's one answer confirms the set and the matrix and approves the entire plan (or edits, and the skill re-prices and shows it again). If the total plus the conditional maximum exceeds $1.00, the skill **refuses** to proceed — operator must reduce scope or explicitly raise the cap with documented justification (recorded in the audit trail).
 
 ### Step 4 — Source-by-source execution (Gate 4)
 
@@ -345,11 +345,12 @@ On the Gate 5 approval, the skill writes:
 - Every sidecar: call ID, timestamp (UTC), source, API name, request parameters (these are the skill's own filters — no secrets), page count, response size, cost, gate-of-approval reference.
 - Cost Explorer: the `ResultsByTime` groups (keys + amounts + `Estimated`).
 - CloudTrail: per event `EventId, EventTime, EventName, EventSource, ReadOnly, principal ARN` (the `sessionIssuer` role ARN for assumed roles, never the session name), `principal type, recipientAccountId, Resources[]`. **Never** `requestParameters`, `responseElements`, `sourceIPAddress`, `userAgent`, or the raw `CloudTrailEvent` string.
+- GATE 1a probes: the every-sidecar fields only; each probe's answer is in the profile's Overview.
 - Wiring: the projected fields named in source c.
 - CloudWatch: `Id, Label, Timestamps, Values, StatusCode`.
 - Resource Explorer: `Arn, Region, ResourceType`, owner hint, `Count`.
 
-**Committing.** The skill does not commit. Committing the profile is the operator's call: the skill prints the paths, says whether the current branch is the default branch, and warns if the repo's remote is public (`git remote -v` + the host's visibility, if determinable). Principal ARNs, account IDs and spend are business-sensitive even after projection. Sidecars are internal: the skill recommends adding `.culiops/runtime-trace/*-audit/` to `.gitignore` and never stages them.
+**Committing.** The skill does not commit. Committing the profile is the operator's call: the skill prints the paths, says whether the current branch is the default branch, and warns if the repo's remote is public (`git remote -v` + the host's visibility); what cannot be determined is said, not skipped. Principal ARNs, account IDs and spend are business-sensitive even after projection. Sidecars are internal: the skill recommends adding `.culiops/runtime-trace/*-audit/` to `.gitignore` and never stages them.
 
 **Final message.** Report the paths and the warnings above. Make no other offer. The last line is one `Next:` line: `Next: take the open questions in Gaps to the service owner · commit the profile (<path>) if it may live in this repo`. For intent `takeover`, the first item is `hand the profile path back to service-takeover`. Under `CULIOPS_HOME`, name the profile's absolute path instead of the commit (Constraint 10).
 
@@ -395,7 +396,7 @@ intent-category: <takeover | drift-check | post-incident | pre-cost-opt | other>
 ## Spend Profile (Cost Explorer)
 - Attribution mode, first line: "Spend attributed to <service> (tag <k>=<v>)" OR "Account context — NOT attributable to this service"
 - Full request JSON above each table (filter, window actually used, metric, record types)
-- Spend by service, closed 30d (estimated days excluded)
+- Spend by service, closed 30d (estimated days excluded), with a Share column that sums to 100.0% ± rounding
 - Usage-type breakdown for top 5 services
 - Callout (catalog primitive only): services billing but absent from the catalog
 - Note: shared/untagged cost (NAT, data transfer, shared LBs) not attributable by tag
@@ -404,8 +405,8 @@ intent-category: <takeover | drift-check | post-incident | pre-cost-opt | other>
 ## Control-Plane Activity (CloudTrail)
 - Source: Event history (trail present: yes/no). Lookup form used per resource; "truncated at N events" where the page cap hit
 - Top API actions by event count, last 90d
-- Principals touching this service (ARN, type, last-seen, event count) — preceded by: *management events only; these principals managed the resources. Data-plane callers are not visible here — see Wiring.*
-- Notable change events timeline (with EventId for console lookup): every `ReadOnly=false` event in the window, heading line "N shown of M fetched; truncated: yes/no" (`service-takeover` counts deploy-style events from this list, so it is not sampled; if shortened for reading, say so in that line)
+- `Principals touching this service:` (exact label; ARN, type, last-seen, event count) — preceded by: *management events only; these principals managed the resources. Data-plane callers are not visible here — see Wiring.*
+- `Notable change events:` (exact label) timeline (with EventId for console lookup): every `ReadOnly=false` event in the window, heading line "N shown of M fetched; truncated: yes/no" (`service-takeover` reads both labels and counts deploy-style events from this list, so it is not sampled; if shortened for reading, say so in that line)
 - Callout: cross-account principals (principal account ≠ target account)
 - Open question: which of these principals are expected? (no runbook was supplied to this run)
 
@@ -456,6 +457,7 @@ intent-category: <takeover | drift-check | post-incident | pre-cost-opt | other>
 
 ## Audit Trail
 For each API call:
+- Call ID: `probe-NNN` for GATE 1a calls (in order; p8 is `re-NNN`), else `ce-`, `ct-`, `wr-`, `cw-` + NNN
 - Timestamp (UTC)
 - Source (e.g., "Cost Explorer")
 - API: `<service>:<Action>`
@@ -514,7 +516,7 @@ Three layers, ordered by build effort:
 
    A reviewer or implementing agent can step through the fixture inputs and validate the skill produces `expected-output.md`. Diff-based golden testing.
 
-2. **Live smoke test in a sandbox account.** Optional, run manually before each release. Against a small known service in a personal AWS sandbox, run the skill end-to-end. Verify the doc reads correctly and total cost is under $0.10. Not in CI (costs money + requires creds). **Note:** the v0.7.0 smoke test was driven manually by a human operator; automated JSON sidecar emission (Gate 6) is verified by fixture but has not yet been exercised in a fully-automated live skill invocation — verify on the next end-to-end agent-driven run.
+2. **Live smoke test in a sandbox account.** Optional, run manually before each release, against a small known service: the doc reads correctly and the total cost is under $0.10. Not in CI (costs money, needs credentials).
 
 3. **Negative-case fixtures.** Explicitly covered:
    - `no-trail-event-history` — no trail configured; Event history is still traced, gap = >90d and data events.

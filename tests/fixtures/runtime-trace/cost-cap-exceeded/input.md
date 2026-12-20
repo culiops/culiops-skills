@@ -6,6 +6,10 @@ A platform service tagged `service=platform-core` with ~600 resources across man
 
 The plan (priced against the resolved resource set) comes to $1.22, plus the $0.01 GATE 1a probe already spent = $1.23 — over the $1.00 hard cap.
 
+## Mocks
+
+The mocks not listed in this folder are those of `basic-lambda-service`; a runner reuses them.
+
 ## Scoping primitive
 
 Tag-based: `service=platform-core`.

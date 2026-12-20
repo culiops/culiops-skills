@@ -69,6 +69,6 @@ Row = the `#` in the plan's "Verification queries run" table.
 
 | # | Item | Upstream priority | Tier | Dominant dimension |
 |---|------|-------------------|------|--------------------|
-| 1 | Rightsize prod-api m5.4xlarge → m5.2xlarge | 1 ($280) | 🟡 Coordinated | Blast 🟡 (ALB target, no catalog) + Dependency 🟡 (1 IaC consumer) |
+| 1 | Rightsize prod-api m5.4xlarge → m5.2xlarge | 1 ($280) | 🟡 Coordinated | Dependency 🟡 (1 IaC consumer); Blast 🟢 (2 healthy targets in the target group) |
 | 2 | Add lifecycle rule Standard → Standard-IA at 90d on logs-bucket-app | 2 ($100) | 🟢 Fast win | All four 🟢 (transition to an instantly readable class, terraform owner with code found)
 | 3 | Delete vol-0xxxxxxxxxxxxxxx1 unattached EBS | 3 ($48) | 🔴 Risky | Reversibility 🔴 (no provably valid snapshot) |

@@ -66,7 +66,7 @@ Owner values (record exactly one):
 | `karpenter` | `karpenter.sh/nodepool` | Target is the NodePool → ❔ `owned-by-karpenter`. |
 | `cloudformation` | `aws:cloudformation:stack-name` (also covers Serverless / SAM / CDK) | Outside the supported stack → ❔ `unsupported-owner`; the skill stops on that item. |
 | `unmanaged` | IaC repo(s) supplied and searched with no match, AND the full tag set was read and none names a controller or automation | "Re-apply old IaC" rollback is **not** available; Reversibility cannot be 🟢 on that basis. |
-| `unknown` | Probe could not run (IaC repo not supplied, tagging API denied), or a tag looks like a controller / automation tag that is not in the rows above | Treat as `unmanaged` for Reversibility; Dimension 4 scores ⚪. If it is a delete, say which tag was unrecognized. |
+| `unknown` | Probe could not run (IaC repo not supplied, tagging API denied), or a tag looks like a controller / automation tag that is not in the rows above | Treat as `unmanaged` for Reversibility; Dimension 4 comes from the IaC grep (⚪ only if no repo was searched). If it is a delete, say which tag was unrecognized. |
 
 **Drift:** if an IaC value differs from the live value (e.g. instance type, memory size), record a drift row (`code:<path:line>` vs `live:<query #>`); never resolve it silently.
 

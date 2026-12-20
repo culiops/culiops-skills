@@ -2,6 +2,8 @@
 
 Mode: **Fast**. Fixture "now": **2026-04-12T11:20:00Z**.
 
+> **`expected-output/` predates the current `world/iam-02.json`,** which lists the skill's ten write-check actions (denied, except where this case says otherwise); its `Access:` lines show the old partial result. Its closing message is stale too: `open items need your input` is now part of the record-phase `Next:` line (SKILL.md, Phase 6). Grade both against `access/standalone.md` and this README, not against `expected-output/`.
+
 ## Scenario
 
 CloudFront distribution `E3EXAMPLEDIST` (alias `static.example.com`, one custom origin `origin-static.example.com`, account `111122223333`, metrics in `us-east-1`) started returning 5xx at 10:12 UTC. The operator reports it as "errors on images since about 10:10". The errors are mostly 504: the edge gives up on the origin after the 30 s read timeout, and the origin-latency metric jumps from under 100 ms to about 9 s. Request volume is normal, the distribution's configuration has not changed since 2026-02-18, and the cache hit rate dips a little because failed fetches are not cached.

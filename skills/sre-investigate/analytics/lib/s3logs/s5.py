@@ -16,8 +16,10 @@ no stdin and an environment without endpoint overrides. A failure becomes `awscl
 
 Credentials: s5cmd (aws-sdk-go v1) cannot load SSO profiles, so every `run` first asks the aws
 CLI for short-lived keys (`awscli.export_credentials`, once per batch so a long fetch gets fresh
-ones) and starts s5cmd WITHOUT `--profile`, with those keys in its environment and the profile and
-shared-file variables removed. The keys are secrets: they live only in the child environment and
+ones) and starts s5cmd WITHOUT `--profile`, with those keys in its environment, the profile variables
+removed and the two shared-file variables pointed at /dev/null (removed, they would send s5cmd to
+~/.aws, and a malformed file there fails its session setup; checked live with s5cmd 2.3.0, where the
+exported keys and AWS_REGION still apply). The keys are secrets: they live only in the child environment and
 are stripped from any text taken from s5cmd's output before it reaches an error.
 """
 from __future__ import annotations
@@ -47,9 +49,10 @@ _LOGIN_MARKERS = ("ExpiredToken", "Token has expired", "SSO session", "SSOProvid
 _CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
 _ENV_DROP_PREFIXES = ("S5CMD_", "AWS_ENDPOINT_URL")
 _ENV_DROP = ("S3_ENDPOINT_URL",)
-# Dropped so s5cmd uses only the exported keys: a profile or shared file would be loaded (and fail)
-# instead, and a stale session token would be paired with the fresh key.
-_ENV_DROP_CREDS = ("AWS_PROFILE", "AWS_DEFAULT_PROFILE", "AWS_SHARED_CREDENTIALS_FILE", "AWS_CONFIG_FILE",
+# Dropped so s5cmd uses only the exported keys: a profile would be loaded (and fail) instead, and a
+# stale session token would be paired with the fresh key. The shared files are not dropped but
+# pointed at os.devnull in _child_env, so nothing under ~/.aws is read at all.
+_ENV_DROP_CREDS = ("AWS_PROFILE", "AWS_DEFAULT_PROFILE",
                    "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN", "AWS_SECURITY_TOKEN",
                    "AWS_CREDENTIAL_EXPIRATION")
 
@@ -157,6 +160,8 @@ def _child_env(region: Optional[str], creds: Dict[str, str]) -> dict:
     env = {k: v for k, v in os.environ.items()
            if k not in _ENV_DROP and k not in _ENV_DROP_CREDS and not k.startswith(_ENV_DROP_PREFIXES)}
     env.update(creds)
+    env["AWS_CONFIG_FILE"] = os.devnull
+    env["AWS_SHARED_CREDENTIALS_FILE"] = os.devnull
     env["AWS_PAGER"] = ""
     if region:
         env["AWS_REGION"] = region

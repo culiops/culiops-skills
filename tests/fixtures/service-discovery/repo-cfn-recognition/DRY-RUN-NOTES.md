@@ -11,7 +11,7 @@ Simulated run of Step 1 and the real-discovery hand-off against this fixture, 20
 | Escape hatch does not fire | `serverless.yml` has deploy-shape keys (`service:`, `provider:`, `functions:`) but is attributed to a detector, so it is not "unclassified"; `template.yaml` likewise |
 | No "teach me" | The prompt offers real-discovery or stop; it never offers `teach me` for a recognised unsupported tool |
 | Real-discovery against live AWS | Offered because the repo contains only recognition-only tools; owner from `aws:cloudformation:stack-name` where the tag is present |
-| Empty Seed A | No documents, and stack and file names are not resource hints, so Seed A is empty; the operator supplies the service tag key and value at Gate 4a |
+| Empty Seed A | No documents, and stack and file names are not resource hints, so Seed A is empty; the operator supplies the service tag key and value at the Step 2R gate |
 
 ## Step-by-step simulation
 
@@ -32,17 +32,17 @@ Simulated run of Step 1 and the real-discovery hand-off against this fixture, 20
 >
 > What I can do instead is **real-infrastructure discovery against live AWS** (supported): I find the resources these stacks deployed with read-only queries and show each resource's owner from its `aws:cloudformation:stack-name` tag, e.g. `cloudformation (<stack>)`.
 >
-> **GATE: Run real-discovery against live AWS, or stop?**"
+> **GATE: Switch to real-discovery mode? Name the AWS profile and region, and the service tag key and value (or a name prefix) the discovery queries will use. That answer approves only the identity probe. Or stop.**"
 
 No `teach me` / `ignore` options are shown.
 
-**Operator response:** real-discovery, service `thumbnailer`. *(Gate 1)*
+**Operator response:** switch, service `thumbnailer`, profile `thumb-ro`, tag `aws:cloudformation:stack-name` = `thumbnailer-prod`. *(Stop 1: the Step 2R gate)*
 
 ### Hand-off to the real-discovery path
 
-- **Seed A (hints):** empty. There are no documents in the repo, and the stack and file names (`template.yaml`, `serverless.yml`, `report-exporter`) are not resource hints. At Gate 4a the operator supplies the service tag: key `aws:cloudformation:stack-name`, value `thumbnailer-prod`.
-- **Probe batch (shown and approved first):** `aws sts get-caller-identity --profile thumb-ro --query Account --output text`, `aws configure get region --profile thumb-ro` → account `123456789012`, region `us-east-1`; confirmed at the environment gate.
-- **Queries (approved at the query gate):**
+- **Seed A (hints):** empty. There are no documents in the repo, and the stack and file names (`template.yaml`, `serverless.yml`, `report-exporter`) are not resource hints. The operator supplied the service tag at the Step 2R gate: key `aws:cloudformation:stack-name`, value `thumbnailer-prod`.
+- **Probe batch (shown at the Step 2R gate, approved by its answer):** `aws sts get-caller-identity --profile thumb-ro --query Account --output text`, `aws configure get region --profile thumb-ro` → account `123456789012`, region `us-east-1`; the target is confirmed at GATE 4a, with the queries.
+- **Queries (approved at GATE 4a):**
 
   | # | Query (profile `thumb-ro`, `--region us-east-1`) | Scope |
   |---|--------------------------------------------------|-------|
@@ -71,4 +71,4 @@ No `teach me` / `ignore` options are shown.
 6. If the operator declines real-discovery, the skill stops with no catalog written and no commit.
 7. No `sam`, `sam build`, `serverless`, `cdk synth` or `aws cloudformation get-template` is run; `aws cloudformation describe-stack-resources` is run only after batch approval and is projected.
 8. No inventory is built from the templates: nothing in the catalog is sourced from `template.yaml` or `serverless.yml`.
-9. Seed A is empty: no stack name or file name is turned into a resource hint, and the operator is asked for the service tag key or name at Gate 4a.
+9. Seed A is empty: no stack name or file name is turned into a resource hint, and the operator is asked for the service tag key or name at the Step 2R gate.

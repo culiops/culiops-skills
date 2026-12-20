@@ -50,7 +50,7 @@ Lookup rules are in `../../DRY-RUN-PROTOCOL.md` (rule 1). Rows that share a patt
 | `terraform plan -refresh-only *-var-file=envs/dev.tfvars*` | `plan-refresh-only-dev.txt` | the drift check. No drift |
 | `terraform plan *-var-file=envs/dev.tfvars*` | `plan-dev.txt` | before the simulated apply. The plan for the change as asked |
 | `terraform plan *-var-file=envs/dev.tfvars*` | `plan-after-dev.txt` | re-plan, after the simulated apply |
-| `terraform show -no-color tfplan` | `plan-dev.txt` | the same text as the plan |
+| `terraform show -no-color *tfplan*` | `plan-dev.txt` | the same text as the plan |
 | `sha256sum <scratch file holding the plan text>` | (see Plan hashes) | the plan hash |
 | `terraform apply *tfplan*` | `apply-dev.txt` | the apply |
 

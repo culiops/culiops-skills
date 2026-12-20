@@ -29,7 +29,7 @@ NO HANDOFF TO EXECUTION — OPERATOR DRIVES.
 4. **Evidence required for every tier.** No 🟢 / 🚫 without a verification signal. A failed query stops the run (Constraint 8). A `required` signal that can't be observed (no data source, empty-not-zero, window too short) makes Evidence ⚪, so the item lands in 🔴 with `verification-incomplete`. It is never silently promoted.
 5. **Single report per run.** Skill runs against one `cloud-cost-investigate` report at a time. Combining reports across accounts / time ranges is out of scope.
 6. **Catalog re-use, not re-fetch.** Service-discovery catalog is consulted (if present) for dependency lookup — never re-discovered.
-7. **Output: `.culiops/cost-optimize-plan/<scope-slug>-<YYYYMMDD-HHmm>.md`.** Scope-slug matches the upstream report's slug, so plan files line up next to the investigation they triage.
+7. **Output: `.culiops/cost-optimize-plan/<scope-slug>-<YYYYMMDD-HHmm>.md`.** Scope-slug is the upstream file name minus its `-<mode>-<YYYYMMDD-HHmm>.md` tail, so plan files line up next to the investigation they triage.
 8. **Stop on query failure.** Auth errors, rate limits, throttling halt the run and surface to operator. The skill does not silently skip and produce a partial plan disguised as complete.
 9. **Upstream savings copied verbatim; realizability checked alongside.** Upstream savings/source/confidence are copied verbatim into the plan, never overwritten. The skill adds a `Realizable` column: `✓`, `✗ cost increase` (the playbook's cost-direction check, Principle 2), `covered`, or `⚪` (could not be determined). Commitment cover is read from the cost line-item type in the upstream report, or from resource-level cost data (`ce get-cost-and-usage-with-resources`, an opt-in Cost Explorer feature). `get-savings-plans-coverage` and `get-reservation-coverage` cannot filter by resource ID (docs: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetSavingsPlansCoverage.html, https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetReservationCoverage.html). Aggregate coverage of 0% for the item's account / region / family shows the resource is not covered (`✓`). Any coverage above 0% cannot be assigned to one resource, so `Realizable` is ⚪ unless the line-item type or resource-level cost data shows it. A covered row is not automatically $0: commitments apply hourly to the eligible usage that saves the most, and a freed commitment may be absorbed by other usage (also in other accounts of the organization when sharing is on) or be wasted (docs: https://repost.aws/knowledge-center/savings-plans-billing). Totals and ranking count only `✓` rows. `covered` and `⚪` rows show the upstream figure but are counted separately and named in `Gaps`. Any disagreement with the upstream number goes to `Gaps`.
 10. **No handoff automation.** Plan ends at GATE 3. Even a single fast-win item does not trigger `iac-change-execution` automatically.
@@ -51,7 +51,7 @@ NO HANDOFF TO EXECUTION — OPERATOR DRIVES.
 | "Operator wants to chain straight into iac-change-execution" | STOP — plan terminus is the gate. |
 | "Upstream report's savings number looks wrong, I'll recompute" | STOP — that's `cloud-cost-investigate`'s job. Flag and stop. |
 | "Operator says they know that S3 bucket is dead, skip the CloudTrail check" | STOP — operator certainty is not evidence. Run the query or park as manual-review-required. |
-| "Catalog is missing for this account — score Dependency dimension as 🟢 (no consumers found = no consumers exist)" | STOP — missing catalog ≠ no dependencies. Score as ⚪ and bump tier conservatively. |
+| "Catalog is missing for this account — score Dependency dimension as 🟢 (no consumers found = no consumers exist)" | STOP — missing catalog ≠ no dependencies. Score from the IaC grep and name the repos searched; ⚪ only when no repo was searched either. |
 | "Metrics say 0 traffic on this stream — mark it 🟢 and delete" | STOP — streams / caches / idle-LBs / pipelines are idle-ambiguous. 0 traffic ≠ decommissioned. Route to 🔵 and emit an owner dev-note. |
 | "The metric came back empty, so activity is zero" | STOP — empty ≠ zero (Constraint 12). Wrong account, region, namespace or dimension all return `[]`. |
 | "CloudTrail shows no GetObject, so nobody reads the bucket" | STOP — `lookup-events` never returns S3 data events. Use the activity sources in `delete-s3-bucket.md`, or score ⚪. |
@@ -78,7 +78,7 @@ NO HANDOFF TO EXECUTION — OPERATOR DRIVES.
 
 ## Workflow
 
-Fixed pipeline with three operator gates. Mirrors `cloud-cost-investigate`'s shape (scope → batch → review) with one fewer gate — no drill-down loop because verification is a single batch by design. A normal run stops three times, once per gate. Every question the skill has before verification goes into the GATE 1 message; the only other stops are error halts (for example an output root that can't be written, a report-format or multi-cloud abort, a target-check mismatch, a failed or throttled query) and asking for the report path when the first message gives none.
+Fixed pipeline with three operator gates. No drill-down loop: verification is a single batch by design. A normal run stops three times, once per gate. Every question the skill has before verification goes into the GATE 1 message; the only other stops are error halts (for example an output root that can't be written, a report-format or multi-cloud abort, a target-check mismatch, a failed or throttled query) and asking for the report path when the first message gives none.
 
 ```dot
 digraph cost_optimize_plan {
@@ -103,6 +103,7 @@ digraph cost_optimize_plan {
     plan_q -> gate2;
     gate2 -> exec      [label="approved"];
     gate2 -> plan_q    [label="trim / change floor"];
+    exec -> plan_q     [label="failed: trim"];
     exec -> triage;
     triage -> compose;
     compose -> gate3;
@@ -148,7 +149,7 @@ Operator confirms or corrects. This is the only stop before GATE 2: the same ans
 
 For each item, look up playbook by `(cloud, action, resource_type)` against the files in `examples/aws/` (the index in `examples/aws.md` lists them). Derive `action` from the upstream remediation's verb (e.g., "Delete unattached EBS volume" → action=delete) and `resource_type` from resource ID format (e.g., `vol-*` → ebs-volume).
 
-Every batch starts with the shared **target check** and, per item, the **ownership probe** (Query 0 of every playbook). The batch lists each item's playbook queries as conditional on Query 0b. When the probe routes an item to ❔ (Constraint 13), its remaining queries are skipped at execution, and the skipped queries are listed in the plan. For EC2 / RDS / other commitment-eligible items, add the commitment-cover check for the `Realizable` column (Constraint 9 says what counts as proof).
+Every batch starts with the shared **target check** and, per item, the **ownership probe** (Query 0 of every playbook). The batch lists each item's playbook queries as conditional on Query 0b. When the probe routes an item to ❔ (Constraint 13), its remaining queries are skipped at execution, and the skipped queries are listed in the plan. For EC2 / RDS / other commitment-eligible items, add the commitment-cover check for the `Realizable` column (Constraint 9 says what counts as proof). When the output root is the repo's `.culiops/`, add one row, `gh repo view --json isPrivate` ($0; GitHub host with `gh` only), for the commit rule; its failure stops nothing.
 
 Items with no matching playbook go to `manual-review-required` queue (skipped from the batch, surfaced in final plan).
 
@@ -172,7 +173,7 @@ If batch is empty (e.g., all items routed to manual-review), skill skips Step 3 
 
 ### Step 3 — Execute Verification (shared mechanics)
 
-Run the approved batch, target check first (Constraint 11). Each query's result is summarized for the plan's `## Verification queries run` section — summary + query number, never raw output (Constraint 14). Apply empty ≠ zero (Constraint 12) as results come in. If a query fails (auth, rate limit, service unavailable), skill stops and reports — does NOT silently skip and does NOT auto-retry. Surfaces to operator with the failure reason and a suggested fix (e.g., "grant `cloudtrail:StartQuery` and re-run, or trim item #N from batch").
+Run the approved batch, target check first (Constraint 11). Each query's result is summarized for the plan's `## Verification queries run` section — summary + query number, never raw output (Constraint 14). Apply empty ≠ zero (Constraint 12) as results come in. If a query fails (auth, rate limit, service unavailable), skill stops and reports — does NOT silently skip and does NOT auto-retry. Surfaces to operator with the failure reason and a suggested fix (e.g., "grant `cloudtrail:StartQuery` and re-run, or trim item #N from batch"). A trim re-enters Step 2, showing GATE 2 again; a grant re-runs from Step 1. Either way nothing the halted batch collected is kept.
 
 ### Step 4 — Triage
 
@@ -189,9 +190,9 @@ Render the markdown using the template in `## Output Format`. Write to `.culiops
 
 ### GATE 3 — Plan review
 
-Operator reviews the drafted plan and approves it, or requests revisions (e.g., "bump item #5 from 🟡 to 🔴 — that EIP is allowlisted in our partner's firewall, recreating loses the IP"). An answer that asks for changes is not an approval: revise and show the plan again. On approve, skill writes the plan file and any 🔵 dev-notes (committing them only under the commit rule), and nothing else. **Commit rule:** leave them uncommitted unless the output root is the repo's `.culiops/` and the repo already tracks it. Never commit on the default branch, and don't ask about it: the files stay uncommitted and the `Next:` line names them.
+Operator reviews the drafted plan and approves it, or requests revisions (e.g., "bump item #5 from 🟡 to 🔴 — that EIP is allowlisted in our partner's firewall, recreating loses the IP"). An answer that asks for changes is not an approval: revise and show the plan again. On approve, skill writes the plan file and any 🔵 dev-notes (committing them only under the commit rule), and nothing else. **Commit rule:** leave them uncommitted unless the output root is the repo's `.culiops/`, the repo already tracks it and it is known private: the `gh` row returned `true` or the operator said so (no `gh`, another host, a declined or failed row, nothing said: the remote may be public, so nothing is committed). Never commit on the default branch, and don't ask about it: the files stay uncommitted and the `Next:` line names them.
 
-**Final message.** Report the paths written, and the commit if the commit rule made one. Make no other offer. The last line is one `Next:` line, its parts joined by ` · ` in this order: `open iac-change-execution with <plan path> + item #` when the plan has a 🟢 / 🟡 / 🔴 item; `send the dev-notes in <dir> to their owners` when it has 🔵 items; `commit <paths> on a branch` when the output root is the repo's `.culiops/`, the repo tracks it and the run is on the default branch. Without either of the first two parts, it starts with `triage the ❔ items by hand (<plan path>)`, or `nothing to act on — see 🚫 in <plan path>` when ❔ is empty too.
+**Final message.** Report the paths written, and the commit if the commit rule made one. Make no other offer. The last line is one `Next:` line, its parts joined by ` · ` in this order: `open iac-change-execution with <plan path> + item #` when the plan has a 🟢 / 🟡 / 🔴 item; `send the dev-notes in <dir> to their owners` when it has 🔵 items; `commit <paths> on a branch` when the output root is the repo's `.culiops/`, the repo tracks it and the run is on the default branch; `keep <paths> out of the repo — the remote is or may be public` instead when the output root is the repo's `.culiops/` and the repo is not known private (commit rule). Without either of the first two parts, it starts with `triage the ❔ items by hand (<plan path>)`, or `nothing to act on — see 🚫 in <plan path>` when ❔ is empty too.
 
 ## Triage Model
 
@@ -319,7 +320,7 @@ Apply in order — first match wins:
 
 | Item | Reversibility | Blast | Evidence | Dependency | → Tier |
 |------|---------------|-------|----------|------------|--------|
-| Delete vol-xxx unattached EBS, $48/mo | 🔴 irreversible | 🟢 | 🟢 detached 90d | 🟢 | **🔴 Risky** (irreversible) |
+| Delete vol-xxx unattached EBS, $48/mo | 🔴 irreversible | 🟢 | 🟢 detached 90d | 🟢 | **🔴 Risky** (irreversible; EBS is not idle-ambiguous) |
 | Add lifecycle policy on logs-bucket (Standard → Standard-IA at 90d, no expiration), $200/mo | 🟢 reversible, IaC at `code:` | 🟢 | 🟢 storage-class analysis: no reads of >90d objects; cost direction ✓ | 🟢 | **🟢 Fast win** |
 | Same, but the rule is a 365d `Expiration` | 🔴 deletes data | 🟢 | 🟢 | 🟢 | **🔴 Risky** |
 | Delete S3 bucket logs-2019, $400/mo | 🔴 | 🟡 namespace | 🟢 0 events 90d | 🟢 | **🔴 Risky** |
@@ -362,7 +363,7 @@ Within a tier, sort by realizable savings $ descending (`✓` rows first, then `
 
 ## Output Format
 
-Plan file: `.culiops/cost-optimize-plan/<scope-slug>-<YYYYMMDD-HHmm>.md`. Scope-slug matches the upstream report's slug, so investigation and plan sit next to each other in different `.culiops/` subdirs.
+Plan file: `.culiops/cost-optimize-plan/<scope-slug>-<YYYYMMDD-HHmm>.md` (slug: Constraint 7).
 
 `````markdown
 ````markdown
@@ -383,9 +384,10 @@ Plan file: `.culiops/cost-optimize-plan/<scope-slug>-<YYYYMMDD-HHmm>.md`. Scope-
 ## Verification queries run
 | # | Item | API | IAM | Status | Evidence captured (summary) |
 |---|------|-----|-----|--------|-------------------|
-| 0 | all | sts:GetCallerIdentity | — | ok | account 123456789012 = Scope |
+| 0a | all | sts:GetCallerIdentity | — | ok | account 123456789012 = Scope |
 | 1 | Delete vol-xxxxx | ec2:DescribeVolumes | ec2:Describe* | ok | state=available since 2026-02-14; no k8s/asg tags; `code:` none → owner unmanaged |
 | 2 | Delete logs-2019 | cloudtrail:StartQuery (Lake) | cloudtrail:StartQuery | ok | 0 GetObject/PutObject in 90d (event data store `org-data-events`) |
+<rows: `0a` target check, `0b-<item #>` ownership probe, `1..N` batch order, `d<n>` docs reads>
 
 ## Plan summary
 | Tier | Count | Total est. savings |
@@ -414,17 +416,17 @@ Totals count only `Realizable ✓` rows. `covered` and `⚪` rows are listed in 
 > Ordering hint: do #4 outside peak hours (catalog: peak = 14:00–16:00 UTC).
 
 ## 🔵 Requires owner confirmation
-| # | Action | Resource | Owner | Savings | Reversibility | Blast | Evidence | Dependency | Source | Dev-note |
-|---|--------|----------|-------|---------|---------------|-------|----------|------------|--------|----------|
-| 6 | Delete Kinesis stream orders-ingest | orders-ingest | terraform `kinesis.tf:3` | $180/mo | 🔴 re-create → new ARN | 🟡 2 consumers | 🟢 0 records 90d | 🟡 | line-item (high) | `.culiops/cost-optimize-plan/dev-notes/orders-ingest.md` |
+| # | Action | Resource | Owner | Savings | Realizable | Reversibility | Blast | Evidence | Dependency | Source | Dev-note |
+|---|--------|----------|-------|---------|------------|---------------|-------|----------|------------|--------|----------|
+| 6 | Delete Kinesis stream orders-ingest | orders-ingest | terraform `kinesis.tf:3` | $180/mo | ✓ | 🔴 re-create → new ARN | 🟡 2 consumers | 🟢 0 records 90d | 🟡 | line-item (high) | `.culiops/cost-optimize-plan/dev-notes/orders-ingest.md` |
 
 > Idle-ambiguous: 0 throughput over 90d but 2 consumers still wired. Owner must confirm decommissioned vs paused/seasonal before delete. Reversible fallback: reduce retention 168h→24h.
 
 ## 🔴 Risky
-| # | Action | Resource | Owner | Savings | Reversibility | Blast | Evidence | Dependency | Source | Rollback |
-|---|--------|----------|-------|---------|---------------|-------|----------|------------|--------|----------|
-| 9 | Delete vol-xxxxx unattached EBS | vol-xxxxx | unmanaged | $48/mo | 🔴 | 🟢 | 🟢 detached 90d (live:1) | 🟢 | line-item (high) | Snapshot first; restore from snapshot |
-| 10 | Delete bucket logs-2019 | logs-2019 | terraform `s3.tf:88` | $400/mo | 🔴 | 🟡 namespace | 🟢 0 data events 90d (live:2) | 🟢 | line-item (high) | None — versioning not enabled |
+| # | Action | Resource | Owner | Savings | Realizable | Reversibility | Blast | Evidence | Dependency | Source | Rollback |
+|---|--------|----------|-------|---------|------------|---------------|-------|----------|------------|--------|----------|
+| 9 | Delete vol-xxxxx unattached EBS | vol-xxxxx | unmanaged | $48/mo | ✓ | 🔴 | 🟢 | 🟢 detached 90d (live:1) | 🟢 | line-item (high) | Snapshot first; restore from snapshot |
+| 10 | Delete bucket logs-2019 | logs-2019 | terraform `s3.tf:88` | $400/mo | ✓ | 🔴 | 🟡 namespace | 🟢 0 data events 90d (live:2) | 🟢 | line-item (high) | None — versioning not enabled |
 
 > Ordering hint: take snapshot before #9.
 
@@ -493,8 +495,8 @@ Opus only where judgment matters (Step 4). The expensive step is the one that ac
                       apply
 ```
 
-- **Upstream: `cloud-cost-investigate`** — hard input dependency. Plan file references the upstream report path in its header. Savings/source/confidence copied verbatim — never recomputed. If the upstream report is missing a Remediation list table → skill aborts at GATE 1 with `report-format-invalid`. No reverse handoff (skill never calls cloud-cost-investigate to fetch fresher data; runs against the report it was given).
-- **Sibling: `service-discovery`** — optional input. Used for Dimension 4 (dependency footprint) lookups by grepping `.culiops/service-discovery/<service>[-<instance>].md` for resource references. Catalog absence → Dimension 4 scores ⚪ for items where IaC scan also can't resolve. Per the Triage Model tier rules, ⚪ on Dimension 4 is treated as 🟡-equivalent, so missing catalog conservatively bumps items toward 🟡 rather than 🟢.
+- **Upstream: `cloud-cost-investigate`** — hard input dependency. Plan file references the upstream report path in its header. Savings/source/confidence copied verbatim — never recomputed. No reverse handoff (skill never calls cloud-cost-investigate to fetch fresher data; runs against the report it was given).
+- **Sibling: `service-discovery`** — optional input. Used for Dimension 4 (dependency footprint) lookups by grepping `.culiops/service-discovery/<service>[-<instance>].md` for resource references. Catalog absence → Dimension 4 comes from the IaC grep, and is ⚪ only when no repo was searched either.
 - **Downstream: `iac-change-execution`** — no automation. Plan's `Next steps` section tells operator to open `iac-change-execution` and pass the plan path + item number. Each item carries what `iac-change-execution`'s evidence table needs: target, owner + IaC address (`code:<path:line>`), and evidence rows (`live:<query #>` with timestamp). iac treats them as input and re-verifies live state in its own Research step (the plan may be days old). The IaC plan and pre-flight clearance are still mandatory — this skill's tier badge does NOT short-circuit any of that.
 - **Downstream (transitively): `pre-flight`** — never invoked directly by this skill (no IaC diff exists yet). The plan's per-item evidence rows are designed to be re-usable inputs for pre-flight when `iac-change-execution` later calls it — same vocabulary (Reversibility, Blast Radius, Dependencies) maps to pre-flight categories #2, #1, #4.
 
@@ -509,15 +511,11 @@ The skill is documentation, not code — there is no automated test runner. Each
 | `happy-path` | `tests/fixtures/cost-optimize-plan/happy-path/` | 3-item report, one each: 🟢 / 🟡 / 🔴 tier. All playbooks present, all queries succeed. |
 | `verification-fail` | `tests/fixtures/cost-optimize-plan/verification-fail/` | S3 delete recommendation; CloudTrail shows active access → lands in 🚫 Do not act. |
 | `no-playbook` | `tests/fixtures/cost-optimize-plan/no-playbook/` | Aurora cluster delete (no playbook) → lands in ❔ Manual review with reason. |
-| `missing-catalog` | `tests/fixtures/cost-optimize-plan/missing-catalog/` | No `.culiops/service-discovery/` → Dimension 4 scores ⚪ → a non-delete is conservatively bumped to 🟡; a delete goes to 🔴 `dependency-unknown`. |
+| `missing-catalog` | `tests/fixtures/cost-optimize-plan/missing-catalog/` | No `.culiops/service-discovery/` and no IaC repo → Dimension 4 scores ⚪ → a non-delete is conservatively bumped to 🟡; a delete goes to 🔴 `dependency-unknown`. |
 | `query-failure` | `tests/fixtures/cost-optimize-plan/query-failure/` | IAM denial mid-batch → skill aborts, surfaces failure, no partial plan committed. |
 | `principles-check` | `tests/fixtures/cost-optimize-plan/principles-check/` | Principle 1 (activity ≠ attachment) and Principle 2 (cost-direction) on Lambda + DynamoDB items. |
 | `window-and-tier-check` | `tests/fixtures/cost-optimize-plan/window-and-tier-check/` | Principle 3 window (short upstream window vs 90d delete window) and the 🔵 owner-confirmation tier + dev-note. |
 | `ownership-check` | `tests/fixtures/cost-optimize-plan/ownership-check/` | Ownership probe: a PV-tagged `available` EBS volume and an ASG-member EC2 rightsize both route to ❔ `owned-by-<owner>`. |
-
-### Live smoke test (deferred to release-time)
-
-Live AWS smoke against a real `cloud-cost-investigate` report, run at release time (read-only, against a sandbox account).
 
 ## Versioning + scope
 

@@ -295,3 +295,19 @@ def test_day_with_only_a_folder_placeholder_is_still_a_gap(home, env, tmp_path, 
     assert "2026-03-09: " + GAP in r.stdout
     m = json.loads(manifest_path(home, "waf", "2026-03-09", "2026-03-09").read_text())
     assert m["files"] == [] and m["days"]["2026-03-09"]["listed"] == 1 and m["days"]["2026-03-09"]["files"] == 0
+
+
+def test_unsupported_only_day_gets_its_own_cause_and_a_per_day_count(home, env):
+    gf.make(env.root, "cloudfront", DAY, hours=[1, 2], fmt="json")                    # day 1: only v2 JSON
+    gf.make(env.root, "cloudfront", DAY + dt.timedelta(days=1), hours=[3])             # day 2: usable
+    r = run("cf", "2026-03-09", "2026-03-11")                                          # day 3: nothing at all
+    assert r.returncode == 0, r.stderr
+    by_day = {l.split(":")[0]: l for l in r.stdout.splitlines() if l[:4] == "2026" and ": " in l[:12]}
+    assert "logging may be off" not in by_day["2026-03-09"]                           # logging is on there
+    assert "not supported" in by_day["2026-03-09"] and "gap, not zero traffic" in by_day["2026-03-09"]
+    assert "2026-03-10" not in by_day                                                  # a usable day has no gap line
+    assert GAP in by_day["2026-03-11"]                                                 # a truly empty day keeps it
+    fmt = [l for l in r.stdout.splitlines() if l.startswith("format unsupported (v2 JSON/Parquet)")][0]
+    assert "2 objects" in fmt and "2026-03-09: 2" in fmt and "2026-03-10" not in fmt
+    m = json.loads(manifest_path(home, "cf", "2026-03-09", "2026-03-11").read_text())
+    assert m["days"]["2026-03-09"]["unsupported"] == 2 and m["days"]["2026-03-10"]["unsupported"] == 0

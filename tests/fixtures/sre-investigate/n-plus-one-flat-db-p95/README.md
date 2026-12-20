@@ -2,7 +2,7 @@
 
 Mode: **Deep**. Fixture "now": **2026-10-20T15:30:00Z**.
 
-> **`expected-output/` is stale for the stop rows.** It was recorded before the two Deep checkpoints merged into one (2026-11-09), so its `run-log.md` shows two checkpoints and the old ending. Grade stops and the closing message against this README, not against `expected-output/`. See DRY-RUN-NOTES, "Single checkpoint".
+> **`expected-output/` is stale for the stop rows.** It was recorded before the two Deep checkpoints merged into one (2026-11-09), so its `run-log.md` shows two checkpoints and the old ending, and it predates the current `world/iam-02.json` (the skill's ten write-check actions), so its `Access:` lines show the old partial result. Grade stops and the closing message against this README, not against `expected-output/`. See DRY-RUN-NOTES, "Single checkpoint".
 
 ## Scenario
 

@@ -82,13 +82,16 @@ def default_path() -> Path:
     return paths.config_path()
 
 
+_MAX_PRICE = Decimal("1000000")      # USD; far above any real price, keeps the cost arithmetic in range
+
+
 def _decimal(value: str) -> Decimal:
     try:
         d = Decimal(value)
     except InvalidOperation:
         raise Refused("expected a decimal number, got %r" % (value,))
-    if not d.is_finite() or d < 0:
-        raise Refused("expected a non-negative decimal number, got %r" % (value,))
+    if not d.is_finite() or d < 0 or d > _MAX_PRICE:
+        raise Refused("expected a non-negative decimal number up to %s, got %r" % (_MAX_PRICE, value))
     return d
 
 

@@ -214,7 +214,7 @@ def test_partial_failure_message_does_not_leak_a_huge_stderr(fake_s3, batch, mon
     monkeypatch.setenv("FAKE_S5CMD_ERROR", "ERROR " + "x" * 100000)
     with pytest.raises(AwsError) as ei:
         s5.run(write_run(batch, ["a.gz"]), None, None, str(batch), BUCKET)
-    assert len(ei.value.msg) < 700
+    assert len(ei.value.msg) <= 420                   # 400 kept characters, "..." and the prefix
 
 
 def test_missing_object_is_an_aws_error(fake_s3, batch):
@@ -324,9 +324,11 @@ def test_s5cmd_gets_exported_keys_and_no_profile_or_shared_file_env(fake_s3, bat
     assert env["AWS_SECRET_ACCESS_KEY"] == SECRETS[1]
     assert env["AWS_SESSION_TOKEN"] == SECRETS[2]
     assert env["AWS_REGION"] == "eu-west-1"
-    for gone in ("AWS_PROFILE", "AWS_DEFAULT_PROFILE", "AWS_SHARED_CREDENTIALS_FILE", "AWS_CONFIG_FILE",
-                 "AWS_ENDPOINT_URL_S3", "S5CMD_ENDPOINT_URL"):
+    for gone in ("AWS_PROFILE", "AWS_DEFAULT_PROFILE", "AWS_ENDPOINT_URL_S3", "S5CMD_ENDPOINT_URL"):
         assert gone not in env
+    # Pointed at /dev/null, not removed: a malformed ~/.aws/config or credentials file would
+    # otherwise still be loaded, and fail, by s5cmd's session setup (live check, s5cmd 2.3.0).
+    assert env["AWS_SHARED_CREDENTIALS_FILE"] == "/dev/null" and env["AWS_CONFIG_FILE"] == "/dev/null"
 
 
 def test_a_stale_session_token_is_not_passed_when_the_export_has_none(fake_s3, batch, monkeypatch):

@@ -17,7 +17,7 @@ All Green:
 - Reversibility: Green (`plan:` a pure addition of an alarm; no behaviour claim needed)
 - Change velocity: Green (first change in 7+ days)
 - Dependency impact: Green (`plan:` every changed resource is not-app-facing and no output / export changes)
-- Timing context: Green (normal hours, no freeze, no incidents)
+- Timing context: Green (normal hours, no freeze, no incidents; since #71 Green also needs Q3's on-hand answer `yes`, which this fixture has no operator script to give yet, see #72)
 - Operator familiarity: Green (experienced with this service and Terraform)
 - Observability readiness: Green (`plan:` the change only adds a notify-only alarm; `live:4` finds no existing alarm on this metric, so the plan creates an alarm and overwrites none. Confirming it exists and is enabled is a post-apply step)
 - Cost impact: Green (`plan:` the only new resource is an alarm; priced from the AWS Price List file for `us-east-1`, publication 2026-10-07, read 2026-10-27: `CW:AlarmMonitorUsage` standard resolution, 0.10 USD per alarm)
@@ -31,7 +31,7 @@ All Green:
 - **All-Green scoring:** verifies the skill can produce a clean "proceed" verdict
 - **L1 analysis:** simple plan output with 1 addition, 0 modifications, 0 deletions
 - **Observability readiness:** adding monitoring should improve, not degrade, the score
-- **Evidence rule:** GREEN needs live health evidence. Variant: with L3 declined, resource health is ⚪ and the verdict is capped at **YELLOW**
+- **Evidence rule:** GREEN needs live health evidence. Variant: with L3 declined, resource health and application compatibility (the subscription protocols are unchecked) are both ⚪ and the verdict is capped at **YELLOW**
 - **Priced, not remembered:** the alarm exemption for cost needs a dated price lookup (`docs:` or the Price List), not a remembered figure
 - **Live alarm check:** `describe-alarms-for-metric` with `ActionsEnabled` runs in the L3 batch before apply
 - **Fresh eyes on YELLOW:** the L3-declined variant ends YELLOW, so a separate reviewer runs

@@ -77,6 +77,6 @@ Compute Optimizer has been active for 29 days and has 1 EC2 recommendation above
 ## Next steps (informational)
 
 - Rightsize item #1 via `iac-change-execution` (update instance type in IaC).
-- Add lifecycle policy for item #2 via `iac-change-execution` (add `aws_s3_bucket_lifecycle_configuration` resource, transition to GLACIER).
+- Add lifecycle policy for item #2 via `iac-change-execution` (add `aws_s3_bucket_lifecycle_configuration` resource, transition to Standard-IA).
 - Delete volume for item #3 via `iac-change-execution` (snapshot first, then destroy).
 - Consider enabling Compute Optimizer for RDS to surface additional rightsizing opportunities.

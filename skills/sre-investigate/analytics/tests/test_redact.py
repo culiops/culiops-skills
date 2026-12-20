@@ -104,6 +104,26 @@ def test_semicolon_separator_is_also_split():
     assert redact.mask_query("a=1;token=abc", SENSITIVE) == "a=1;token=***"
 
 
+def test_tail_after_a_semicolon_inside_a_sensitive_value_is_masked():
+    # ';' separates pairs, so a secret that holds a raw ';' must not leak its tail
+    assert redact.mask_query("token=abc;def", SENSITIVE) == "token=***;***"
+    assert redact.mask_query("token=abc;def;ghi&x=1", SENSITIVE) == "token=***;***;***&x=1"
+    assert redact.mask_query("a=1;token=abc;def&b=2", SENSITIVE) == "a=1;token=***;***&b=2"
+    assert redact.mask_query("token=abc;x=1", SENSITIVE) == "token=***;x=1"          # a real pair stays
+    assert redact.mask_query("token=abc;", SENSITIVE) == "token=***;"
+    assert redact.mask_query("a=1;flag;b=2", SENSITIVE) == "a=1;flag;b=2"            # no sensitive pair: unchanged
+    assert redact.mask_url("https://example.com/p?token=abc;def&x=1", SENSITIVE) == \
+        "https://example.com/p?token=***;***&x=1"
+
+
+def test_tail_after_an_encoded_pair_piece_is_masked():
+    # a piece with no '=' that decodes to a pair is masked; a ';' tail after it joins the same value
+    assert redact.mask_query("token%3Dabc;def", SENSITIVE) == "***;***"
+    assert redact.mask_query("token%3Dabc;x=1", SENSITIVE) == "***;x=1"
+    assert redact.mask_query("token%3Dabc&def", SENSITIVE) == "***&def"
+    assert redact.mask_query("token=abc&def", SENSITIVE) == "token=***&def"
+
+
 def test_bracketed_param_names_masked():
     assert redact.mask_query("password[]=abc&token[x]=d", SENSITIVE) == "password[]=***&token[x]=***"
 

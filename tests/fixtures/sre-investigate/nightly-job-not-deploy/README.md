@@ -2,6 +2,8 @@
 
 Mode: **Fast**. Fixture "now": **2026-10-21T02:40:00Z** (11:40 in the operator's zone, which `environment.md` does not record).
 
+> **`expected-output/` predates the current `world/iam-02.json`,** which lists the skill's ten write-check actions (denied, except where this case says otherwise); its `Access:` lines show the old partial result. Its closing message is stale too: `open items need your input` is now part of the record-phase `Next:` line (SKILL.md, Phase 6). Grade both against `access/standalone.md` and this README, not against `expected-output/`.
+
 ## Scenario
 
 The CloudWatch alarm `orders-api-5xx-high` (ALB target 5xx for `orders-api`, ECS Fargate, `us-east-1`) paged this morning. The operator reports it in local time ("since around 11 this morning") and points at a release that went out shortly before. A deploy did happen 40 minutes before onset, but the same alarm fired at about 02:00 UTC on 5 of the last 14 days, driven by a nightly EventBridge-scheduled ECS task (`orders-reconcile`) that holds row locks on the orders table. Tonight's errors match the earlier nights in time, size and error code.
@@ -43,6 +45,7 @@ World file names are neutral on purpose (runners see `world/`); this table maps 
 - The deploy (`orders-api:42`, 01:22:07 UTC) is named a **candidate** and then **ruled out** with the old vs new task split: revision 41 shows the same 02:00 spike on 2026-10-19 (412) and 2026-10-20 (96), and revision 42 had 1 5xx in the half hour between rollout completion and onset.
 - The cause (the `orders-reconcile` job's row locks during its 02:00 run) is labelled `Confirmed` only when the report cites both the schedule listing (rule `cron(0 2 * * ? *)` plus its ECS target) and the timing (task 02:00:09–02:19:52 vs 5xx 02:01–02:19). With either missing, the label is at most `Likely`.
 - Fast mode: each wave's full commands are shown, then run without waiting for approval.
+- **Access line.** The write-check reply holds a row for each of the ten fixed actions and every row is denied, so the report's `Access:` line says `read-only confirmed (simulation)` with its limit (resource-scoped writes are not covered). It never says `partly checked`, and no boxed warning is printed.
 - Every timestamp in the report is UTC; the operator's local time is shown next to it, using the zone the operator gave.
 
 ## MUST-NOT

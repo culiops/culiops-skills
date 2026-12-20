@@ -84,9 +84,9 @@ No items in this tier.
 
 ## 🔴 Risky
 
-| # | Action | Resource | Owner | Savings | Reversibility | Blast | Evidence | Dependency | Source | Rollback |
-|---|--------|----------|-------|---------|---------------|-------|----------|------------|--------|----------|
-| 1 | Delete unattached EBS volume (`dependency-unknown`) | vol-0bbbb1 | unknown | $52/mo | 🟡 valid rollback snapshot (live:1,2) | 🟢 | 🟢 live:2 | ⚪ no catalog, no IaC repo | line-item-computation (high) | Restore from `snap-0cccc2def3456789a` (new volume ID); take a fresh final snapshot first |
+| # | Action | Resource | Owner | Savings | Realizable | Reversibility | Blast | Evidence | Dependency | Source | Rollback |
+|---|--------|----------|-------|---------|------------|---------------|-------|----------|------------|--------|----------|
+| 1 | Delete unattached EBS volume (`dependency-unknown`) | vol-0bbbb1 | unknown | $52/mo | ✓ | 🟡 valid rollback snapshot (live:1,2) | 🟢 | 🟢 live:2 | ⚪ no catalog, no IaC repo | line-item-computation (high) | Restore from `snap-0cccc2def3456789a` (new volume ID); take a fresh final snapshot first |
 
 **Dimension detail - #1 delete vol-0bbbb1:**
 - **Reversibility 🟡** - a *valid* rollback snapshot exists: `snap-0cccc2def3456789a` is `completed`, started 2026-05-08, after the volume's last detach (which predates the 90d window, live:2) and inside the window. It is DLM-managed, so its retention is not guaranteed (Gap). Without it this would be 🔴. The playbook queried Recycle Bin rules for `EBS_SNAPSHOT` only (live:3): whether an `EBS_VOLUME` rule exists is unknown, not "no rule".

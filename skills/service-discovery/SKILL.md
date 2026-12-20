@@ -200,8 +200,6 @@ If any unclassified deploy-shaped files are found, **STOP** and present:
 
 Do not proceed to "Detect the stack layout" until every unclassified file has one of the three answers.
 
-This sub-step exists because the Iron Law ("no assumptions, ask the human") cannot fire on files the skill does not look at. Silently skipping unrecognized deploy descriptors would produce a catalog that omits real deployed resources.
-
 **Detect the stack layout.** A "stack" is the deploy unit:
 
 - Terraform: each directory containing a root module (`provider` block + `terraform { backend ... }` or `terraform { required_providers ... }` at the top, no parent module calling it). Instances of a root module are typically multiplied by per-env `*.tfvars` files (commonly `envs/<env>.tfvars` or `terraform.<env>.tfvars`) passed via `-var-file`, by Terraform workspaces, or by Terragrunt environments.
@@ -242,6 +240,8 @@ Record where parameters come from, but do not resolve them yet. Apply Constraint
 >
 > **Step 2V live cross-check (recommended):** it compares the inventory with the live environment using read-only, projected queries, and catches names that don't exist and config that drifted from code. To run it, name the AWS profile (and region) and/or kube context that hold `<instance>`. That answer approves only the identity probe, run with what you name: `<Step 2V.1 probe commands>`. The read batch itself is shown for approval at GATE 2. Or say `skip`.
 >
+> *(Only when a Helm chart is in scope:)* **Helm render (optional):** say `render` to run this fixed pipe (apiVersion, kind, name, namespace per object, no values): `<pipe from tool-detectors/helm.md for <instance>>`. Otherwise extraction is static.
+>
 > Is this correct?"
 
 Wait for human confirmation. Apply corrections and re-present until confirmed. An answer that picks one of the listed instances, gives the ref, and corrects nothing else confirms GATE 1. An answer that names no profile/context and does not say `skip` counts as `skip` for now; GATE 2 offers Step 2V again.
@@ -254,7 +254,7 @@ Wait for human confirmation. Apply corrections and re-present until confirmed. A
 
 If a parameter cannot be resolved (file not present, registry not reachable, value comes from a runtime-only source like an SSM parameter) — do not fetch it and do not guess it. Names that depend on it keep the placeholder. List it under **Unresolved (needs your input)** at GATE 2 and ask the human to provide the value or to confirm "skip with placeholder, mark as unresolved in catalog." A value given there changes resolved names, so GATE 2 is shown again with it before anything runs.
 
-**Scan the in-scope stack(s).** Use file types from Step 1's tool detection. Read every IaC file in the stack(s). Read documentation files (`README.md`, `docs/**/*.md`) inside the stack(s) to pick up author-supplied context. Skip secrets-shaped files unconditionally.
+**Scan the in-scope stack(s).** Use file types from Step 1's tool detection. Read every IaC file in the stack(s). Read documentation files (`README.md`, `docs/**/*.md`) inside the stack(s) and at the repo root to pick up author-supplied context. Skip secrets-shaped files unconditionally.
 
 **Membership — a stack is not automatically a service.** A root module, chart or overlay may serve several services. Include a resource in the inventory only with a membership signal the code shows: the service token in its name or the naming pattern the operator confirms at this gate, a service tag / label whose value is the service (`Service`, `app`, `app.kubernetes.io/name`, …), a declaration in a module call, file or directory named for the service, or a reference from a resource already included. Resources in the stack with no such signal go to **Unattributed — operator assigns** (shown at the gate, recorded `operator-assigned` if moved into the inventory). Ask the operator which resources belong to the service only when the stack shows more than one service-looking name prefix, or when membership cannot be proven from evidence (fail closed: if unsure, ask). When the stack shows a single prefix and every resource carries it, do not ask; record why in the catalog, e.g. `membership: single prefix <x>, code:<path:line>`. If the whole stack is the service's, say so at the gate and give the basis (`code:` / `operator-stated`).
 
@@ -278,12 +278,13 @@ If a parameter cannot be resolved (file not present, registry not reachable, val
 
 **Detect conditional / optional resources.** For each gated resource, write the gating expression and the resolved boolean for the target instance. A resource gated `enable_redis = true` in the target instance → mark "present"; gated and resolved false → mark "not present in this instance." Do this only from a confirmed value; if the gating value is `default / source unconfirmed`, write "present?" or "not present?" and carry it to the caveats.
 
-**Before GATE 2.** From this inventory, compute the dependency graph (Step 3) and propose the user-visible failure modes (Step 4a). If Step 2V was accepted at GATE 1, run the identity probe approved there and plan the read batch (Step 2V.1–2). GATE 2 shows all of it, so a correction to the inventory updates each of them before GATE 2 is shown again.
+**Before GATE 2.** From this inventory, compute the dependency graph (Step 3) and propose the user-visible failure modes (Step 4a). If Step 2V was accepted at GATE 1, run the identity probe approved there and plan the read batch (Step 2V.1–2). GATE 2 shows all of it.
 
 **Present and STOP (GATE 2).**
 
 > "Resolved parameters: `<key parameters with their resolved values>`
 > Unresolved (needs your input): `<list, or "none">`
+> *(Only when a Helm chart is in scope:)* Helm: `rendered` or `static (<reason>)`
 >
 > **Resource Inventory for `<service>` / `<instance>`:**
 >
@@ -301,7 +302,7 @@ If a parameter cannot be resolved (file not present, registry not reachable, val
 > **Open questions:**
 > - …
 >
-> **Step 2V live cross-check:** identity `<account / region / context>` — `<matches code: … / operator-stated>`; read batch `<the Step 2V.2 table>`. Approve the batch, or `skip`. *(If skipped at GATE 1: "Step 2V skipped. To run it, name the profile (and region) and/or context; that approves only this probe: `<Step 2V.1 probe commands>`, then the batch is shown for approval.")*
+> **Step 2V live cross-check:** identity `<account / region / context>` — `<matches code: … / operator-stated>`; read batch `<the Step 2V.2 table>`. *(If skipped at GATE 1: "Step 2V skipped. To run it, name the profile (and region) and/or context; that approves only this probe: `<Step 2V.1 probe commands>`, then the batch is shown for approval.")*
 >
 > Is this correct? Anything missing or wrong in the inventory, the dependencies or the failure modes? *(When a Step 2V batch is shown above:)* And do you approve that read batch, or `skip`?"
 
@@ -590,7 +591,7 @@ For each dependency, record: the upstream resource (or stack), the linkage (outp
 
 If the human can't characterize an upstream, mark it "**unknown — investigation entry point**" and surface it in the runbook so on-callers don't dead-end.
 
-**Critical-path classification.** For each direct dependency, ask: does a user request to this service synchronously traverse it? Yes → critical path. No → eventual / async / observability-only. Record the basis per edge (`code:` / `operator-stated` / `inferred`). Infrastructure code often cannot show whether a call is synchronous: then the edge is `critical-path: unknown`, confirmed at GATE 2 (real-discovery: the runbook gate), and never defaulted to async. An edge the operator leaves unanswered stays `unknown`, becomes an investigation entry point in the runbooks, and is not asked again.
+**Critical-path classification.** For each direct dependency, ask: does a user request to this service synchronously traverse it? Yes → critical path. No → eventual / async / observability-only. Record the basis per edge (`code:` / `operator-stated` / `inferred`, a proposal until the operator confirms). Infrastructure code often cannot show whether a call is synchronous: then the edge is `critical-path: unknown`, confirmed at GATE 2 (real-discovery: the runbook gate), and never defaulted to async. An edge the operator leaves unanswered stays `unknown`, becomes an investigation entry point in the runbooks, and is not asked again.
 
 **Render.** Produce a dependency graph (an indented list is fine if a DOT block isn't needed). Mark critical-path edges. Mark cross-stack dependencies. Mark cross-region / cross-account dependencies (these are blast-radius signals).
 
@@ -687,7 +688,7 @@ Only after Steps 1-4 are all confirmed (GATE 3 passed).
 | `{T-1h}`, `{T-15m}` | One hour ago / fifteen minutes ago, ISO 8601 |
 | `{now}` | Current time, ISO 8601 |
 
-Repo-specific placeholders (e.g., `{shard}`, `{tenant}`, `{region}`, `{role}`, `{version}`) are added based on what Step 2 detected. Do NOT pre-declare placeholders the repo doesn't use.
+Repo-specific placeholders (e.g., `{shard}`, `{tenant}`, `{region}`, `{role}`, `{version}`) are added based on what Step 2 detected.
 
 **Before writing**, scan the draft for anything Constraint 5 forbids (secret-shaped values, full object dumps, presigned URLs, env values) and fix it. The skill writes the catalog and does not commit it: the catalog names accounts, resources and dependencies, so committing is the operator's step. If the operator later asks for changes, revise the file in place and repeat the Constraint 5 scan.
 

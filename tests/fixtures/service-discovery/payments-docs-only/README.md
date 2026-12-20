@@ -25,7 +25,7 @@ A synthetic repo used to validate the `service-discovery` skill's real-discovery
 | Structured diagram parsing | `architecture.drawio` parsed via `doc-detectors/drawio.md` — explicit nodes, edges, and region container |
 | Text keyword extraction | `runbook.md` parsed via `doc-detectors/markdown.md` — resource names, account ID, two candidate regions, CloudWatch references |
 | Image vision (simulated) | `infra-overview.png` detected via `doc-detectors/image.md` — placeholder image; DRY-RUN-NOTES describes what vision would extract |
-| Cloud context resolution | Account `123456789012` from `runbook.md`; region unknown (two candidates, profile has none) → operator asked; probe batch shown and approved before it runs (`sts get-caller-identity`, `configure get region`) |
+| Cloud context resolution | Account `123456789012` from `runbook.md`; region unknown (two candidates, profile has none) → operator asked at the Step 2R gate; the identity probe (`sts get-caller-identity`, `configure get region`) is approved by that answer and its result opens the GATE 4a target block |
 | Converging discovery merge | Document hints (Seed A, capped at Medium) merged with simulated cloud query results (Seed B) — membership signals, `undocumented`, `documented-not-found`, and the Unattributed list |
 | Confidence flags | `undocumented` (DLQ and 3 read replicas, cloud only, each with a membership signal), `name-match-only` (ALB and cache: docs name them, but no document determines the cloud identifier), `documented-not-found` (legacy worker in docs only), Unattributed (`analytics-db`) |
 | Owner column | `aws:cloudformation:stack-name` tag on the ALB and the DLQ → `cloudformation (<stack>)`; other rows `unknown` |
