@@ -4,7 +4,7 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.26.0] — 2026-12-20
 
 Five high-priority issues: #39, #53, #58, #59, #64, and part B1 of #91. Founder decisions (2026-12-18): a direct apply raises category 6 only; an S3 lifecycle transition is Red above a 12-month payback, as a default teams may change; the minimum Jira scope is `read:jira-work` alone; the default Jira and Confluence variable names apply when `environment.md` has no `tickets:` entry.
 
