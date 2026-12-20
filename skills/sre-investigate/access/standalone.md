@@ -15,14 +15,14 @@ Everything here is read-only. The only commands that touch IAM are simulations a
 
 ## Mode detection
 
-Run once, first, the two checks in [culibox.md](culibox.md#mode):
+Run once, first, the two checks in the [shared Culibox file](../../../shared/culibox.md#mode):
 
 ```bash
 command -v agentbox-env
 [ -n "${AGENTBOX_BROKER:+x}" ] && echo "AGENTBOX_BROKER: set" || echo "AGENTBOX_BROKER: unset"
 ```
 
-- **Both succeed.** Culibox mode: print the line given in [culibox.md](culibox.md#mode), and read Jira and Confluence through it. Every other backend follows this file, unchanged.
+- **Both succeed.** Culibox mode: print the line given in the shared file. AWS, Kubernetes, tokens and MCP servers follow it, and Jira and Confluence follow [culibox.md](culibox.md). This file still applies wherever those two do not change it.
 - **Anything else.** Standalone: print no mode line.
 
 Standalone means every credential comes from the operator's own shell: AWS profiles, kubeconfig contexts and environment variables. Nothing is fetched on the operator's behalf.
