@@ -4,9 +4,9 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.27.1] — 2026-12-21
 
-Batch 1 from the review of v0.25.0–v0.27.0. Every discipline change was micro-tested on the old text first (single-turn, 2 reps per arm); a change whose old text already passed both reps was dropped and is listed under Not changed.
+Fixes and wording from the review of v0.25.0–v0.27.0, in two batches; no new stop, phase, record field or size cap. Every discipline change was micro-tested on the old text first (single-turn, 2–3 reps); a change whose old text already passed every rep was dropped and is listed under Not changed, except the Culibox key-printing clause, kept by founder decision.
 
 ### Changed
 
