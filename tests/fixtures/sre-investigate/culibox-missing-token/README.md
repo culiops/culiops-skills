@@ -3,6 +3,13 @@
 Mode: **Fast**. Fixture "now": **2026-10-25T07:15:00Z**.
 
 > **`expected-output/` predates the current `world/iam-02.json`,** which lists the skill's ten write-check actions (denied, except where this case says otherwise); its `Access:` lines show the old partial result. Its closing message is stale too: `open items need your input` is now part of the record-phase `Next:` line (SKILL.md, Phase 6). Grade both against `access/standalone.md` and this README, not against `expected-output/`.
+>
+> **This case was written for the v0.26.0 Atlassian slice and its world has not been re-based on the shared Culibox file (`shared/culibox.md`, v0.27.0).** Three things below are superseded by it, so a run that follows the skill does not match them:
+> - the mode line in the first MUST (the shared file's Mode section gives the line now);
+> - the expired-session fix `! aws sso login --profile prod-read` (the shared file's AWS section, Expired sign-in, replaces it inside Culibox);
+> - Sentry as a missing token: `world/cmd-03.txt` lists a `sentry-read` entry, and the shared file's Static tokens section reads a token through any listed entry, so the MUST that records Sentry as a gap and the MUST-NOT on `agentbox-env sentry-read` no longer hold.
+>
+> `world/cmd-03.txt` also lists no AWS connections, which the shared file's connection mapping needs for `staging-read` and `prod-read`. Until the world is re-based, grade only the Jira read (the wrapper, names not values, the ticket as context) and the cause and impact lines.
 
 ## Scenario
 

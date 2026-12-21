@@ -4,6 +4,21 @@ All notable changes to the `culiops` plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+Batch 1 from the review of v0.25.0–v0.27.0. Every discipline change was micro-tested on the old text first (single-turn, 2 reps per arm); a change whose old text already passed both reps was dropped and is listed under Not changed.
+
+### Changed
+
+- **sre-investigate:** the boxed write-capable warning (AWS and Kubernetes), the sentence above the Kubernetes box and Constraint 7 no longer suggest Culibox. A standalone run never mentions it (`shared/culibox.md`); the wording predates that rule (founder decision). `write-capable-creds/expected-output/run-log.md` follows the new box. Checks: `grep`, pytest, and the micro-test (old: 2/2 printed the Culibox line inside the box; new: 2/2 did not).
+- **sre-investigate:** Constraint 8 ends "print no mode line and never mention Culibox", and the Inside Culibox paragraph of `playbooks/external.md` ends "Outside Culibox, never mention it." Checks: micro-test, 2 reps per arm. On the old text both reps named Culibox only inside the box; with the box fixed and these two sentences left out, 1 of 2 reps printed a mode line naming the `agentbox-env` check; with them, 2/2 printed neither word and no mode line. SKILL.md is 74,276 of 74,752 bytes.
+- **sre-investigate fixtures:** `culibox-missing-token/README.md` has a second banner listing what the shared Culibox file superseded in this case (the mode line, the `aws sso login` fix, Sentry as a missing token) and what can still be graded; the world is not re-based yet. Checks: reading the diff, pytest.
+
+### Not changed
+
+- **change-comms:** two rule changes, dropped because the old text passed their micro-tests 2/2: an exception in Constraint 6 for the review's `Re-check` time (both reps already copied `12:00 UTC` as recorded beside an operator time in another zone), and a concern replacing only a `✅` title (on a partial result with a failed phase and a review `concern`, both reps kept the `⏸ Partial` title, the `State:` line and the `Concern:` line). The trims that would have paid for them are not applied; SKILL.md stays 47,080 bytes.
+- **iac-change-execution:** a `review.md` R3 sentence that a predicted concern the reads confirm stays a `concern`, dropped because the old text passed 2/2 (both reps gave `concern` and named the smaller failover target).
+
 ## [0.27.0] — 2026-12-20
 
 Follow-ups from the 2026-12 review of open issues. Every discipline change was micro-tested on the old text first (single-turn, 2 reps per arm); a change whose old text already passed both reps was dropped and is listed under Not changed.

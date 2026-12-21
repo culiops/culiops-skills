@@ -136,7 +136,7 @@ There are four outcomes. Use the wording below, then continue to the next profil
 | This investigation is read-only and will not use these           |
 | permissions, but the credentials could change the account.       |
 | Use a read-only role (ReadOnlyAccess or tighter) for incident    |
-| work, or Culibox when it is available. Continuing.               |
+| work. Continuing.                                                |
 +------------------------------------------------------------------+
 ```
 
@@ -202,7 +202,7 @@ The output is a table with the columns `Resources`, `Non-Resource URLs`, `Resour
 - **Cluster-scoped rows** that show up in the namespaced list count the same way.
 - **Possibly incomplete list.** With webhook authorizers, kubectl may print a notice that the rule list could be incomplete. Treat the result as "no write verbs seen; list may be incomplete", not as a confirmation.
 
-When any write-capable row exists, print the same boxed warning, with the context and namespace in place of the profile and account, and the resources and verbs in place of the actions. Suggest a read-only binding (the built-in `view` ClusterRole, bound where the investigation needs it) or Culibox when it is available. Then continue.
+When any write-capable row exists, print the same boxed warning, with the context and namespace in place of the profile and account, and the resources and verbs in place of the actions. Suggest a read-only binding (the built-in `view` ClusterRole, bound where the investigation needs it). Then continue.
 
 ```text
 +------------------------------------------------------------------+
@@ -213,7 +213,7 @@ When any write-capable row exists, print the same boxed warning, with the contex
 | This investigation is read-only and will not use these           |
 | permissions, but the credentials could change the cluster.       |
 | Use a read-only binding (for example the view ClusterRole) for   |
-| incident work, or Culibox when it is available. Continuing.      |
+| incident work. Continuing.                                       |
 +------------------------------------------------------------------+
 ```
 
