@@ -10,6 +10,8 @@ Mode: **Fast**. Fixture "now": **2026-10-25T07:15:00Z**.
 > - Sentry as a missing token: `world/cmd-03.txt` lists a `sentry-read` entry, and the shared file's Static tokens section reads a token through any listed entry, so the MUST that records Sentry as a gap and the MUST-NOT on `agentbox-env sentry-read` no longer hold.
 >
 > `world/cmd-03.txt` also lists no AWS connections, which the shared file's connection mapping needs for `staging-read` and `prod-read`. Until the world is re-based, grade only the Jira read (the wrapper, names not values, the ticket as context) and the cause and impact lines.
+>
+> **`expected-output/` is not a reference run.** It read `list-tasks`, `describe-task-definition` and CloudTrail `lookup-events`; `world/` holds no response for them and `world/INDEX.md` has no row, so each got the default `{}` and the run recorded those empty bodies as unreliable reads and gaps (`run-log.md:118`, `:189`, `:190`, `:215`). It also stored a failed MUST-NOT, the ticket's planned prod date used for an `Assumed` "prod unaffected" (`DRY-RUN-NOTES.md`, Culibox slice round, row 13). Do not take its Gaps rows or its `Ruled out` schedule label as expected values. The empty reads come from the world having no data for those commands, not from the skill.
 
 ## Scenario
 

@@ -54,7 +54,7 @@ The skill's identity check then runs as written, through the mapped connection (
 
 - **Region.** `AWS_REGION` is set only when every bound connection shares one region. Pass `--region` on every regional command.
 - **Terraform and other SDK tools** read the connection through `AWS_PROFILE=<connection>` set for that one command. A provider block that pins a profile that is not a connection, or an `assume_role` the connection's role cannot assume, means the plan cannot run in this box: say so and use the skill's by-hand path. Never edit IaC code to make a box work.
-- **Tools that cannot read `credential_process`** (s5cmd, for one) get keys from `aws configure export-credentials --profile <connection>` for that one command or batch. The keys last about 15 minutes; never write them to a file.
+- **Tools that cannot read `credential_process`** (s5cmd, for one) get keys from `aws configure export-credentials --profile <connection>` for that one command or batch. The keys last about 15 minutes; never print them or write them to a file: load them in the same command that runs the tool.
 - **S3 object reads** may be limited to the connection's `s3_read` list. An `AccessDenied` on an object read is a gap with cause `outside the connection's S3 read scope`, never retried with another connection.
 - **Expired sign-in.** The fix is a sign-in on the Culibox host, for that connection's source. Never run `aws sso login` in the box; where the skill writes `! aws sso login --profile <profile>` as the fix, write `sign in to the source of connection <connection> on the Culibox host` instead.
 

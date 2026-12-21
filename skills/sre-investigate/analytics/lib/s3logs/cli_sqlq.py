@@ -157,6 +157,26 @@ def _read_sample_every(d: Path) -> int:
     return every
 
 
+def _only_unreadable(d: Path) -> bool:
+    """True when fetched.jsonl records objects and every one was set aside as unreadable."""
+    try:
+        fd = os.open(str(d / "fetched.jsonl"), os.O_RDONLY | os.O_NOFOLLOW)
+    except OSError:
+        return False
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            return False
+        raw = os.read(fd, (1 << 20) + 1)
+    finally:
+        os.close(fd)
+    try:
+        recs = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line]
+    except (ValueError, RecursionError):
+        return False
+    return len(raw) <= 1 << 20 and bool(recs) and all(isinstance(r, dict) and r.get("unreadable") is True
+                                                       for r in recs)
+
+
 def _parse_params(items: List[str]) -> List[Tuple[str, str]]:
     if len(items) > _MAX_PARAMS:
         raise Refused("too many --param options (maximum %d)" % _MAX_PARAMS)
@@ -291,6 +311,11 @@ def _dataset_source(ds: config.Dataset, run: str) -> _Source:
         raise Refused(msg)
     parts = [n for n, _ in _regular_files(d) if _PART_RE.fullmatch(n)]
     if not parts:
+        if _only_unreadable(d):
+            raise Refused("every fetched object of %s in run %s was unreadable (corrupt, or past the 4 GiB "
+                          "limit), so nothing was stored; logs-fetch skips them on a re-run, so fetch under "
+                          "a new run id or after logs-fetch --purge %s (the bytes are charged again)"
+                          % (ds.name, run, run))
         raise Refused(msg)
     listing = ", ".join(duck.quote_literal(str(d / n)) for n in parts)
     script = ["CREATE VIEW logs AS SELECT * FROM read_parquet([%s], union_by_name = true);" % listing]

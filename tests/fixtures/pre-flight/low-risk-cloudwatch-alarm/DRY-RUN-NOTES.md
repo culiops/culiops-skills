@@ -69,9 +69,9 @@ Fresh eyes runs on this YELLOW verdict (it runs on everything except RED — sof
 - L3: target check + `ecs describe-services` + firing-alarm check + alarms on the metric with `ActionsEnabled` (`live:4`) (summarized results)
 - Cost evidence: the Price List lookup (file, region, publication date, read date)
 
-## Dry run 2026-12-20 (#72, skill v0.26.0, standalone)
+## Dry run 2026-12-20 (#72, skill v0.27.0 text, standalone)
 
-Operator script and canned live answers added for #72 (`live:2`–`live:4` and the SNS protocols as canned files). Out-dir: `expected-output-v026/`.
+Operator script and canned live answers added for #72 (`live:2`–`live:4` and the SNS protocols as canned files). Out-dir: `expected-output-v027/`.
 
 | Run | Script | Stops | Verdict | Result |
 |---|---|---|---|---|
