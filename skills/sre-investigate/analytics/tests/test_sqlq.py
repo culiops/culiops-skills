@@ -552,6 +552,25 @@ def test_no_data_exit_2(home, cfg):
     assert not (home / ".local" / "share" / "culiops" / "sre-investigate" / "staging").exists()
 
 
+def test_dataset_of_only_unreadable_objects_does_not_say_run_fetch_first(home, cfg):
+    d = data_dir(home, "waf1")
+    d.mkdir(parents=True)
+    (d / "meta.json").write_text(json.dumps({"sample_every": 1}))
+    recs = [{"key": "k%d.gz" % n, "size": 9, "unreadable": True, "reason": "cannot read", "ts": "t"} for n in (1, 2)]
+    (d / "fetched.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
+    os.chmod(str(d), 0o555)
+    cp = sqlq(home, "waf1", "--run", RUN, "--sql", "SELECT 1")
+    assert cp.returncode == 2
+    assert "every fetched object of waf1 in run %s was unreadable" % RUN in cp.stderr
+    assert "logs-fetch first" not in cp.stderr
+    assert "skips them" in cp.stderr and "new run id" in cp.stderr and "--purge %s" % RUN in cp.stderr
+    os.chmod(str(d), 0o700)                                      # one object was stored: the plain message
+    recs.append({"key": "k3.gz", "size": 9, "part": "part-000001.parquet", "ts": "t"})
+    (d / "fetched.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
+    cp = sqlq(home, "waf1", "--run", RUN, "--sql", "SELECT 1")
+    assert "no data for waf1 in run %s; run logs-fetch first" % RUN in cp.stderr
+
+
 def test_argument_errors_exit_2(home, waf):
     for args in ([waf, "--sql", "SELECT 1"],                                   # no --run
                  [waf, "--run", RUN],                                           # nothing to do

@@ -73,7 +73,7 @@ Wave 0 done.
 | This investigation is read-only and will not use these           |
 | permissions, but the credentials could change the account.       |
 | Use a read-only role (ReadOnlyAccess or tighter) for incident    |
-| work, or Culibox when it is available. Continuing.               |
+| work. Continuing.                                                |
 +------------------------------------------------------------------+
 
 Kubernetes, context arn:aws:eks:us-east-1:111122223333:cluster/prod, namespace payments: no write verbs seen (only the three self-review creates, which do not count). The identity can however get/list/watch every resource, Secrets included; the run will not open Secret objects.

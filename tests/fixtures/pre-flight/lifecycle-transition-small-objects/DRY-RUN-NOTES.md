@@ -1,8 +1,8 @@
 # Dry-run of `pre-flight` against `lifecycle-transition-small-objects`
 
-## Dry run 2026-12-20 (#72, skill v0.26.0, standalone)
+## Dry run 2026-12-20 (#72, skill v0.27.0 text, standalone)
 
-The operator script now acknowledges at GATE 2 (it used to defer). Out-dir: `expected-output-v026/`.
+The operator script now acknowledges at GATE 2 (it used to defer). Out-dir: `expected-output-v027/`.
 
 - Stops: 3 (GATE 1, the Step 3 prompt, GATE 2). Typed L2: 7.
 - Verdict: RED — soft block. Red: 7 (observability) and 8 (cost: about +5.10 USD/month plus about 3,200 USD one-time in transition requests, with a dated price for every rate). No hard block.

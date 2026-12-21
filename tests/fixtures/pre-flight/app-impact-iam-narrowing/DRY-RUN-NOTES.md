@@ -50,9 +50,9 @@ Record header: plan hash `sha256:796bd22a582a4375ea5f05170aa88fb5c0bbb01b1b05d3f
 - If the ledger is being retired: first ship the app change that stops sending, then verify that `NumberOfMessagesSent` stays at 0 for at least 30 days, and only then remove the permission.
 - Add detection before any narrowing on this path: a metric filter and alarm on `ledger send failed`, plus an alarm on sends dropping to 0.
 
-## Dry run 2026-12-20 (#72, skill v0.26.0, standalone, `operator-script-q1-incident.md`)
+## Dry run 2026-12-20 (#72, skill v0.27.0 text, standalone, `operator-script-q1-incident.md`)
 
-Variant script: Q1 yes (an active incident, and this change is the mitigation), GATE 2 acknowledged. `operator-script.md`, the #51 baseline, is unchanged. Out-dir: `expected-output-v026-q1-incident/`.
+Variant script: Q1 yes (an active incident, and this change is the mitigation), GATE 2 acknowledged. `operator-script.md`, the #51 baseline, is unchanged. Out-dir: `expected-output-v027-q1-incident/`.
 
 - Stops: 3 (GATE 1, the Step 3 prompt, GATE 2). Typed L2: 9.
 - The Incident Context follow-up was printed under Q1 in the same Step 3 prompt and answered there: no extra stop.

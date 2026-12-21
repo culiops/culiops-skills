@@ -88,6 +88,7 @@ These commands look read-only and are not. Do not allowlist them; leave each one
 | `kubectl get secret ... -o yaml`, `-o json` | Print every secret value (base64 only encodes it). | [Secrets](https://kubernetes.io/docs/concepts/configuration/secret/): "The values for all keys in the `data` field have to be base64-encoded strings" |
 | `helm get values`, `helm get manifest` | Print the release's merged values and rendered manifests, including any Secret objects. | [helm get values](https://helm.sh/docs/helm/helm_get_values/): "downloads a values file for a given release"; [helm get manifest](https://helm.sh/docs/helm/helm_get_manifest/): "fetches the generated manifest for a given release" |
 | `aws lambda get-function`, `aws lambda get-function-configuration` | Return the function's environment variables, which often hold credentials. | [FunctionConfiguration](https://docs.aws.amazon.com/lambda/latest/api/API_FunctionConfiguration.html): `Environment` "The function's environment variables" |
+| `aws configure export-credentials` | Prints the profile's access key, secret key and session token. | [export-credentials](https://docs.aws.amazon.com/cli/latest/reference/configure/export-credentials.html): "retrieve AWS credentials using the AWS CLI’s credential resolution process and display the credentials in the specified --format" |
 
 ## Repository layout
 

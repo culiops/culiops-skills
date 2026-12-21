@@ -137,7 +137,7 @@ Operator confirms or corrects. This is the only stop before GATE 2: the same ans
 > **Cloud:** aws (single — mixed-cloud upstream reports are unsupported and abort with `multi-cloud-report-unsupported`)
 > **Scope:** `<account>` — target check will require this account; region(s): `<from resource ARNs>`
 > **Time range:** `<from> → <to>`
-> **Catalog:** `<.culiops/service-discovery/ path or 'none — Dimension 4 conservative scoring'>`
+> **Catalog:** `<.culiops/service-discovery/ path or 'none — Dimension 4 from the IaC grep'>`
 > **IaC repo(s):** `<path(s) from the first message>`, or `none given — reply with the path(s), or 'none' (ownership from tags only)`
 > **Output root:** `<root>`
 > **Sibling record under the other root:** *(only when a record this skill reads exists only there)* `<path>` — read it? The output root does not change.

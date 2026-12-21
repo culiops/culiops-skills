@@ -244,6 +244,24 @@ def test_waf_slice_crossing_midnight_needs_next_day_manifest(env, cap, capsys):
     assert cap("waf", "2026-03-09", "23:50-23:52")[0] == 0
 
 
+def test_unstamped_waf_slice_late_in_the_hour_needs_next_day_manifest(home, env, cap, capsys):
+    """Files without a time stamp in the name are hour-wide: the hour-00 file of day+1 is in reach."""
+    write_config(home, "DATASET_fh=waf:s3://%s/fh/{yyyy}/{MM}/{dd}/{HH}/\n" % BUCKET)
+    for hh in (22, 23):
+        p = env.root / BUCKET / ("fh/2026/03/09/%02d/part-0001.gz" % hh)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(gf._gz("{}\n"))
+    inventory(capsys, "fh", "2026-03-09", "2026-03-09")
+    for sl in ("23:10-23:20", "23:00-23:55", "23"):
+        code, out, err = cap("fh", "2026-03-09", sl)
+        assert code == 2, sl
+        assert "run logs-inventory fh 2026-03-09 2026-03-10 first" in err
+    assert cap("fh", "2026-03-09", "22:00-23:00")[0] == 0     # the widen stops at the day's last hour
+    gf.make(env.root, "waf", DAY, hours=range(22, 24), minutes=(0, 30))
+    inventory(capsys, "waf", "2026-03-09", "2026-03-09")
+    assert cap("waf", "2026-03-09", "23:00-23:20")[0] == 0    # stamped names: five-minute files, no day+1
+
+
 def test_cloudfront_hour_22_does_not_need_next_day(env, cap, capsys):
     gf.make(env.root, "cloudfront", DAY, hours=range(24), records=1)
     inventory(capsys, "cf", "2026-03-09", "2026-03-09")
@@ -1048,6 +1066,22 @@ def test_dataset_dir_sealed_when_interrupted_right_after_creation(env, cap, caps
     code, out, err = go(cap)
     assert code == 143
     assert sealed_or_gone(ds_dir()) and staging_entries() == []
+
+
+def test_dataset_dir_holding_data_sealed_when_interrupted_right_after_reopening(env, cap, capsys, monkeypatch):
+    """The dir is re-opened 0700 and a signal lands before the fetch seals it: the finally must."""
+    alb10(env, capsys)
+    assert go(cap, "--max-files", "2")[0] == 0
+    assert len(fetched_keys(ds_dir())) == 2
+
+    def stop(*a, **kw):
+        raise cli_fetch._Interrupted(143)
+
+    monkeypatch.setattr(cli_fetch.paths, "private_subdir", _after_first(cli_fetch.paths.private_subdir, 2, stop))
+    code, out, err = go(cap)
+    assert code == 143
+    assert mode(ds_dir()) == 0o555 and len(fetched_keys(ds_dir())) == 2
+    assert staging_entries() == []
 
 
 def _after_first(real, n, boom):

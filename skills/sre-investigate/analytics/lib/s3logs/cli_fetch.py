@@ -178,13 +178,17 @@ class Plan(NamedTuple):
     selected: List[Entry]        # after sampling and --max-files, in file-time order
 
 
-def _needs_next_day(ds: config.Dataset, day: dt.date, hours, minutes) -> bool:
+def _needs_next_day(ds: config.Dataset, day: dt.date, hours, minutes, entries) -> bool:
     """Does the widened slice reach into the next day's first unit?"""
     # A file starting within one file-width after the window end is taken too (widen). For the
     # 5-minute types the interval ending exactly at midnight sits in the NEXT day's directory
     # and starts 5 minutes before it, so the reach is two widths: any end after 23:50 needs
-    # day+1. CloudFront files are hourly and start on the hour: one width.
-    if ds.type == "cloudfront":
+    # day+1. CloudFront files are hourly and start on the hour: one width. So are the files of a
+    # dataset whose names carry no time stamp (their time is the hour directory): `entries` are
+    # the day's listing, and one hour-wide file among them gives the one-hour reach.
+    if ds.type == "cloudfront" or any(
+            ft is not None and ft.end - ft.start >= dt.timedelta(hours=1)
+            for ft in (layout.file_time(ds, e.key) for e in entries)):
         reach = dt.timedelta(hours=1)
     else:
         reach = dt.timedelta(minutes=10)
@@ -299,10 +303,9 @@ def _plan(cfg: config.Config, ds: config.Dataset, day: dt.date, slice_arg: Optio
             hours = validate.hour_range(slice_arg)
     if minutes is not None and ds.type == "cloudfront":
         raise Refused("minute slices are not available for CloudFront (hour granularity only)")
-    needed = [day]
-    if _needs_next_day(ds, day, hours, minutes):
-        needed.append(day + dt.timedelta(days=1))
-    entries = _manifest_entries(ds, needed)
+    entries = _manifest_entries(ds, [day])
+    if _needs_next_day(ds, day, hours, minutes, entries):
+        entries = _manifest_entries(ds, [day, day + dt.timedelta(days=1)])
     matched = layout.select(ds, entries, day, hours, minutes)
     sampled = matched[::every]
     if max_files is not None:
